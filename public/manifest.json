@@ -1,0 +1,89 @@
+{
+  "name": "QuranPulse - Aplikasi Al-Quran & Iqra Digital",
+  "short_name": "QuranPulse",
+  "description": "Aplikasi Al-Quran, Iqra & Ibadah Digital Offline-First dengan Ustaz AI - Mematuhi Garis Panduan JAKIM Malaysia",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#059669",
+  "lang": "ms-MY",
+  "dir": "ltr",
+  "id": "quran-pulse-v16",
+  "display_override": ["window-controls-overlay", "minimal-ui", "standalone"],
+  "categories": ["education", "lifestyle", "productivity", "books"],
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
+  "icons": [
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Baca Al-Quran",
+      "short_name": "Quran",
+      "description": "Terus membaca Al-Quran offline",
+      "url": "/quran",
+      "icons": [
+        {
+          "src": "/icons/icon-192x192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Belajar Iqra",
+      "short_name": "Iqra",
+      "description": "Modul Iqra 1 hingga 6",
+      "url": "/iqra",
+      "icons": [
+        {
+          "src": "/icons/icon-192x192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Waktu Solat",
+      "short_name": "Solat",
+      "description": "Semak waktu solat JAKIM",
+      "url": "/solat",
+      "icons": [
+        {
+          "src": "/icons/icon-192x192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Tanya Ustaz AI",
+      "short_name": "Ustaz AI",
+      "description": "Chat dengan Ustaz AI QuranPulse",
+      "url": "/smart-deen",
+      "icons": [
+        {
+          "src": "/icons/icon-192x192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
