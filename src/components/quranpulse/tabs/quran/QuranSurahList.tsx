@@ -34,9 +34,9 @@ export function QuranSurahList({
               {surah.id}
             </div>
             <div>
-              <div className="text-sm font-medium" style={{ color: '#ffffff' }}>{surah.nameMs}</div>
+              <div className="text-sm font-medium" style={{ color: 'var(--qp-text, #ffffff)' }}>{surah.nameMs}</div>
               <div className="flex items-center gap-2 mt-0.5">
-                <span className="text-xs" style={{ color: 'rgba(204,204,204,0.4)' }}>{surah.versesCount} ayat</span>
+                <span className="text-xs" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>{surah.versesCount} ayat</span>
                 <span className="text-[10px] px-1.5 py-1.5 rounded" style={{
                   background: surah.revelationType === 'Meccan' ? 'rgba(212,175,55,0.15)' : 'rgba(106,106,182,0.15)',
                   color: surah.revelationType === 'Meccan' ? '#d4af37' : '#6a6ab6',
@@ -47,16 +47,16 @@ export function QuranSurahList({
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-lg font-arabic" style={{ color: 'rgba(204,204,204,0.6)' }}>{surah.name}</span>
+            <span className="text-lg font-arabic" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.6))' }}>{surah.name}</span>
             <button className="p-1 rounded" onClick={(e) => { e.stopPropagation(); toggleSurahBookmark(surah.id) }}>
-              <Bookmark className="h-4 w-4" style={{ color: isSurahBookmarked(surah.id) ? '#d4af37' : 'rgba(204,204,204,0.2)' }} fill={isSurahBookmarked(surah.id) ? '#d4af37' : 'none'} />
+              <Bookmark className="h-4 w-4" style={{ color: isSurahBookmarked(surah.id) ? '#d4af37' : 'var(--qp-text-muted, rgba(204,204,204,0.2))' }} fill={isSurahBookmarked(surah.id) ? '#d4af37' : 'none'} />
             </button>
           </div>
         </motion.div>
       ))}
       {filteredSurahs.length === 0 && (
         <div className="text-center py-8">
-          <p className="text-sm" style={{ color: 'rgba(204,204,204,0.4)' }}>Tiada surah ditemui</p>
+          <p className="text-sm" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>Tiada surah ditemui</p>
         </div>
       )}
     </div>

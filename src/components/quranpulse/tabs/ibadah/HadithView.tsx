@@ -29,8 +29,8 @@ export function HadithView() {
       {/* Header */}
       <div className="text-center mb-4">
         <div className="text-2xl mb-1">📜</div>
-        <h3 className="text-sm font-semibold" style={{ color: '#ffffff' }}>Hadis Hari Ini</h3>
-        <p className="text-[10px]" style={{ color: 'rgba(204,204,204,0.5)' }}>Hadis sahih dalam Bahasa Melayu</p>
+        <h3 className="text-sm font-semibold" style={{ color: 'var(--qp-text, #ffffff)' }}>Hadis Hari Ini</h3>
+        <p className="text-[10px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>Hadis sahih dalam Bahasa Melayu</p>
       </div>
 
       {/* Main Hadith Card */}
@@ -53,7 +53,7 @@ export function HadithView() {
           📖 Hadis #{currentHadith.id}
         </div>
 
-        <p className="text-sm leading-relaxed" style={{ color: '#ffffff' }}>
+        <p className="text-sm leading-relaxed" style={{ color: 'var(--qp-text, #ffffff)' }}>
           &ldquo;{currentHadith.text}&rdquo;
         </p>
 
@@ -61,7 +61,7 @@ export function HadithView() {
           <div className="text-xs font-medium" style={{ color: '#4a4aa6' }}>
             {currentHadith.source}
           </div>
-          <div className="text-[10px] mt-0.5" style={{ color: 'rgba(204,204,204,0.5)' }}>
+          <div className="text-[10px] mt-0.5" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>
             Perawi: {currentHadith.narrator}
           </div>
         </div>
@@ -80,7 +80,7 @@ export function HadithView() {
         >
           ← Sebelum
         </button>
-        <span className="text-xs" style={{ color: 'rgba(204,204,204,0.4)' }}>
+        <span className="text-xs" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>
           {hadithIndex + 1} / {HADITH_COLLECTION.length}
         </span>
         <button
@@ -111,7 +111,7 @@ export function HadithView() {
 
       {/* All hadiths list */}
       <div className="mt-4">
-        <div className="text-xs font-semibold mb-2" style={{ color: 'rgba(204,204,204,0.6)' }}>
+        <div className="text-xs font-semibold mb-2" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.6))' }}>
           Senarai Hadis
         </div>
         <div className="space-y-1.5 max-h-96 overflow-y-auto">
@@ -126,14 +126,14 @@ export function HadithView() {
               onClick={() => setHadithIndex(i)}
             >
               <div className="flex items-start gap-2">
-                <span className="text-[10px] font-bold mt-0.5 flex-shrink-0" style={{ color: hadithIndex === i ? '#4a4aa6' : 'rgba(204,204,204,0.3)' }}>
+                <span className="text-[10px] font-bold mt-0.5 flex-shrink-0" style={{ color: hadithIndex === i ? '#4a4aa6' : 'var(--qp-text-muted, rgba(204,204,204,0.3))' }}>
                   #{h.id}
                 </span>
                 <div>
-                  <p className="text-xs leading-relaxed line-clamp-2" style={{ color: hadithIndex === i ? '#ffffff' : 'rgba(204,204,204,0.6)' }}>
+                  <p className="text-xs leading-relaxed line-clamp-2" style={{ color: hadithIndex === i ? 'var(--qp-text, #ffffff)' : 'var(--qp-text-secondary, rgba(204,204,204,0.6))' }}>
                     {h.text}
                   </p>
-                  <p className="text-[10px] mt-0.5" style={{ color: 'rgba(204,204,204,0.3)' }}>
+                  <p className="text-[10px] mt-0.5" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.3))' }}>
                     {h.source}
                   </p>
                 </div>

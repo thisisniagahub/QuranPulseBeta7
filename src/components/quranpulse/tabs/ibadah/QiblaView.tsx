@@ -18,8 +18,8 @@ export function QiblaView() {
       transition={{ duration: 0.2 }}
     >
       <div className="text-center mb-4">
-        <h3 className="text-sm font-semibold" style={{ color: '#ffffff' }}>Arah Kiblat</h3>
-        <p className="text-xs" style={{ color: 'rgba(204,204,204,0.5)' }}>Kaabah, Makkah Al-Mukarramah</p>
+        <h3 className="text-sm font-semibold" style={{ color: 'var(--qp-text, #ffffff)' }}>Arah Kiblat</h3>
+        <p className="text-xs" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>Kaabah, Makkah Al-Mukarramah</p>
         {orientationSupported && (
           <div className="flex items-center justify-center gap-1 mt-1">
             <Navigation className="h-3 w-3" style={{ color: '#4a4aa6' }} />
@@ -52,7 +52,7 @@ export function QiblaView() {
             key={dir.label}
             className="absolute text-xs font-bold"
             style={{
-              color: dir.label === 'U' ? '#4a4aa6' : 'rgba(204,204,204,0.3)',
+              color: dir.label === 'U' ? '#4a4aa6' : 'var(--qp-text-muted, rgba(204,204,204,0.3))',
               ...dir.style,
             }}
           >
@@ -108,7 +108,7 @@ export function QiblaView() {
         <div className="text-2xl font-bold" style={{ color: '#4a4aa6' }}>
           {qiblaAngle}°
         </div>
-        <p className="text-xs mt-1" style={{ color: 'rgba(204,204,204,0.5)' }}>
+        <p className="text-xs mt-1" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>
           Dari utara mengikut arah jam
         </p>
         {deviceHeading !== null && (
@@ -119,12 +119,12 @@ export function QiblaView() {
       </div>
 
       {/* Info */}
-      <div className="mt-4 rounded-xl p-3 w-full" style={{ background: 'rgba(42,42,106,0.5)', border: '1px solid rgba(74,74,166,0.1)' }}>
+      <div className="mt-4 rounded-xl p-3 w-full" style={{ background: 'var(--qp-bg-medium, rgba(42,42,106,0.5))', border: '1px solid rgba(74,74,166,0.1)' }}>
         <div className="flex items-center gap-2">
           <Navigation className="h-4 w-4" style={{ color: '#4a4aa6' }} />
           <div>
-            <div className="text-xs font-medium" style={{ color: '#ffffff' }}>Lokasi: Kuala Lumpur</div>
-            <div className="text-[10px]" style={{ color: 'rgba(204,204,204,0.5)' }}>3.1390° N, 101.6869° E</div>
+            <div className="text-xs font-medium" style={{ color: 'var(--qp-text, #ffffff)' }}>Lokasi: Kuala Lumpur</div>
+            <div className="text-[10px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>3.1390° N, 101.6869° E</div>
           </div>
         </div>
       </div>
@@ -135,7 +135,7 @@ export function QiblaView() {
           <Shield className="h-3 w-3" style={{ color: '#4a4aa6' }} />
           <span className="text-[9px] font-semibold" style={{ color: '#4a4aa6' }}>Ketepatan JAKIM</span>
         </div>
-        <p className="text-[10px]" style={{ color: 'rgba(204,204,204,0.35)' }}>
+        <p className="text-[10px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.35))' }}>
           * Arah kiblat adalah anggaran berdasarkan koordinat. Untuk ketepatan, rujuk kompas kiblat di masjid. Kaedah Syafie digunakan.
         </p>
       </div>

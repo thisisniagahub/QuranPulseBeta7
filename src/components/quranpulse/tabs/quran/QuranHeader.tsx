@@ -30,11 +30,11 @@ interface QuranHeaderProps {
 }
 
 const MODE_TABS: { key: ReadingMode; label: string; icon: React.ReactNode }[] = [
-  { key: 'surah', label: 'Surah', icon: <BookOpen className="h-3.5 w-3.5" /> },
-  { key: 'juz', label: 'Juz', icon: <Grid3X3 className="h-3.5 w-3.5" /> },
-  { key: 'bookmarks', label: 'Tanda', icon: <Bookmark className="h-3.5 w-3.5" /> },
-  { key: 'hafazan', label: 'Hafazan', icon: <Brain className="h-3.5 w-3.5" /> },
-  { key: 'recite', label: 'Baca', icon: <Mic className="h-3.5 w-3.5" /> },
+  { key: 'surah', label: 'Surah', icon: <div className="p-1 rounded-md bg-gradient-to-br from-amber-500/20 to-purple-500/10 border border-white/10 shadow-[0_0_8px_rgba(212,175,55,0.2)]"><BookOpen className="h-3.5 w-3.5 text-amber-400 drop-shadow-[0_0_4px_rgba(212,175,55,0.5)]" /></div> },
+  { key: 'juz', label: 'Juz', icon: <div className="p-1 rounded-md bg-gradient-to-br from-amber-500/20 to-purple-500/10 border border-white/10 shadow-[0_0_8px_rgba(212,175,55,0.2)]"><Grid3X3 className="h-3.5 w-3.5 text-amber-400 drop-shadow-[0_0_4px_rgba(212,175,55,0.5)]" /></div> },
+  { key: 'bookmarks', label: 'Tanda', icon: <div className="p-1 rounded-md bg-gradient-to-br from-amber-500/20 to-purple-500/10 border border-white/10 shadow-[0_0_8px_rgba(212,175,55,0.2)]"><Bookmark className="h-3.5 w-3.5 text-amber-400 drop-shadow-[0_0_4px_rgba(212,175,55,0.5)]" /></div> },
+  { key: 'hafazan', label: 'Hafazan', icon: <div className="p-1 rounded-md bg-gradient-to-br from-amber-500/20 to-purple-500/10 border border-white/10 shadow-[0_0_8px_rgba(212,175,55,0.2)]"><Brain className="h-3.5 w-3.5 text-amber-400 drop-shadow-[0_0_4px_rgba(212,175,55,0.5)]" /></div> },
+  { key: 'recite', label: 'Baca', icon: <div className="p-1 rounded-md bg-gradient-to-br from-amber-500/20 to-purple-500/10 border border-white/10 shadow-[0_0_8px_rgba(212,175,55,0.2)]"><Mic className="h-3.5 w-3.5 text-amber-400 drop-shadow-[0_0_4px_rgba(212,175,55,0.5)]" /></div> },
 ]
 
 export function QuranHeader({
@@ -78,7 +78,9 @@ export function QuranHeader({
 
       {/* Search Bar */}
       <div className="relative mb-3">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4" style={{ color: 'rgba(204,204,204,0.3)' }} />
+        <div className="absolute left-3 top-1/2 -translate-y-1/2 flex items-center justify-center p-1.5 rounded-lg bg-gradient-to-br from-indigo-500/20 to-purple-500/10 border border-white/5 shadow-[0_0_10px_rgba(74,74,166,0.2)] backdrop-blur-md pointer-events-none">
+          <Search className="h-4 w-4 text-indigo-300 drop-shadow-[0_0_5px_rgba(74,74,166,0.6)]" />
+        </div>
         <input
           type="text"
           placeholder="Cari ayat, surah, terjemahan..."
@@ -94,8 +96,7 @@ export function QuranHeader({
         />
         <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
           <button
-            className="p-1.5 rounded-lg"
-            style={{ background: 'rgba(74,74,166,0.15)' }}
+            className="p-2 rounded-xl bg-gradient-to-br from-amber-500/20 to-purple-500/10 border border-white/10 shadow-[0_0_12px_rgba(212,175,55,0.2)] hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] hover:border-amber-400/30 transition-all group overflow-hidden relative"
             onClick={async () => {
               try {
                 const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
@@ -125,11 +126,12 @@ export function QuranHeader({
               } catch { /* mic not available */ }
             }}
           >
-            <Mic className="h-3.5 w-3.5" style={{ color: '#4a4aa6' }} />
+            <div className="absolute inset-0 bg-gradient-to-tr from-amber-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+            <Mic className="h-4 w-4 text-amber-400 drop-shadow-[0_0_6px_rgba(212,175,55,0.6)] relative z-10 group-hover:scale-110 transition-transform" />
           </button>
           {searchQuery && (
-            <button onClick={() => { setSearchQuery(''); setShowSearch(false) }}>
-              <X className="h-4 w-4" style={{ color: 'rgba(204,204,204,0.3)' }} />
+            <button onClick={() => { setSearchQuery(''); setShowSearch(false) }} className="p-1.5 rounded-lg bg-zinc-800/50 hover:bg-red-500/20 border border-transparent hover:border-red-500/30 transition-all group">
+              <X className="h-4 w-4 text-zinc-400 group-hover:text-red-400 drop-shadow-sm transition-colors" />
             </button>
           )}
         </div>
@@ -141,9 +143,11 @@ export function QuranHeader({
           {/* Daily Reading Goal */}
           <div className="rounded-xl p-3" style={{ background: 'linear-gradient(135deg, rgba(74,74,166,0.15), rgba(212,175,55,0.08))', border: '1px solid rgba(74,74,166,0.2)' }}>
             <div className="flex items-center justify-between mb-1.5">
-              <div className="flex items-center gap-1.5">
-                <Target className="h-3.5 w-3.5" style={{ color: '#d4af37' }} />
-                <span className="text-[11px] font-semibold" style={{ color: '#d4af37' }}>Sasaran Harian</span>
+              <div className="flex items-center gap-2">
+                <div className="p-1 rounded-md bg-gradient-to-br from-amber-500/20 to-amber-700/10 border border-amber-500/20 shadow-[0_0_8px_rgba(212,175,55,0.2)]">
+                  <Target className="h-3.5 w-3.5 text-amber-400 drop-shadow-[0_0_5px_rgba(212,175,55,0.6)]" />
+                </div>
+                <span className="text-[11px] font-bold" style={{ color: '#d4af37' }}>Sasaran Harian</span>
               </div>
               <div className="flex items-center gap-1">
                 {([5, 10, 20, 30] as const).map(g => (
@@ -179,9 +183,11 @@ export function QuranHeader({
           {/* Stats Row */}
           <div className="flex gap-2">
             <div className="flex-1 rounded-xl p-2.5" style={{ background: 'rgba(42,42,106,0.4)', border: '1px solid rgba(74,74,166,0.1)' }}>
-              <div className="flex items-center gap-1.5 mb-1">
-                <Trophy className="h-3 w-3" style={{ color: '#d4af37' }} />
-                <span className="text-[10px] font-medium" style={{ color: '#d4af37' }}>Khatam</span>
+              <div className="flex items-center gap-1.5 mb-2">
+                <div className="p-1 rounded-md bg-gradient-to-br from-amber-500/20 to-amber-700/10 border border-amber-500/20 shadow-[0_0_8px_rgba(212,175,55,0.2)]">
+                  <Trophy className="h-3 w-3 text-amber-400 drop-shadow-[0_0_5px_rgba(212,175,55,0.6)]" />
+                </div>
+                <span className="text-[10px] font-bold tracking-wide" style={{ color: '#d4af37' }}>Khatam</span>
               </div>
               <div className="h-1.5 rounded-full overflow-hidden" style={{ background: 'rgba(74,74,166,0.15)' }}>
                 <div className="h-full rounded-full transition-all" style={{ width: `${Math.round((versesRead / totalQuranVerses) * 100)}%`, background: 'linear-gradient(90deg, #4a4aa6, #d4af37)' }} />
@@ -189,17 +195,21 @@ export function QuranHeader({
               <div className="text-[10px] mt-0.5" style={{ color: 'rgba(204,204,204,0.4)' }}>{khatamJuzCount}/30 Juz · {Math.round((versesRead / totalQuranVerses) * 100)}%</div>
             </div>
             <div className="flex-1 rounded-xl p-2.5" style={{ background: 'rgba(42,42,106,0.4)', border: '1px solid rgba(74,74,166,0.1)' }}>
-              <div className="flex items-center gap-1.5 mb-1">
-                <Star className="h-3 w-3" style={{ color: '#6a6ab6' }} />
-                <span className="text-[10px] font-medium" style={{ color: '#6a6ab6' }}>Hari Ini</span>
+              <div className="flex items-center gap-1.5 mb-2">
+                <div className="p-1 rounded-md bg-gradient-to-br from-indigo-500/20 to-purple-500/10 border border-indigo-400/20 shadow-[0_0_8px_rgba(74,74,166,0.3)]">
+                  <Star className="h-3 w-3 text-indigo-300 drop-shadow-[0_0_5px_rgba(74,74,166,0.8)]" />
+                </div>
+                <span className="text-[10px] font-bold tracking-wide" style={{ color: '#6a6ab6' }}>Hari Ini</span>
               </div>
               <div className="text-sm font-bold" style={{ color: '#ffffff' }}>{pagesReadToday}</div>
               <div className="text-[10px]" style={{ color: 'rgba(204,204,204,0.4)' }}>muka dibaca</div>
             </div>
             <div className="flex-1 rounded-xl p-2.5" style={{ background: 'rgba(42,42,106,0.4)', border: '1px solid rgba(74,74,166,0.1)' }}>
-              <div className="flex items-center gap-1.5 mb-1">
-                <Clock className="h-3 w-3" style={{ color: '#4a4aa6' }} />
-                <span className="text-[10px] font-medium" style={{ color: '#4a4aa6' }}>Streak</span>
+              <div className="flex items-center gap-1.5 mb-2">
+                <div className="p-1 rounded-md bg-gradient-to-br from-purple-500/20 to-indigo-500/10 border border-purple-400/20 shadow-[0_0_8px_rgba(106,106,182,0.3)]">
+                  <Clock className="h-3 w-3 text-purple-300 drop-shadow-[0_0_5px_rgba(106,106,182,0.8)]" />
+                </div>
+                <span className="text-[10px] font-bold tracking-wide" style={{ color: '#4a4aa6' }}>Streak</span>
               </div>
               <div className="text-sm font-bold" style={{ color: '#ffffff' }}>{streak}🔥</div>
               <div className="text-[10px]" style={{ color: 'rgba(204,204,204,0.4)' }}>hari berturut</div>

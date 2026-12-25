@@ -1,5 +1,6 @@
 'use client'
 
+import { logger } from '@/lib/logger'
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { ChevronRight, ArrowLeftRight } from 'lucide-react'
@@ -24,9 +25,10 @@ export function KalendarView() {
       try {
         const data = await jakimService.getIslamicCalendar()
         setCalendarData(data)
-      } catch {
+      } catch (error) {
         // Use fallback
-      } finally {
+        logger.error(error instanceof Error ? error.message : String(error))
+} finally {
         setLoading(false)
       }
     }
@@ -58,10 +60,10 @@ export function KalendarView() {
           <div className="text-xs font-medium mb-1" style={{ color: '#4a4aa6' }}>
             Tarikh Hijri Hari Ini
           </div>
-          <div className="text-2xl font-bold" style={{ color: '#ffffff' }}>
+          <div className="text-2xl font-bold" style={{ color: 'var(--qp-text, #ffffff)' }}>
             {hijriDate.day} {hijriDate.monthNameMs} {hijriDate.year}H
           </div>
-          <div className="text-xs mt-1" style={{ color: 'rgba(204,204,204,0.5)' }}>
+          <div className="text-xs mt-1" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>
             {new Date().toLocaleDateString('ms-MY', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
           </div>
         </motion.div>
@@ -78,10 +80,10 @@ export function KalendarView() {
           <ChevronRight className="h-4 w-4 rotate-180" />
         </button>
         <div className="text-center">
-          <div className="text-sm font-semibold" style={{ color: '#ffffff' }}>
+          <div className="text-sm font-semibold" style={{ color: 'var(--qp-text, #ffffff)' }}>
             {currentMonth?.hijriMonthNameMs || '...'}
           </div>
-          <div className="text-[10px]" style={{ color: 'rgba(204,204,204,0.4)' }}>
+          <div className="text-[10px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>
             {currentMonth?.hijriYear || ''}H
           </div>
         </div>
@@ -100,7 +102,7 @@ export function KalendarView() {
         {/* Day headers */}
         <div className="grid grid-cols-7 gap-1 mb-2">
           {dayNames.map(day => (
-            <div key={day} className="text-center text-[10px] font-medium py-1" style={{ color: 'rgba(204,204,204,0.5)' }}>
+            <div key={day} className="text-center text-[10px] font-medium py-1" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>
               {day}
             </div>
           ))}
@@ -109,7 +111,7 @@ export function KalendarView() {
         {/* Calendar days */}
         <div className="grid grid-cols-7 gap-1">
           {loading ? (
-            <div className="col-span-7 text-center py-8 text-xs" style={{ color: 'rgba(204,204,204,0.4)' }}>
+            <div className="col-span-7 text-center py-8 text-xs" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>
               Memuatkan kalendar...
             </div>
           ) : (
@@ -135,7 +137,7 @@ export function KalendarView() {
                   <span
                     className="text-xs"
                     style={{
-                      color: isToday ? '#4a4aa6' : isNotable ? '#d4af37' : 'rgba(204,204,204,0.7)',
+                      color: isToday ? '#4a4aa6' : isNotable ? '#d4af37' : 'var(--qp-text-secondary, rgba(204,204,204,0.7))',
                       fontWeight: isToday || isNotable ? 700 : 400,
                     }}
                   >
@@ -173,8 +175,8 @@ export function KalendarView() {
                   <span className="text-xs font-bold" style={{ color: '#d4af37' }}>{day.day}</span>
                 </div>
                 <div>
-                  <div className="text-xs font-medium" style={{ color: '#ffffff' }}>{day.nameMs}</div>
-                  <div className="text-[10px]" style={{ color: 'rgba(204,204,204,0.5)' }}>{day.name}</div>
+                  <div className="text-xs font-medium" style={{ color: 'var(--qp-text, #ffffff)' }}>{day.nameMs}</div>
+                  <div className="text-[10px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>{day.name}</div>
                 </div>
               </motion.div>
             ))}
@@ -191,21 +193,21 @@ export function KalendarView() {
         {hijriDate && (
           <div className="grid grid-cols-2 gap-2">
             <div className="rounded-lg p-2.5 text-center" style={{ background: 'rgba(74,74,166,0.1)', border: '1px solid rgba(74,74,166,0.15)' }}>
-              <div className="text-[9px]" style={{ color: 'rgba(204,204,204,0.4)' }}>Masihi</div>
-              <div className="text-xs font-semibold" style={{ color: '#ffffff' }}>{new Date().toLocaleDateString('ms-MY', { day: 'numeric', month: 'short', year: 'numeric' })}</div>
+              <div className="text-[9px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>Masihi</div>
+              <div className="text-xs font-semibold" style={{ color: 'var(--qp-text, #ffffff)' }}>{new Date().toLocaleDateString('ms-MY', { day: 'numeric', month: 'short', year: 'numeric' })}</div>
             </div>
             <div className="rounded-lg p-2.5 text-center" style={{ background: 'rgba(212,175,55,0.08)', border: '1px solid rgba(212,175,55,0.15)' }}>
-              <div className="text-[9px]" style={{ color: 'rgba(204,204,204,0.4)' }}>Hijri</div>
+              <div className="text-[9px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>Hijri</div>
               <div className="text-xs font-semibold" style={{ color: '#d4af37' }}>{hijriDate.day} {hijriDate.monthNameMs} {hijriDate.year}H</div>
             </div>
           </div>
         )}
-        <p className="text-[10px] mt-1.5 text-center" style={{ color: 'rgba(204,204,204,0.3)' }}>Penukaran anggaran. Rujuk takwim rasmi untuk ketepatan.</p>
+        <p className="text-[10px] mt-1.5 text-center" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.3))' }}>Penukaran anggaran. Rujuk takwim rasmi untuk ketepatan.</p>
       </div>
 
       {/* Month Quick Select */}
       <div className="mt-4">
-        <div className="text-xs font-semibold mb-2" style={{ color: 'rgba(204,204,204,0.6)' }}>
+        <div className="text-xs font-semibold mb-2" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.6))' }}>
           Pilih Bulan
         </div>
         <div className="grid grid-cols-4 gap-1.5">
@@ -215,7 +217,7 @@ export function KalendarView() {
               className="py-2 rounded-lg text-xs"
               style={{
                 background: selectedMonth === i ? 'rgba(74,74,166,0.2)' : 'rgba(42,42,106,0.3)',
-                color: selectedMonth === i ? '#4a4aa6' : 'rgba(204,204,204,0.5)',
+                color: selectedMonth === i ? '#4a4aa6' : 'var(--qp-text-secondary, rgba(204,204,204,0.5))',
                 border: `1px solid ${selectedMonth === i ? 'rgba(74,74,166,0.4)' : 'rgba(74,74,166,0.06)'}`,
                 fontWeight: selectedMonth === i ? 600 : 400,
               }}
@@ -231,7 +233,7 @@ export function KalendarView() {
                 className="py-2 rounded-lg text-xs"
                 style={{
                   background: selectedMonth === i ? 'rgba(74,74,166,0.2)' : 'rgba(42,42,106,0.3)',
-                  color: selectedMonth === i ? '#4a4aa6' : 'rgba(204,204,204,0.5)',
+                  color: selectedMonth === i ? '#4a4aa6' : 'var(--qp-text-secondary, rgba(204,204,204,0.5))',
                   border: `1px solid ${selectedMonth === i ? 'rgba(74,74,166,0.4)' : 'rgba(74,74,166,0.06)'}`,
                   fontWeight: selectedMonth === i ? 600 : 400,
                 }}

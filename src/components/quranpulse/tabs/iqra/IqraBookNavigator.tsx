@@ -19,7 +19,7 @@ const LEVEL_COLORS: Record<string, { bg: string; text: string; border: string }>
   'Pertengahan': { bg: 'rgba(212,175,55,0.12)', text: '#d4af37', border: 'rgba(212,175,55,0.25)' },
   'Lanjutan': { bg: 'rgba(224,192,96,0.12)', text: '#e0c060', border: 'rgba(224,192,96,0.25)' },
   'Mahir': { bg: 'rgba(58,58,138,0.12)', text: '#6a6ab6', border: 'rgba(58,58,138,0.25)' },
-  'Mumtaz': { bg: 'rgba(42,42,106,0.15)', text: '#ffffff', border: 'rgba(42,42,106,0.3)' },
+  'Mumtaz': { bg: 'rgba(42,42,106,0.15)', text: 'var(--qp-text, #ffffff)', border: 'rgba(42,42,106,0.3)' },
 }
 
 export function IqraBookNavigator({
@@ -87,8 +87,8 @@ export function IqraBookNavigator({
                     {book.icon}
                   </div>
                   <div className="flex-1">
-                    <div className="text-[11px] font-semibold" style={{ color: '#ffffff' }}>{book.title}</div>
-                    <div className="text-[9px]" style={{ color: 'rgba(204,204,204,0.5)' }}>{book.desc}</div>
+                    <div className="text-[11px] font-semibold" style={{ color: 'var(--qp-text, #ffffff)' }}>{book.title}</div>
+                    <div className="text-[9px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>{book.desc}</div>
                   </div>
                   <span
                     className="px-1.5 py-0.5 rounded-full text-[8px] font-bold"
@@ -103,7 +103,7 @@ export function IqraBookNavigator({
                 </div>
 
                 {/* Focus */}
-                <div className="text-[9px] mb-2" style={{ color: 'rgba(204,204,204,0.6)' }}>
+                <div className="text-[9px] mb-2" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.6))' }}>
                   🎯 {book.focus}
                 </div>
 
@@ -128,13 +128,13 @@ export function IqraBookNavigator({
                         className="rounded-lg p-2"
                         style={{ background: `${book.color}06`, border: `1px solid ${book.color}10` }}
                       >
-                        <p className="text-sm leading-relaxed" style={{ color: '#ffffff', direction: 'rtl' }}>
+                        <p className="text-sm leading-relaxed" style={{ color: 'var(--qp-text, #ffffff)', direction: 'rtl' }}>
                           {v.verse}
                         </p>
-                        <p className="text-[9px] mt-1" style={{ color: 'rgba(204,204,204,0.5)' }}>
+                        <p className="text-[9px] mt-1" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>
                           {v.translation}
                         </p>
-                        <p className="text-[8px] mt-0.5" style={{ color: 'rgba(204,204,204,0.3)' }}>
+                        <p className="text-[8px] mt-0.5" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.3))' }}>
                           {v.surah}
                         </p>
                       </div>
@@ -151,7 +151,7 @@ export function IqraBookNavigator({
                     >
                       {path.step}
                     </span>
-                    <span className="text-[9px]" style={{ color: 'rgba(204,204,204,0.5)' }}>{path.desc}</span>
+                    <span className="text-[9px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>{path.desc}</span>
                   </div>
                 )}
               </motion.div>
@@ -168,7 +168,7 @@ export function IqraBookNavigator({
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-1.5">
           <BookOpen className="h-3.5 w-3.5" style={{ color: '#4a4aa6' }} />
-          <span className="text-[11px] font-semibold" style={{ color: '#ffffff' }}>Pilih Buku Iqra</span>
+          <span className="text-[11px] font-semibold" style={{ color: 'var(--qp-text, #ffffff)' }}>Pilih Buku Iqra</span>
         </div>
         {/* Combined View button */}
         <button
@@ -211,8 +211,8 @@ export function IqraBookNavigator({
               {locked && (
                 <div className="absolute inset-0 flex items-center justify-center z-10" style={{ background: 'rgba(26,26,74,0.4)' }}>
                   <div className="flex flex-col items-center gap-1">
-                    <Lock className="h-5 w-5" style={{ color: 'rgba(204,204,204,0.4)' }} />
-                    <span className="text-[8px]" style={{ color: 'rgba(204,204,204,0.5)' }}>Selesaikan Buku {book.id - 1}</span>
+                    <Lock className="h-5 w-5" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }} />
+                    <span className="text-[8px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>Selesaikan Buku {book.id - 1}</span>
                   </div>
                 </div>
               )}
@@ -233,8 +233,8 @@ export function IqraBookNavigator({
               </div>
 
               {/* Title & Description */}
-              <div className="text-[11px] font-semibold mb-0.5" style={{ color: '#ffffff' }}>{book.title}</div>
-              <div className="text-[9px] mb-1.5" style={{ color: 'rgba(204,204,204,0.5)' }}>{book.desc}</div>
+              <div className="text-[11px] font-semibold mb-0.5" style={{ color: 'var(--qp-text, #ffffff)' }}>{book.title}</div>
+              <div className="text-[9px] mb-1.5" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>{book.desc}</div>
 
               {/* Level badge */}
               <div className="mb-2">
@@ -251,7 +251,7 @@ export function IqraBookNavigator({
               </div>
 
               {/* Focus description */}
-              <div className="text-[8px] leading-snug mb-2" style={{ color: 'rgba(204,204,204,0.4)' }}>
+              <div className="text-[8px] leading-snug mb-2" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>
                 🎯 {book.focus}
               </div>
 
@@ -292,7 +292,7 @@ export function IqraBookNavigator({
 
       {/* Unlock hint */}
       <div className="mt-2 text-center">
-        <span className="text-[8px]" style={{ color: 'rgba(204,204,204,0.3)' }}>
+        <span className="text-[8px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.3))' }}>
           🔒 Buku seterusnya dibuka apabila buku sebelumnya mencapai 50%
         </span>
       </div>

@@ -1,5 +1,6 @@
 'use client'
 
+import { logger } from '@/lib/logger'
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { SURAH_LIST } from '@/lib/quran-data'
 import { useQuranPulseStore } from '@/stores/quranpulse-store'
@@ -54,6 +55,8 @@ export function useQuranAudio({
   // ─── Real Audio Playback ────────────────────────────────────
   const playAyahAudio = useCallback((surahId: number, ayahNum: number) => {
     // Stop any existing audio
+    setAudioError(null)
+    setIsPlaying(false)
     if (audioRef.current) {
       audioRef.current.pause()
       audioRef.current.removeAttribute('src')
@@ -69,6 +72,23 @@ export function useQuranAudio({
     const audio = new Audio(url)
     audio.playbackRate = playbackSpeed
     audioRef.current = audio
+
+    audio.ontimeupdate = () => {
+      if (audio.duration && audio.duration > 0) {
+        const verse = verses.find(v => v.verseNumber === ayahNum)
+        if (verse) {
+          const words = verse.arabic.split(/\s+/).filter(Boolean)
+          if (words.length > 0) {
+            const progress = audio.currentTime / audio.duration
+            const currentIdx = Math.min(
+              Math.floor(progress * words.length),
+              words.length - 1
+            )
+            setCurrentWordIndex(currentIdx)
+          }
+        }
+      }
+    }
 
     audio.oncanplaythrough = () => {
       setIsAudioLoading(false)
@@ -257,7 +277,7 @@ export function useQuranAudio({
                   }
                 }
               }
-            } catch { /* ASR failed, continue */ }
+            } catch (error) { /* ASR failed, continue */ logger.error(error instanceof Error ? error.message : String(error)) }
             if (voiceFollowStreamRef.current && isVoiceFollowing) {
               setTimeout(processChunk, 300)
             }
@@ -287,35 +307,10 @@ export function useQuranAudio({
 
   // ─── Synchronized Word-by-Word Audio Highlighting ───────────
   useEffect(() => {
-    if (wordHighlightTimerRef.current) {
-      clearInterval(wordHighlightTimerRef.current)
-      wordHighlightTimerRef.current = null
-    }
-    if (isPlaying && currentPlayingAyah && !isAudioLoading) {
-      const verse = verses.find(v => v.verseNumber === currentPlayingAyah)
-      if (!verse) return
-      const words = verse.arabic.split(/\s+/).filter(Boolean)
-      if (words.length === 0) return
-      const estimatedDuration = 4000 / playbackSpeed
-      const intervalPerWord = estimatedDuration / words.length
-      let wordIdx = 0
-      setCurrentWordIndex(0)
-      wordHighlightTimerRef.current = setInterval(() => {
-        wordIdx++
-        if (wordIdx < words.length) {
-          setCurrentWordIndex(wordIdx)
-        } else {
-          setCurrentWordIndex(null)
-          if (wordHighlightTimerRef.current) clearInterval(wordHighlightTimerRef.current)
-        }
-      }, intervalPerWord)
-    } else {
+    if (!isPlaying || !currentPlayingAyah) {
       setCurrentWordIndex(null)
     }
-    return () => {
-      if (wordHighlightTimerRef.current) clearInterval(wordHighlightTimerRef.current)
-    }
-  }, [isPlaying, currentPlayingAyah, isAudioLoading, verses, playbackSpeed])
+  }, [isPlaying, currentPlayingAyah])
 
   // Cleanup voice following on unmount
   useEffect(() => {

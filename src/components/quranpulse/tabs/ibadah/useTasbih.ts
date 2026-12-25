@@ -1,5 +1,6 @@
 'use client'
 
+import { logger } from '@/lib/logger'
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { useQuranPulseStore } from '@/stores/quranpulse-store'
 import { DHIKR_CATEGORIES } from './types'
@@ -57,9 +58,10 @@ export function useTasbih() {
       gain.gain.value = 0.1
       oscillator.start()
       oscillator.stop(ctx.currentTime + 0.05)
-    } catch {
+    } catch (error) {
       // Audio not available
-    }
+      logger.error(error instanceof Error ? error.message : String(error))
+}
   }, [tasbihSound])
 
   const playCompleteSound = useCallback(() => {
@@ -76,9 +78,10 @@ export function useTasbih() {
       oscillator.start()
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5)
       oscillator.stop(ctx.currentTime + 0.5)
-    } catch {
+    } catch (error) {
       // Audio not available
-    }
+      logger.error(error instanceof Error ? error.message : String(error))
+}
   }, [tasbihSound])
 
   const handleTap = useCallback(() => {

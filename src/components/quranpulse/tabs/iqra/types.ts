@@ -1,7 +1,7 @@
 import { HIJAIYAH_LETTERS } from '@/lib/quran-data'
 
 // === Type definitions ===
-export type IqraSubTab = 'belajar' | 'latihan' | 'tajwid' | 'hafazan'
+export type IqraSubTab = 'belajar' | 'latihan' | 'tajwid' | 'hafazan' | 'weak-area' | 'tajwid-reading' | 'explorer' | 'makhraj' | 'genius' | 'reader' | 'books' | 'combined' | 'connected' | 'tafsir' | 'stroke' | 'letters'
 export type PracticeMode = 'flashcard' | 'quiz' | 'matching' | 'tulis' | 'sebut' | 'qalqalah' | 'speed' | 'ikhfa-iqlab' | 'lam-jalalah'
 export type LetterFilter = 'all' | 'hijaiyah' | 'harakat' | 'tanwin' | 'mad'
 

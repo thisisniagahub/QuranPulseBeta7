@@ -195,7 +195,7 @@ export function IqraWeakAreaDashboard({
   }, [hurufScore, harakatScore, tajwidScore, tanwinScore, tajwidMastered, bookProgress])
 
   // === Animation variants ===
-  const cardVariants = {
+  const cardVariants: any = {
     hidden: { opacity: 0, y: 15 },
     visible: (i: number) => ({
       opacity: 1,
@@ -219,13 +219,13 @@ export function IqraWeakAreaDashboard({
           <div className="relative">
             <CircularProgress value={overallScore} size={100} strokeWidth={8} color={level.color} />
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-2xl font-bold" style={{ color: '#ffffff' }}>{overallScore}%</span>
+              <span className="text-2xl font-bold" style={{ color: 'var(--qp-text, #ffffff)' }}>{overallScore}%</span>
               <span className="text-[9px]" style={{ color: level.color }}>{level.label}</span>
             </div>
           </div>
         </div>
-        <div className="text-xs font-semibold" style={{ color: '#ffffff' }}>Skor Keseluruhan</div>
-        <div className="text-[10px] mt-1" style={{ color: 'rgba(204,204,204,0.5)' }}>
+        <div className="text-xs font-semibold" style={{ color: 'var(--qp-text, #ffffff)' }}>Skor Keseluruhan</div>
+        <div className="text-[10px] mt-1" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>
           {tajwidMastered.size} hukum dikuasai · {completedPages.size} halaman selesai · {streak} hari berturut
         </div>
         <div className="flex items-center justify-center gap-3 mt-3">
@@ -259,7 +259,7 @@ export function IqraWeakAreaDashboard({
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2">
                 {area.icon}
-                <span className="text-[11px] font-semibold" style={{ color: '#ffffff' }}>{area.name}</span>
+                <span className="text-[11px] font-semibold" style={{ color: 'var(--qp-text, #ffffff)' }}>{area.name}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="text-[11px] font-bold" style={{ color: area.score >= 60 ? '#22c55e' : area.score >= 30 ? '#d4af37' : area.color }}>
@@ -285,7 +285,7 @@ export function IqraWeakAreaDashboard({
                 />
               </div>
             ) : (
-              <div className="text-[9px] text-center py-1" style={{ color: 'rgba(204,204,204,0.4)' }}>
+              <div className="text-[9px] text-center py-1" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>
                 Hafazan belum dimulakan — mulakan di tab Hafazan
               </div>
             )}
@@ -319,13 +319,13 @@ export function IqraWeakAreaDashboard({
                     {area.icon}
                   </div>
                   <div>
-                    <div className="text-[11px] font-semibold" style={{ color: '#ffffff' }}>{area.name}</div>
-                    <div className="text-[9px]" style={{ color: 'rgba(204,204,204,0.5)' }}>Skor: {area.score}% — perlu latihan</div>
+                    <div className="text-[11px] font-semibold" style={{ color: 'var(--qp-text, #ffffff)' }}>{area.name}</div>
+                    <div className="text-[9px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>Skor: {area.score}% — perlu latihan</div>
                   </div>
                 </div>
                 <div className="text-right">
                   <div className="text-[10px] font-bold" style={{ color: '#f97316' }}>{60 - area.score}% lagi</div>
-                  <div className="text-[8px]" style={{ color: 'rgba(204,204,204,0.4)' }}>ke tahap lancar</div>
+                  <div className="text-[8px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>ke tahap lancar</div>
                 </div>
               </div>
             </motion.div>
@@ -365,17 +365,17 @@ export function IqraWeakAreaDashboard({
                 <div className="flex items-center gap-2">
                   <span className="text-base">{book.icon}</span>
                   <div>
-                    <div className="text-[11px] font-semibold" style={{ color: '#ffffff' }}>{book.title}</div>
-                    <div className="text-[9px]" style={{ color: 'rgba(204,204,204,0.4)' }}>{book.level}</div>
+                    <div className="text-[11px] font-semibold" style={{ color: 'var(--qp-text, #ffffff)' }}>{book.title}</div>
+                    <div className="text-[9px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>{book.level}</div>
                   </div>
                 </div>
                 <div className="flex items-center gap-1">
                   {progress === 100 ? (
                     <CheckCircle className="h-3.5 w-3.5" style={{ color: '#22c55e' }} />
                   ) : (
-                    <TrendingUp className="h-3.5 w-3.5" style={{ color: progress > 0 ? '#d4af37' : 'rgba(204,204,204,0.3)' }} />
+                    <TrendingUp className="h-3.5 w-3.5" style={{ color: progress > 0 ? '#d4af37' : 'var(--qp-text-muted, rgba(204,204,204,0.3))' }} />
                   )}
-                  <span className="text-[11px] font-bold" style={{ color: progress === 100 ? '#22c55e' : progress > 0 ? '#d4af37' : 'rgba(204,204,204,0.4)' }}>
+                  <span className="text-[11px] font-bold" style={{ color: progress === 100 ? '#22c55e' : progress > 0 ? '#d4af37' : 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>
                     {progress}%
                   </span>
                 </div>
@@ -394,7 +394,7 @@ export function IqraWeakAreaDashboard({
                   transition={{ duration: 0.6 }}
                 />
               </div>
-              <div className="text-[9px] mt-1.5" style={{ color: 'rgba(204,204,204,0.5)' }}>{suggestion}</div>
+              <div className="text-[9px] mt-1.5" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>{suggestion}</div>
             </motion.div>
           )
         })}
@@ -422,8 +422,8 @@ export function IqraWeakAreaDashboard({
             >
               <div className="flex items-center justify-between mb-2">
                 <div>
-                  <div className="text-[11px] font-semibold" style={{ color: '#ffffff' }}>{cat.name}</div>
-                  <div className="text-[9px]" style={{ color: 'rgba(204,204,204,0.4)', direction: 'rtl' as const }}>{cat.nameAr}</div>
+                  <div className="text-[11px] font-semibold" style={{ color: 'var(--qp-text, #ffffff)' }}>{cat.name}</div>
+                  <div className="text-[9px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))', direction: 'rtl' as const }}>{cat.nameAr}</div>
                 </div>
                 <span className="text-[10px] font-bold" style={{ color: catPct === 100 ? '#22c55e' : '#4a4aa6' }}>
                   {catMastered}/{cat.rules.length}
@@ -448,7 +448,7 @@ export function IqraWeakAreaDashboard({
                       style={{
                         background: isMastered ? 'rgba(34,197,94,0.12)' : 'rgba(42,42,106,0.5)',
                         border: `1px solid ${isMastered ? 'rgba(34,197,94,0.2)' : 'rgba(74,74,166,0.08)'}`,
-                        color: isMastered ? '#22c55e' : 'rgba(204,204,204,0.5)',
+                        color: isMastered ? '#22c55e' : 'var(--qp-text-secondary, rgba(204,204,204,0.5))',
                       }}
                     >
                       {isMastered ? <CheckCircle className="h-2.5 w-2.5" /> : <AlertTriangle className="h-2.5 w-2.5" style={{ color: 'rgba(249,115,22,0.5)' }} />}
@@ -481,7 +481,7 @@ export function IqraWeakAreaDashboard({
             >
               <div className="mt-0.5 shrink-0">{rec.icon}</div>
               <div className="flex-1 min-w-0">
-                <p className="text-[10px] leading-relaxed" style={{ color: 'rgba(204,204,204,0.8)' }}>{rec.text}</p>
+                <p className="text-[10px] leading-relaxed" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.8))' }}>{rec.text}</p>
                 <div className="flex items-center gap-1 mt-1">
                   <Zap className="h-2.5 w-2.5" style={{ color: '#d4af37' }} />
                   <span className="text-[8px] font-medium" style={{ color: '#d4af37' }}>+{rec.xpReward} XP</span>
@@ -514,7 +514,7 @@ export function IqraWeakAreaDashboard({
               <div key={book.id} className="flex items-center justify-between px-2 py-1.5 rounded-lg" style={{ background: 'rgba(212,175,55,0.04)' }}>
                 <div className="flex items-center gap-1.5">
                   <span className="text-xs">{book.icon}</span>
-                  <span className="text-[9px]" style={{ color: 'rgba(204,204,204,0.7)' }}>
+                  <span className="text-[9px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.7))' }}>
                     Dapatkan <strong style={{ color: '#d4af37' }}>{xpGain} XP</strong> dengan lengkapkan {pagesLeft} halaman {book.title}
                   </span>
                 </div>
@@ -524,7 +524,7 @@ export function IqraWeakAreaDashboard({
           {tajwidMastered.size < totalTajwidRules && (
             <div className="flex items-center gap-1.5 px-2 py-1.5 rounded-lg" style={{ background: 'rgba(212,175,55,0.04)' }}>
               <span className="text-xs">📖</span>
-              <span className="text-[9px]" style={{ color: 'rgba(204,204,204,0.7)' }}>
+              <span className="text-[9px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.7))' }}>
                 Dapatkan <strong style={{ color: '#d4af37' }}>{(totalTajwidRules - tajwidMastered.size) * 15} XP</strong> dengan kuasai {totalTajwidRules - tajwidMastered.size} hukum tajwid lagi
               </span>
             </div>

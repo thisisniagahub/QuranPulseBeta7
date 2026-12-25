@@ -58,3 +58,19 @@ iqra_page_*.json
 iqra_research_*.json
 oc_*.json
 openclaw_*.json
+
+# AI tooling dot-config dirs (transient scratch, not source of truth)
+.kilo
+.kilocode
+.mcp.json
+.adal
+.bob
+.crush
+.kiro
+.windsurf
+.qoder
+.gemini
+.antigravity
+.codex
+.playwright-mcp
+.pochi

@@ -41,7 +41,7 @@ export function TasbihView() {
             className="flex-shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium transition-all"
             style={{
               background: activeCategory === cat.id ? 'rgba(74,74,166,0.2)' : 'rgba(42,42,106,0.3)',
-              color: activeCategory === cat.id ? '#4a4aa6' : 'rgba(204,204,204,0.5)',
+              color: activeCategory === cat.id ? '#4a4aa6' : 'var(--qp-text-secondary, rgba(204,204,204,0.5))',
               border: `1px solid ${activeCategory === cat.id ? 'rgba(74,74,166,0.4)' : 'rgba(74,74,166,0.1)'}`,
             }}
             onClick={() => handleCategoryChange(cat.id)}
@@ -64,8 +64,8 @@ export function TasbihView() {
             }}
             onClick={() => handleDhikrChange(i)}
           >
-            <div className="text-lg font-arabic" style={{ color: '#ffffff', direction: 'rtl' }}>{dhikr.arabic}</div>
-            <div className="text-[10px] mt-0.5" style={{ color: selectedDhikr === i ? '#4a4aa6' : 'rgba(204,204,204,0.5)' }}>
+            <div className="text-lg font-arabic" style={{ color: 'var(--qp-text, #ffffff)', direction: 'rtl' }}>{dhikr.arabic}</div>
+            <div className="text-[10px] mt-0.5" style={{ color: selectedDhikr === i ? '#4a4aa6' : 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>
               {dhikr.malay}
             </div>
           </button>
@@ -77,7 +77,7 @@ export function TasbihView() {
         <p className="text-2xl font-arabic" style={{ color: '#d4af37', direction: 'rtl' }}>
           {dhikrList[selectedDhikr]?.arabic}
         </p>
-        <p className="text-xs mt-1" style={{ color: 'rgba(204,204,204,0.6)' }}>
+        <p className="text-xs mt-1" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.6))' }}>
           {dhikrList[selectedDhikr]?.meaning}
         </p>
       </div>
@@ -126,7 +126,7 @@ export function TasbihView() {
                 >
                   {tasbihCount}
                 </motion.span>
-                <span className="text-xs mt-1" style={{ color: 'rgba(204,204,204,0.6)' }}>
+                <span className="text-xs mt-1" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.6))' }}>
                   / {tasbihTarget}
                 </span>
               </>
@@ -138,17 +138,17 @@ export function TasbihView() {
         <div className="mt-3 flex gap-4 text-center">
           <div>
             <div className="text-sm font-bold" style={{ color: '#4a4aa6' }}>{tasbihTotal}</div>
-            <div className="text-[10px]" style={{ color: 'rgba(204,204,204,0.5)' }}>Jumlah</div>
+            <div className="text-[10px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>Jumlah</div>
           </div>
           <div className="w-px" style={{ background: 'rgba(74,74,166,0.2)' }} />
           <div>
             <div className="text-sm font-bold" style={{ color: '#d4af37' }}>{todayTotal}</div>
-            <div className="text-[10px]" style={{ color: 'rgba(204,204,204,0.5)' }}>Hari Ini</div>
+            <div className="text-[10px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>Hari Ini</div>
           </div>
           <div className="w-px" style={{ background: 'rgba(74,74,166,0.2)' }} />
           <div>
-            <div className="text-sm font-bold" style={{ color: '#ffffff' }}>{todaySessions.length}</div>
-            <div className="text-[10px]" style={{ color: 'rgba(204,204,204,0.5)' }}>Sesi</div>
+            <div className="text-sm font-bold" style={{ color: 'var(--qp-text, #ffffff)' }}>{todaySessions.length}</div>
+            <div className="text-[10px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>Sesi</div>
           </div>
         </div>
 
@@ -169,7 +169,7 @@ export function TasbihView() {
             className="flex items-center gap-1 px-3 py-2 rounded-xl text-xs transition-transform active:scale-95"
             style={{
               background: tasbihVibration ? 'rgba(74,74,166,0.2)' : 'rgba(42,42,106,0.3)',
-              color: tasbihVibration ? '#4a4aa6' : 'rgba(204,204,204,0.5)',
+              color: tasbihVibration ? '#4a4aa6' : 'var(--qp-text-secondary, rgba(204,204,204,0.5))',
               border: `1px solid ${tasbihVibration ? 'rgba(74,74,166,0.4)' : 'rgba(74,74,166,0.1)'}`,
             }}
             onClick={() => setTasbihVibration(!tasbihVibration)}
@@ -181,7 +181,7 @@ export function TasbihView() {
             className="flex items-center gap-1 px-3 py-2 rounded-xl text-xs transition-transform active:scale-95"
             style={{
               background: tasbihSound ? 'rgba(74,74,166,0.2)' : 'rgba(42,42,106,0.3)',
-              color: tasbihSound ? '#4a4aa6' : 'rgba(204,204,204,0.5)',
+              color: tasbihSound ? '#4a4aa6' : 'var(--qp-text-secondary, rgba(204,204,204,0.5))',
               border: `1px solid ${tasbihSound ? 'rgba(74,74,166,0.4)' : 'rgba(74,74,166,0.1)'}`,
             }}
             onClick={() => setTasbihSound(!tasbihSound)}
@@ -197,7 +197,7 @@ export function TasbihView() {
             className="flex items-center gap-1 px-3 py-2 rounded-xl text-xs"
             style={{
               background: 'rgba(42,42,106,0.3)',
-              color: 'rgba(204,204,204,0.6)',
+              color: 'var(--qp-text-secondary, rgba(204,204,204,0.6))',
               border: '1px solid rgba(74,74,166,0.1)',
             }}
             onClick={() => setShowSettings(!showSettings)}
@@ -208,7 +208,7 @@ export function TasbihView() {
             className="flex items-center gap-1 px-3 py-2 rounded-xl text-xs"
             style={{
               background: 'rgba(42,42,106,0.3)',
-              color: 'rgba(204,204,204,0.6)',
+              color: 'var(--qp-text-secondary, rgba(204,204,204,0.6))',
               border: '1px solid rgba(74,74,166,0.1)',
             }}
             onClick={() => setShowHistory(!showHistory)}
@@ -220,7 +220,7 @@ export function TasbihView() {
             style={{
               background: 'rgba(42,42,106,0.5)',
               border: '1px solid rgba(74,74,166,0.15)',
-              color: '#ffffff',
+              color: 'var(--qp-text, #ffffff)',
             }}
             value={tasbihTarget}
             onChange={e => setTasbihTarget(Number(e.target.value))}
@@ -253,7 +253,7 @@ export function TasbihView() {
                     className="flex-1 py-2 rounded-lg text-xs"
                     style={{
                       background: tasbihVibrationPattern === pattern ? 'rgba(74,74,166,0.2)' : 'rgba(42,42,106,0.3)',
-                      color: tasbihVibrationPattern === pattern ? '#4a4aa6' : 'rgba(204,204,204,0.5)',
+                      color: tasbihVibrationPattern === pattern ? '#4a4aa6' : 'var(--qp-text-secondary, rgba(204,204,204,0.5))',
                       border: `1px solid ${tasbihVibrationPattern === pattern ? 'rgba(74,74,166,0.4)' : 'rgba(74,74,166,0.1)'}`,
                     }}
                     onClick={() => setTasbihVibrationPattern(pattern)}
@@ -278,7 +278,7 @@ export function TasbihView() {
             >
               <div className="text-xs font-semibold mb-2" style={{ color: '#4a4aa6' }}>Sejarah Hari Ini</div>
               {todaySessions.length === 0 ? (
-                <div className="text-xs text-center py-4" style={{ color: 'rgba(204,204,204,0.4)' }}>
+                <div className="text-xs text-center py-4" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>
                   Tiada sesi tasbih hari ini
                 </div>
               ) : (
@@ -290,10 +290,10 @@ export function TasbihView() {
                       style={{ background: 'rgba(42,42,106,0.3)' }}
                     >
                       <div>
-                        <div className="text-xs font-medium" style={{ color: '#ffffff' }}>
+                        <div className="text-xs font-medium" style={{ color: 'var(--qp-text, #ffffff)' }}>
                           {session.dhikr || 'Tasbih'}
                         </div>
-                        <div className="text-[10px]" style={{ color: 'rgba(204,204,204,0.4)' }}>
+                        <div className="text-[10px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>
                           {new Date(session.timestamp).toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' })}
                         </div>
                       </div>
@@ -315,7 +315,7 @@ export function TasbihView() {
           className="flex items-center gap-1 px-3 py-2 rounded-xl text-xs"
           style={{
             background: adhanEnabled ? 'rgba(74,74,166,0.2)' : 'rgba(42,42,106,0.3)',
-            color: adhanEnabled ? '#4a4aa6' : 'rgba(204,204,204,0.5)',
+            color: adhanEnabled ? '#4a4aa6' : 'var(--qp-text-secondary, rgba(204,204,204,0.5))',
             border: `1px solid ${adhanEnabled ? 'rgba(74,74,166,0.4)' : 'rgba(74,74,166,0.1)'}`,
           }}
           onClick={() => setAdhanEnabled(!adhanEnabled)}
@@ -348,7 +348,7 @@ export function TasbihView() {
                 🎉
               </motion.div>
               <div className="text-lg font-bold" style={{ color: '#d4af37' }}>Mabruk!</div>
-              <div className="text-xs" style={{ color: 'rgba(204,204,204,0.7)' }}>Tasbih selesai +25 XP</div>
+              <div className="text-xs" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.7))' }}>Tasbih selesai +25 XP</div>
             </motion.div>
           </motion.div>
         )}

@@ -1,3 +1,4 @@
+import { logger } from '@/lib/logger'
 // ─── QuranPulse JAKIM Malaysia Data Service ──────────────
 // Prayer times, halal status, khutbah, Islamic calendar
 // Uses waktusolat.app API with local fallback data
@@ -250,9 +251,10 @@ class JakimService {
         setCache(cacheKey, result, this.CACHE_TTL)
         return result
       }
-    } catch {
+    } catch (error) {
       // Fallback to hardcoded KL times
-    }
+      logger.error(error instanceof Error ? error.message : String(error))
+}
 
     // Fallback: Default KL prayer times
     const result: PrayerTimes = {
@@ -302,9 +304,10 @@ class JakimService {
           return result
         }
       }
-    } catch {
+    } catch (error) {
       // API not available
-    }
+      logger.error(error instanceof Error ? error.message : String(error))
+}
 
     const result: HalalStatus = {
       code,
@@ -346,9 +349,10 @@ class JakimService {
           return entries
         }
       }
-    } catch {
+    } catch (error) {
       // API not available
-    }
+      logger.error(error instanceof Error ? error.message : String(error))
+}
 
     // Fallback sample khutbah
     const entries: KhutbahEntry[] = [
@@ -408,9 +412,10 @@ class JakimService {
           return entries
         }
       }
-    } catch {
+    } catch (error) {
       // API not available
-    }
+      logger.error(error instanceof Error ? error.message : String(error))
+}
 
     // Fallback: generate basic calendar
     const entries: IslamicCalendarEntry[] = HIJRI_MONTHS.map((m, i) => ({

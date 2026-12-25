@@ -132,7 +132,7 @@ export function IqraBelajarView({
           </button>
           <div className="text-center">
             <div className="text-xs font-semibold" style={{ color: currentBook.color }}>Iqra {iqraBook}</div>
-            <div className="text-[9px]" style={{ color: 'rgba(204,204,204,0.4)' }}>Halaman {iqraPage}/{currentBook.pages}</div>
+            <div className="text-[9px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>Halaman {iqraPage}/{currentBook.pages}</div>
           </div>
           <button className="p-1.5 rounded-lg" style={{ background: 'rgba(74,74,166,0.12)' }} onClick={markComplete}>
             {completedPages.has(pageKey) ? <CheckCircle className="h-4 w-4" style={{ color: '#4a4aa6' }} /> : <Star className="h-4 w-4" style={{ color: '#4a4aa6' }} />}
@@ -161,7 +161,7 @@ export function IqraBelajarView({
         <div className="flex justify-between mt-3">
           <button
             className="flex items-center gap-1 px-3 py-2 rounded-xl text-[11px]"
-            style={{ background: 'rgba(42,42,106,0.5)', border: '1px solid rgba(74,74,166,0.12)', color: iqraPage > 1 ? '#4a4aa6' : 'rgba(204,204,204,0.3)' }}
+            style={{ background: 'rgba(42,42,106,0.5)', border: '1px solid rgba(74,74,166,0.12)', color: iqraPage > 1 ? '#4a4aa6' : 'var(--qp-text-muted, rgba(204,204,204,0.3))' }}
             disabled={iqraPage <= 1} onClick={() => navigatePage(-1)}
           ><ChevronLeft className="h-3.5 w-3.5" /> Sebelum</button>
           {completedPages.has(pageKey) && <span className="text-[10px] self-center" style={{ color: '#4a4aa6' }}>✓ Selesai</span>}
@@ -182,7 +182,7 @@ export function IqraBelajarView({
           <button className="flex items-center gap-1 text-xs" style={{ color: '#4a4aa6' }} onClick={() => setView('books')}>
             <ChevronLeft className="h-4 w-4" /> Kembali
           </button>
-          <span className="text-xs font-semibold" style={{ color: '#ffffff' }}>Huruf Hijaiyah</span>
+          <span className="text-xs font-semibold" style={{ color: 'var(--qp-text, #ffffff)' }}>Huruf Hijaiyah</span>
           <div style={{ width: 60 }} />
         </div>
         <div className="flex gap-1.5 mb-3 overflow-x-auto">
@@ -192,7 +192,7 @@ export function IqraBelajarView({
               className="px-3 py-1 rounded-full text-[10px] capitalize whitespace-nowrap"
               style={{
                 background: letterFilter === f ? 'rgba(74,74,166,0.2)' : 'rgba(42,42,106,0.4)',
-                color: letterFilter === f ? '#ffffff' : 'rgba(204,204,204,0.5)',
+                color: letterFilter === f ? 'var(--qp-text, #ffffff)' : 'var(--qp-text-secondary, rgba(204,204,204,0.5))',
                 border: `1px solid ${letterFilter === f ? 'rgba(74,74,166,0.3)' : 'transparent'}`,
               }}
               onClick={() => setLetterFilter(f)}
@@ -205,7 +205,7 @@ export function IqraBelajarView({
               style={{
                 background: isAutoPlaying ? 'rgba(212,175,55,0.15)' : 'rgba(42,42,106,0.4)',
                 border: `1px solid ${isAutoPlaying ? 'rgba(212,175,55,0.3)' : 'transparent'}`,
-                color: isAutoPlaying ? '#d4af37' : 'rgba(204,204,204,0.5)',
+                color: isAutoPlaying ? '#d4af37' : 'var(--qp-text-secondary, rgba(204,204,204,0.5))',
               }}
               onClick={startAutoPlay}
             >
@@ -240,8 +240,8 @@ export function IqraBelajarView({
               transition={{ delay: i * 0.015, ...(playingAudio === `letter-grid-${letter.id}` ? { type: 'tween' as const, repeat: Infinity, duration: 1 } : {}) }}
               onClick={() => { setShowLetterDetail(i); playAudio(letter.name, `letter-grid-${letter.id}`) }}
             >
-              <span className={`${learningMode === 'kids' ? 'text-3xl' : 'text-lg'}`} style={{ color: '#ffffff' }}>{letter.letter}</span>
-              <span className={`${learningMode === 'kids' ? 'text-[10px]' : 'text-[9px]'} mt-0.5`} style={{ color: 'rgba(204,204,204,0.5)' }}>{letter.name}</span>
+              <span className={`${learningMode === 'kids' ? 'text-3xl' : 'text-lg'}`} style={{ color: 'var(--qp-text, #ffffff)' }}>{letter.letter}</span>
+              <span className={`${learningMode === 'kids' ? 'text-[10px]' : 'text-[9px]'} mt-0.5`} style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>{letter.name}</span>
               {learningMode === 'kids' && (
                 <span className="absolute bottom-1 right-1 text-[10px]" style={{ color: 'rgba(212,175,55,0.5)' }}>🔊</span>
               )}
@@ -269,9 +269,9 @@ export function IqraBelajarView({
                 onClick={() => playAudio(h.example.replace(/[()]/g, '').trim(), `harakat-${h.id}`, 0.7)}
               >
                 <div className="text-4xl font-arabic mb-1" style={{ color: '#d4af37' }}>{h.symbol}</div>
-                <div className="text-[11px] font-semibold" style={{ color: '#ffffff' }}>{h.name}</div>
+                <div className="text-[11px] font-semibold" style={{ color: 'var(--qp-text, #ffffff)' }}>{h.name}</div>
                 <div className="text-2xl font-arabic my-1" style={{ color: 'rgba(255,255,255,0.7)' }}>{h.nameAr}</div>
-                <div className="text-[9px] mb-1.5" style={{ color: 'rgba(204,204,204,0.5)' }}>{h.desc}</div>
+                <div className="text-[9px] mb-1.5" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>{h.desc}</div>
                 <div className="text-lg font-arabic" style={{ color: '#4a4aa6' }}>{h.example}</div>
                 <Volume2 className="h-3 w-3 mx-auto mt-1.5" style={{ color: 'rgba(74,74,166,0.4)' }} />
               </motion.button>
@@ -290,9 +290,9 @@ export function IqraBelajarView({
                 onClick={() => playAudio(t.example.replace(/[()]/g, '').trim(), `tanwin-${t.id}`, 0.7)}
               >
                 <div className="text-4xl font-arabic mb-1" style={{ color: '#d4af37' }}>{t.symbol}</div>
-                <div className="text-[11px] font-semibold" style={{ color: '#ffffff' }}>{t.name}</div>
+                <div className="text-[11px] font-semibold" style={{ color: 'var(--qp-text, #ffffff)' }}>{t.name}</div>
                 <div className="text-2xl font-arabic my-1" style={{ color: 'rgba(255,255,255,0.7)' }}>{t.nameAr}</div>
-                <div className="text-[9px] mb-1.5" style={{ color: 'rgba(204,204,204,0.5)' }}>{t.desc}</div>
+                <div className="text-[9px] mb-1.5" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>{t.desc}</div>
                 <div className="text-lg font-arabic" style={{ color: '#4a4aa6' }}>{t.example}</div>
                 <Volume2 className="h-3 w-3 mx-auto mt-1.5" style={{ color: 'rgba(74,74,166,0.4)' }} />
               </motion.button>
@@ -311,8 +311,8 @@ export function IqraBelajarView({
                 onClick={() => playAudio(t.example.replace(/[()]/g, '').trim(), `mad-${t.id}`, 0.7)}
               >
                 <div className="text-[11px] font-semibold mb-1" style={{ color: '#d4af37' }}>{t.name}</div>
-                <div className="text-3xl font-arabic my-1" style={{ color: '#ffffff' }}>{t.nameAr}</div>
-                <div className="text-[10px] mb-2" style={{ color: 'rgba(204,204,204,0.5)' }}>{t.desc}</div>
+                <div className="text-3xl font-arabic my-1" style={{ color: 'var(--qp-text, #ffffff)' }}>{t.nameAr}</div>
+                <div className="text-[10px] mb-2" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>{t.desc}</div>
                 <div className="text-xl font-arabic" style={{ color: '#4a4aa6' }}>{t.example}</div>
                 <Volume2 className="h-3 w-3 mx-auto mt-2" style={{ color: 'rgba(74,74,166,0.4)' }} />
               </motion.button>
@@ -397,8 +397,8 @@ function renderIqraContent(
               style={{ background: 'rgba(74,74,166,0.06)', border: '1px solid rgba(74,74,166,0.1)' }}
               onClick={() => playAudio(l.name, `iqra-letter-${l.id}`)}
             >
-              <span className="text-3xl" style={{ color: '#ffffff' }}>{l.letter}</span>
-              <span className="text-[9px] mt-1" style={{ color: 'rgba(204,204,204,0.5)' }}>{l.name}</span>
+              <span className="text-3xl" style={{ color: 'var(--qp-text, #ffffff)' }}>{l.letter}</span>
+              <span className="text-[9px] mt-1" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>{l.name}</span>
             </div>
           ))}
         </div>
@@ -420,7 +420,7 @@ function renderIqraContent(
         <div className="grid grid-cols-3 gap-2">
           {pageItems.map((c, i) => (
             <div key={i} className="aspect-square rounded-xl flex items-center justify-center" style={{ background: 'rgba(106,106,182,0.06)', border: '1px solid rgba(106,106,182,0.1)' }}>
-              <span className="text-2xl" style={{ color: '#ffffff', direction: 'rtl' }}>{c}</span>
+              <span className="text-2xl" style={{ color: 'var(--qp-text, #ffffff)', direction: 'rtl' }}>{c}</span>
             </div>
           ))}
         </div>
@@ -436,9 +436,9 @@ function renderIqraContent(
         <div className="grid grid-cols-2 gap-2">
           {TANWIN_MAD_DATA.map(item => (
             <div key={item.id} className="rounded-xl p-2.5 text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.1)' }}>
-              <div className="text-xl font-arabic" style={{ color: '#ffffff' }}>{item.symbol}</div>
+              <div className="text-xl font-arabic" style={{ color: 'var(--qp-text, #ffffff)' }}>{item.symbol}</div>
               <div className="text-[9px] font-medium mt-1" style={{ color: '#d4af37' }}>{item.name}</div>
-              <div className="text-[10px]" style={{ color: 'rgba(204,204,204,0.4)' }}>{item.desc}</div>
+              <div className="text-[10px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>{item.desc}</div>
             </div>
           ))}
         </div>
@@ -464,7 +464,7 @@ function renderIqraContent(
       <div className="space-y-2">
         {verses.map((v, i) => (
           <div key={i} className="rounded-xl p-3 text-center" style={{ background: `${currentBook.color}06`, border: `1px solid ${currentBook.color}12` }}>
-            <p className="text-xl leading-loose font-arabic" style={{ color: '#ffffff', direction: 'rtl' }}>{v}</p>
+            <p className="text-xl leading-loose font-arabic" style={{ color: 'var(--qp-text, #ffffff)', direction: 'rtl' }}>{v}</p>
           </div>
         ))}
       </div>

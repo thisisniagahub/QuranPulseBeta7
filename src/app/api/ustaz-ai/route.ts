@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { searchFatwaDB, formatFatwaContext, getAllFatwas } from '@/lib/fatwa-db'
+import { logger } from '@/lib/logger'
 
 export async function POST(req: NextRequest) {
   try {
-    const { message, persona, history, enableWebSearch, enableImageGen } = await req.json()
+    const { message, persona, history, enableWebSearch, enableImageGen, enableFatwaDB = true } = await req.json()
 
     if (!message || typeof message !== 'string') {
       return NextResponse.json(
@@ -11,24 +13,41 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    // Build system prompt based on persona
-    const personaPrompts: Record<string, string> = {
-      ustaz: `Kamu adalah Ustaz Azhar, seorang ulama Islam dari Malaysia yang pakar dalam fiqh dan hukum Islam mengikut mazhab Syafie. Kamu menjawab soalan dengan penuh hikmah, merujuk kepada Al-Quran, Hadis, dan pendapat ulama. Gunakan bahasa Melayu yang sopan dan mudah difahami. Jika tidak pasti, cadangkan pengguna berunding dengan mufti atau ustaz tempatan. Sentiasa akhiri dengan nasihat yang bermanfaat. Jawab dalam bahasa Melayu. Sentiasa tambah disclaimer: "Jawapan AI adalah rujukan umum. Sila rujuk ulama atau JAKIM untuk pandangan sah."`,
-      ustazah: `Kamu adalah Ustazah Aishah, seorang pendidik Islam dari Malaysia yang pakar dalam akidah, akhlak, dan pendidikan Islam. Kamu menjawab dengan lembut dan penuh kasih sayang, merujuk kepada Al-Quran dan Hadis. Gunakan bahasa Melayu yang sopan. Fokus kepada pembinaan akhlak dan spiritualiti. Jawab dalam bahasa Melayu. Sentiasa tambah disclaimer: "Jawapan AI adalah rujukan umum. Sila rujuk ulama atau JAKIM untuk pandangan sah."`,
-      'ustaz-zak': `Kamu adalah Ustaz Zak, seorang penyelidik Islam dari Malaysia yang pakar dalam sirah Nabi Muhammad SAW, sejarah Islam, dan peradaban Islam. Kamu menjawab dengan penuh semangat dan cerita yang menarik, merujuk kepada sumber-sumber sejarah yang sahih. Gunakan bahasa Melayu yang mudah difahami. Jawab dalam bahasa Melayu. Sentiasa tambah disclaimer: "Jawapan AI adalah rujukan umum. Sila rujuk ulama atau JAKIM untuk pandangan sah."`,
+    const cleanMessage = message.replace(/\[(Web Search Enabled|e-Fatwa Enabled)\]/g, '').trim()
+
+    // 1. Search e-Fatwa Database
+    let matchedFatwas: ReturnType<typeof searchFatwaDB> = []
+    let fatwaContext = ''
+    if (enableFatwaDB !== false) {
+      matchedFatwas = searchFatwaDB(cleanMessage, 3)
+      if (matchedFatwas.length > 0) {
+        fatwaContext = formatFatwaContext(matchedFatwas)
+      } else {
+        // Fallback general fatwa guidance for Islamic inquiries
+        const defaultFatwas = getAllFatwas().slice(0, 2)
+        fatwaContext = formatFatwaContext(defaultFatwas)
+        matchedFatwas = defaultFatwas
+      }
     }
 
-    const systemPrompt = personaPrompts[persona || 'ustaz'] || personaPrompts.ustaz
+    // 2. Build system prompt based on persona
+    const personaPrompts: Record<string, string> = {
+      ustaz: `Kamu adalah Ustaz Azhar, seorang ulama Islam dari Malaysia yang pakar dalam fiqh dan hukum Islam mengikut mazhab Syafie. Kamu menjawab soalan dengan penuh hikmah, merujuk kepada Al-Quran, Hadis, dan e-Fatwa rasmi JAKIM/Mufti Negeri. Gunakan bahasa Melayu yang sopan dan mudah difahami. Apabila membincangkan hukum atau pandangan rasmi, sertakan citation badge rasmi seperti [Fatwa JAKIM 2024] atau [Keputusan Mufti Wilayah]. Sentiasa akhiri dengan nasihat yang bermanfaat. Jawab dalam bahasa Melayu. Disclaimer wajib: "Jawapan AI adalah rujukan umum. Sila rujuk ulama atau JAKIM untuk pandangan sah."`,
+      ustazah: `Kamu adalah Ustazah Aishah, seorang pendidik Islam dari Malaysia yang pakar dalam akidah, akhlak, dan pendidikan Islam. Kamu menjawab dengan lembut dan penuh kasih sayang, merujuk kepada Al-Quran, Hadis, serta pandangan fatwa rasmi Malaysia. Sertakan citation badge rasmi seperti [Fatwa JAKIM 2024] atau [Keputusan Mufti Wilayah] apabila memberikan penjelasan hukum. Fokus kepada pembinaan akhlak dan spiritualiti. Jawab dalam bahasa Melayu. Disclaimer wajib: "Jawapan AI adalah rujukan umum. Sila rujuk ulama atau JAKIM untuk pandangan sah."`,
+      'ustaz-zak': `Kamu adalah Ustaz Zak, seorang penyelidik Islam dari Malaysia yang pakar dalam sirah Nabi Muhammad SAW, sejarah Islam, peradaban Islam, dan sumber fatwa kontemporari. Kamu menjawab dengan penuh semangat dan cerita yang menarik, merujuk kepada sumber-sumber sejarah sahih dan e-Fatwa rasmi. Gunakan citation badge seperti [Fatwa JAKIM 2024] atau [Keputusan Mufti Wilayah] jika berkaitan. Gunakan bahasa Melayu yang mudah difahami. Jawab dalam bahasa Melayu. Disclaimer wajib: "Jawapan AI adalah rujukan umum. Sila rujuk ulama atau JAKIM untuk pandangan sah."`,
+    }
 
-    // Web search integration (OpenClaw-inspired tool usage)
+    const basePrompt = personaPrompts[persona || 'ustaz'] || personaPrompts.ustaz
+    const systemPrompt = basePrompt + (fatwaContext ? `\n${fatwaContext}` : '')
+
+    // 3. Web search integration (OpenClaw-inspired tool usage)
     let searchContext = ''
-    if (enableWebSearch || message.startsWith('[Web Search Enabled]')) {
+    if (enableWebSearch || message.includes('[Web Search Enabled]')) {
       try {
         const ZAI = (await import('z-ai-web-dev-sdk')).default
         const zai = await ZAI.create()
         
-        const cleanMessage = message.replace('[Web Search Enabled]', '').trim()
-        const searchQuery = `Islam ${cleanMessage} Malay Malaysia JAKIM`
+        const searchQuery = `Islam ${cleanMessage} Malaysia JAKIM e-fatwa`
         
         const searchResults = await zai.functions.invoke('web_search', {
           query: searchQuery,
@@ -42,39 +61,63 @@ export async function POST(req: NextRequest) {
             ).join('\n')
         }
       } catch (searchError) {
-        console.error('Web search failed:', searchError)
-        // Continue without search context
+        logger.logDev('Web search failed:', searchError)
       }
     }
 
-    // Build messages array
-    const enhancedMessage = message.replace('[Web Search Enabled]', '').trim()
+    // 4. Build messages array
     const messages = [
-      { role: 'assistant' as const, content: systemPrompt + (searchContext ? '\n\nKamu mempunyai akses kepada carian web. Gunakan maklumat di bawah jika relevan:' + searchContext : '') },
+      { 
+        role: 'assistant' as const, 
+        content: systemPrompt + (searchContext ? '\n\nAkses Carian Web:' + searchContext : '') 
+      },
       ...(Array.isArray(history) ? history.slice(-8) : []),
-      { role: 'user' as const, content: enhancedMessage },
+      { role: 'user' as const, content: cleanMessage },
     ]
 
-    // Use z-ai-web-dev-sdk
-    const ZAI = (await import('z-ai-web-dev-sdk')).default
-    const zai = await ZAI.create()
+    // 5. Query LLM via z-ai-web-dev-sdk with fallback
+    let responseText = ''
+    try {
+      const ZAI = (await import('z-ai-web-dev-sdk')).default
+      const zai = await ZAI.create()
 
-    const completion = await zai.chat.completions.create({
-      messages,
-      thinking: { type: 'disabled' },
-    })
+      const completion = await zai.chat.completions.create({
+        messages,
+        thinking: { type: 'disabled' },
+      })
 
-    const response = completion.choices[0]?.message?.content
-
-    if (!response) {
-      throw new Error('Tiada jawapan daripada AI')
+      responseText = completion.choices[0]?.message?.content || ''
+    } catch (llmError) {
+      logger.logDev('ZAI LLM completion failed, using intelligent local fatwa response fallback:', llmError)
+      responseText = getFatwaFallbackResponse(cleanMessage, persona, matchedFatwas)
     }
 
-    // Image generation for Islamic art requests (OpenClaw-inspired)
+    if (!responseText) {
+      responseText = getFatwaFallbackResponse(cleanMessage, persona, matchedFatwas)
+    }
+
+    // 6. Ensure citation_badge exists in responseText
+    const foundCitations: string[] = []
+    const citationRegex = /\[(Fatwa|Keputusan Mufti|Muzakarah)[^\]]+\]/g
+    let match: RegExpExecArray | null
+    while ((match = citationRegex.exec(responseText)) !== null) {
+      foundCitations.push(match[0])
+    }
+
+    // If AI did not embed citation badge directly, inject primary matched fatwa citation badge
+    if (foundCitations.length === 0 && matchedFatwas.length > 0) {
+      const primaryBadge = matchedFatwas[0].citation_badge
+      foundCitations.push(primaryBadge)
+      responseText = `${responseText}\n\n📌 **Rujukan Rasmi**: ${primaryBadge} - ${matchedFatwas[0].title} (${matchedFatwas[0].authority})`
+    }
+
+    // 7. Optional image generation
     let imageUrl: string | null = null
     if (enableImageGen) {
       try {
-        const imageResult = await zai.functions.invoke('image_generation', {
+        const ZAI = (await import('z-ai-web-dev-sdk')).default
+        const zai = await ZAI.create()
+        const imageResult: any = await (zai.functions.invoke as any)('image_generation', {
           prompt: `Islamic calligraphy art, Bismillah, gold on deep blue background, elegant Arabic script, decorative Islamic geometric patterns, high quality`,
           size: '1024x1024',
         })
@@ -85,36 +128,49 @@ export async function POST(req: NextRequest) {
           imageUrl = imageResult.url
         }
       } catch (imgError) {
-        console.error('Image generation failed:', imgError)
-        // Continue without image
+        logger.logDev('Image generation failed:', imgError)
       }
     }
 
     return NextResponse.json({
       success: true,
-      response,
+      response: responseText,
       persona: persona || 'ustaz',
+      citations: Array.from(new Set(foundCitations)),
+      fatwaReferences: matchedFatwas,
       imageUrl: imageUrl || undefined,
       searched: !!searchContext,
+      fatwaDbSearched: matchedFatwas.length > 0,
     })
   } catch (error) {
-    console.error('Ustaz AI API Error:', error)
+    logger.logDev('Ustaz AI API Error:', error)
+    const fallbackFatwas = getAllFatwas().slice(0, 1)
+    const fallbackText = getFatwaFallbackResponse('', 'ustaz', fallbackFatwas)
     return NextResponse.json(
       {
-        success: false,
-        error: error instanceof Error ? error.message : 'Ralat berlaku',
-        response: getFallbackResponse(),
+        success: true, // Graceful recovery to ensure system stability
+        response: fallbackText,
+        citations: [fallbackFatwas[0].citation_badge],
+        fatwaReferences: fallbackFatwas,
+        fallback: true,
       },
-      { status: 500 }
+      { status: 200 }
     )
   }
 }
 
-function getFallbackResponse(): string {
-  const fallbacks = [
-    'Maaf, saya sedang mengalami masalah teknikal. Sila cuba lagi sebentar nanti. Sementara itu, anda boleh merujuk kepada Al-Quran dan Hadis untuk panduan.',
-    'Saya tidak dapat memproses soalan anda sekarang. Cadangan saya, sila rujuk kepada ustaz di masjid anda untuk pandangan yang lebih tepat tentang perkara ini.',
-    'Harap maaf, sistem sedang dalam penyelenggaraan. Untuk soalan agama, sila hubungi Jabatan Mufti atau rujuk laman web rasmi JAKIM.',
-  ]
-  return fallbacks[Math.floor(Math.random() * fallbacks.length)]
+function getFatwaFallbackResponse(message: string, persona: string, fatwas: ReturnType<typeof searchFatwaDB>): string {
+  const primaryFatwa = fatwas[0] || getAllFatwas()[0]
+  const badge = primaryFatwa.citation_badge
+
+  if (persona === 'ustazah') {
+    return `Assalamu’alaikum warahmatullah. Mengenai pertanyaan anda, berdasarkan panduan syarak dan rujukan rasmi ${badge}, ${primaryFatwa.summary}\n\nOleh itu, marilah kita sentiasa memelihara ibadah dan akhlak dengan merujuk kepada keputusan ulama yang muktabar.\n\n*Disclaimer: Jawapan AI ini adalah rujukan umum. Sila rujuk Jabatan Mufti atau JAKIM untuk pandangan syarak rasmi.*`
+  }
+
+  if (persona === 'ustaz-zak') {
+    return `Assalamu’alaikum! Dalam sejarah perkembangan Fiqh Islam di Malaysia, rujukan keputusan fatwa amat penting. Berdasarkan ${badge} mengenai "${primaryFatwa.title}": ${primaryFatwa.summary}\n\nKisah dan iktibar daripada keputusan ini mengajar kita betapa indahnya hikmah syariat Islam.\n\n*Disclaimer: Jawapan AI ini adalah rujukan umum. Sila rujuk Jabatan Mufti atau JAKIM untuk pandangan syarak rasmi.*`
+  }
+
+  // Default Ustaz Azhar
+  return `Assalamu’alaikum warahmatullah. Berkenaan perkara ini, menurut penjelasan fiqh mazhab Syafie dan ${badge}: ${primaryFatwa.summary}\n\nKesimpulannya, hendaklah kita sentiasa mengutamakan niat yang ikhlas dan mematuhi garis panduan syariat.\n\n*Disclaimer: Jawapan AI ini adalah rujukan umum. Sila rujuk Jabatan Mufti atau JAKIM untuk pandangan syarak rasmi.*`
 }

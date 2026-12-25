@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { quranService } from '@/lib/quran-service'
+import { logger } from '@/lib/logger'
 
 export const dynamic = 'force-dynamic'
 
@@ -10,6 +11,8 @@ export async function GET(request: NextRequest) {
     const { searchParams } = request.nextUrl
     const numberParam = searchParams.get('number')
     const edition = searchParams.get('edition') || undefined
+
+    logger.logDev('GET /api/quran/surah params:', { numberParam, edition })
 
     if (!numberParam) {
       // If no number, return full surah list
@@ -38,6 +41,7 @@ export async function GET(request: NextRequest) {
     })
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Failed to fetch surah'
+    logger.logDev('Quran Surah API Error:', error)
     return NextResponse.json(
       { success: false, error: message },
       { status: 500 }

@@ -1,5 +1,6 @@
 'use client'
 
+import { logger } from '@/lib/logger'
 import { useState, useEffect } from 'react'
 
 export function useQibla() {
@@ -20,16 +21,17 @@ export function useQibla() {
 
     // iOS 13+ requires permission
     const requestPermission = async () => {
-      if (typeof DeviceOrientationEvent !== 'undefined' &&
-        typeof (DeviceOrientationEvent as DeviceOrientationEvent & { requestPermission?: () => Promise<string> }).requestPermission === 'function') {
+      const DeviceOrientationEventIOS = DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> }
+      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEventIOS.requestPermission === 'function') {
         try {
-          const permission = await (DeviceOrientationEvent as DeviceOrientationEvent & { requestPermission: () => Promise<string> }).requestPermission()
+          const permission = await DeviceOrientationEventIOS.requestPermission()
           if (permission === 'granted') {
             window.addEventListener('deviceorientation', handleOrientation)
           }
-        } catch {
+        } catch (error) {
           // Permission denied
-        }
+          logger.error(error instanceof Error ? error.message : String(error))
+}
       } else {
         window.addEventListener('deviceorientation', handleOrientation)
       }

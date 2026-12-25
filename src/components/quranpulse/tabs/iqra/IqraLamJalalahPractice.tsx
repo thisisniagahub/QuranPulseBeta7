@@ -95,8 +95,8 @@ export function IqraLamJalalahPractice({ playAudio, addXp, playingAudio }: IqraL
           <span className="text-lg">🕌</span>
         </div>
         <div>
-          <h3 className="text-sm font-bold" style={{ color: '#ffffff' }}>Lam Jalalah</h3>
-          <p className="text-[10px]" style={{ color: 'rgba(204,204,204,0.5)' }}>Sebutan &quot;Allah&quot; — Tebal atau Nipis</p>
+          <h3 className="text-sm font-bold" style={{ color: 'var(--qp-text, #ffffff)' }}>Lam Jalalah</h3>
+          <p className="text-[10px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>Sebutan &quot;Allah&quot; — Tebal atau Nipis</p>
         </div>
       </div>
 
@@ -131,7 +131,7 @@ export function IqraLamJalalahPractice({ playAudio, addXp, playingAudio }: IqraL
                   >
                     {ex.type === 'tebal' ? 'Tebal (Thick)' : 'Nipis (Thin)'}
                   </span>
-                  <span className="text-[9px]" style={{ color: 'rgba(204,204,204,0.4)' }}>{ex.reason}</span>
+                  <span className="text-[9px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>{ex.reason}</span>
                 </div>
                 <div className="flex items-center justify-center gap-1 mt-2">
                   <Volume2 className="h-3.5 w-3.5" style={{ color: ex.color }} />
@@ -158,7 +158,7 @@ export function IqraLamJalalahPractice({ playAudio, addXp, playingAudio }: IqraL
                 <div className="h-2.5 w-2.5 rounded-full" style={{ background: TEBAL_COLOR }} />
                 <span className="text-[10px] font-semibold" style={{ color: TEBAL_COLOR }}>Tebal (Thick)</span>
               </div>
-              <p className="text-[9px]" style={{ color: 'rgba(204,204,204,0.5)' }}>
+              <p className="text-[9px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>
                 Selepas Fathah atau Dhammah
               </p>
               <div className="text-lg font-arabic mt-1" style={{ color: TEBAL_COLOR, direction: 'rtl' as const }}>اَللَّهُ</div>
@@ -168,7 +168,7 @@ export function IqraLamJalalahPractice({ playAudio, addXp, playingAudio }: IqraL
                 <div className="h-2.5 w-2.5 rounded-full" style={{ background: NIPIS_COLOR }} />
                 <span className="text-[10px] font-semibold" style={{ color: NIPIS_COLOR }}>Nipis (Thin)</span>
               </div>
-              <p className="text-[9px]" style={{ color: 'rgba(204,204,204,0.5)' }}>
+              <p className="text-[9px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>
                 Selepas Kasrah
               </p>
               <div className="text-lg font-arabic mt-1" style={{ color: NIPIS_COLOR, direction: 'rtl' as const }}>اَللَّهِ</div>
@@ -177,15 +177,15 @@ export function IqraLamJalalahPractice({ playAudio, addXp, playingAudio }: IqraL
 
           {/* Rule Summary */}
           <div className="rounded-xl p-3" style={{ background: 'rgba(42,42,106,0.3)', border: '1px solid rgba(74,74,166,0.1)' }}>
-            <div className="text-[9px] uppercase tracking-wide mb-1.5" style={{ color: 'rgba(204,204,204,0.4)' }}>Peraturan Ringkas</div>
+            <div className="text-[9px] uppercase tracking-wide mb-1.5" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>Peraturan Ringkas</div>
             <div className="space-y-1.5">
               <div className="flex items-center gap-2">
                 <div className="h-1.5 w-1.5 rounded-full" style={{ background: TEBAL_COLOR }} />
-                <span className="text-[10px]" style={{ color: '#ffffff' }}>Fathah/Dhammah sebelum &quot;Allah&quot; → <strong style={{ color: TEBAL_COLOR }}>Tebal</strong></span>
+                <span className="text-[10px]" style={{ color: 'var(--qp-text, #ffffff)' }}>Fathah/Dhammah sebelum &quot;Allah&quot; → <strong style={{ color: TEBAL_COLOR }}>Tebal</strong></span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="h-1.5 w-1.5 rounded-full" style={{ background: NIPIS_COLOR }} />
-                <span className="text-[10px]" style={{ color: '#ffffff' }}>Kasrah sebelum &quot;Allah&quot; → <strong style={{ color: NIPIS_COLOR }}>Nipis</strong></span>
+                <span className="text-[10px]" style={{ color: 'var(--qp-text, #ffffff)' }}>Kasrah sebelum &quot;Allah&quot; → <strong style={{ color: NIPIS_COLOR }}>Nipis</strong></span>
               </div>
             </div>
           </div>
@@ -209,7 +209,7 @@ export function IqraLamJalalahPractice({ playAudio, addXp, playingAudio }: IqraL
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Zap className="h-4 w-4" style={{ color: '#8b5cf6' }} />
-              <span className="text-xs font-semibold" style={{ color: '#ffffff' }}>Kuiz Lam Jalalah</span>
+              <span className="text-xs font-semibold" style={{ color: 'var(--qp-text, #ffffff)' }}>Kuiz Lam Jalalah</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[10px] px-2 py-0.5 rounded-full" style={{ background: 'rgba(34,197,94,0.12)', color: '#22c55e' }}>
@@ -223,7 +223,7 @@ export function IqraLamJalalahPractice({ playAudio, addXp, playingAudio }: IqraL
                 style={{ background: 'rgba(42,42,106,0.5)' }}
                 onClick={() => { setQuizMode(false); setQuizQuestion(null) }}
               >
-                <XIcon className="h-3 w-3" style={{ color: 'rgba(204,204,204,0.5)' }} />
+                <XIcon className="h-3 w-3" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }} />
               </button>
             </div>
           </div>
@@ -245,7 +245,7 @@ export function IqraLamJalalahPractice({ playAudio, addXp, playingAudio }: IqraL
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
           >
-            <div className="text-[10px] mb-2" style={{ color: 'rgba(204,204,204,0.5)' }}>
+            <div className="text-[10px] mb-2" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>
               Apakah sebutan Lam Jalalah di sini?
             </div>
             <div className="text-3xl font-arabic mb-2" style={{ color: '#d4af37', direction: 'rtl' as const }}>
@@ -278,7 +278,7 @@ export function IqraLamJalalahPractice({ playAudio, addXp, playingAudio }: IqraL
             >
               <div className="text-2xl mb-1">💪</div>
               <div className="text-[11px] font-semibold" style={{ color: TEBAL_COLOR }}>Tebal</div>
-              <div className="text-[9px]" style={{ color: 'rgba(204,204,204,0.4)' }}>Thick — Fathah/Dhammah</div>
+              <div className="text-[9px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>Thick — Fathah/Dhammah</div>
               {quizAnswered && quizQuestion.answer === 'tebal' && <CheckCircle className="h-4 w-4 mx-auto mt-1" style={{ color: TEBAL_COLOR }} />}
             </motion.button>
 
@@ -298,7 +298,7 @@ export function IqraLamJalalahPractice({ playAudio, addXp, playingAudio }: IqraL
             >
               <div className="text-2xl mb-1">🪶</div>
               <div className="text-[11px] font-semibold" style={{ color: NIPIS_COLOR }}>Nipis</div>
-              <div className="text-[9px]" style={{ color: 'rgba(204,204,204,0.4)' }}>Thin — Kasrah</div>
+              <div className="text-[9px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>Thin — Kasrah</div>
               {quizAnswered && quizQuestion.answer === 'nipis' && <CheckCircle className="h-4 w-4 mx-auto mt-1" style={{ color: NIPIS_COLOR }} />}
             </motion.button>
           </div>
@@ -329,7 +329,7 @@ export function IqraLamJalalahPractice({ playAudio, addXp, playingAudio }: IqraL
                     </>
                   )}
                 </div>
-                <div className="text-[9px]" style={{ color: 'rgba(204,204,204,0.5)' }}>{quizQuestion.explanation}</div>
+                <div className="text-[9px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>{quizQuestion.explanation}</div>
                 <button
                   className="mt-2 px-3 py-1.5 rounded-lg text-[10px] flex items-center gap-1"
                   style={{
@@ -364,8 +364,8 @@ export function IqraLamJalalahPractice({ playAudio, addXp, playingAudio }: IqraL
           animate={{ opacity: 1, y: 0 }}
         >
           <Trophy className="h-8 w-8 mx-auto mb-2" style={{ color: '#d4af37' }} />
-          <div className="text-sm font-bold mb-1" style={{ color: '#ffffff' }}>Pusingan Selesai!</div>
-          <div className="text-[11px]" style={{ color: 'rgba(204,204,204,0.6)' }}>
+          <div className="text-sm font-bold mb-1" style={{ color: 'var(--qp-text, #ffffff)' }}>Pusingan Selesai!</div>
+          <div className="text-[11px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.6))' }}>
             Skor: <span style={{ color: '#22c55e' }}>{quizScore}</span>/{quizTotal} betul
           </div>
           <div className="text-[11px] mt-1" style={{ color: '#d4af37' }}>

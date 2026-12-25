@@ -1,7 +1,12 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next'
+
+const isMobileBuild = process.env.NEXT_PUBLIC_BUILD_TARGET === 'mobile' || process.env.CAPACITOR_BUILD === 'true';
 
 const nextConfig: NextConfig = {
-  output: "standalone",
+  output: isMobileBuild ? "export" : "standalone",
+  images: {
+    unoptimized: true,
+  },
   typescript: {
     ignoreBuildErrors: true,
   },

@@ -41,6 +41,18 @@ export interface TasbihSession {
 
 type TasbihVibrationPattern = 'short' | 'medium' | 'long'
 
+export interface IbadahRecord {
+  date: string
+  solat: {
+    subuh: boolean
+    zohor: boolean
+    asar: boolean
+    maghrib: boolean
+    isyak: boolean
+  }
+  puasa: 'none' | 'sunat' | 'fardu'
+}
+
 interface QuranPulseState {
   // Navigation
   activeTab: TabId
@@ -61,7 +73,6 @@ interface QuranPulseState {
 
   // Reading state
   lastReadSurah: number | null
-  lastReadVerse: number | null
   lastReadAyah: number
   lastReadSurahName: string
   fontSize: 'small' | 'medium' | 'large'
@@ -109,12 +120,9 @@ interface QuranPulseState {
   showTasbihModal: boolean
   setShowTasbihModal: (show: boolean) => void
 
-  // Prayer zone (JAKIM) — aliased for IbadahTab compatibility
+  // Prayer zone (JAKIM)
   selectedZone: string
   setSelectedZone: (zone: string) => void
-  // Aliases used by IbadahTab
-  prayerZone: string
-  setPrayerZone: (zone: string) => void
 
   // Hafazan progress (spaced repetition)
   hafazanProgress: HafazanVerseProgress[]
@@ -128,9 +136,6 @@ interface QuranPulseState {
   isVerseBookmarked: (surahId: number, verseNumber: number) => boolean
   toggleSurahBookmark: (surahId: number) => void
   isSurahBookmarked: (surahId: number) => boolean
-  toggleBookmark: (id: string) => void
-  isBookmarked: (id: string) => boolean
-  bookmarkedIds: string[]
   setLastRead: (surahId: number, verseNumber: number) => void
   setFontSize: (size: 'small' | 'medium' | 'large') => void
 
@@ -147,6 +152,12 @@ interface QuranPulseState {
   clearRecentSearches: () => void
   audioSleepTimer: number // minutes, 0 = off
   setAudioSleepTimer: (minutes: number) => void
+
+  // Ibadah Tracker
+  ibadahRecords: Record<string, IbadahRecord>
+  updateIbadahSolat: (date: string, waktu: keyof IbadahRecord['solat'], completed: boolean) => void
+  updateIbadahPuasa: (date: string, type: IbadahRecord['puasa']) => void
+  getIbadahRecord: (date: string) => IbadahRecord
 }
 
 // Spaced repetition intervals in milliseconds
@@ -197,7 +208,6 @@ export const useQuranPulseStore = create<QuranPulseState>()(
 
       // Reading state
       lastReadSurah: null,
-      lastReadVerse: null,
       lastReadAyah: 1,
       lastReadSurahName: 'Al-Fatihah',
       fontSize: 'medium',
@@ -279,11 +289,9 @@ export const useQuranPulseStore = create<QuranPulseState>()(
       showTasbihModal: false,
       setShowTasbihModal: (show) => set({ showTasbihModal: show }),
 
-      // Prayer zone (JAKIM) — with aliases
+      // Prayer zone (JAKIM)
       selectedZone: 'WPKL01',
-      setSelectedZone: (zone) => set({ selectedZone: zone, prayerZone: zone }),
-      prayerZone: 'WPKL01',
-      setPrayerZone: (zone) => set({ selectedZone: zone, prayerZone: zone }),
+      setSelectedZone: (zone) => set({ selectedZone: zone }),
 
       // Hafazan progress (spaced repetition)
       hafazanProgress: [],
@@ -381,26 +389,10 @@ export const useQuranPulseStore = create<QuranPulseState>()(
         return get().bookmarkedSurahs.some((b) => b.surahId === surahId)
       },
 
-      toggleBookmark: (id) => {
-        const { bookmarkedIds } = get()
-        if (bookmarkedIds.includes(id)) {
-          set({ bookmarkedIds: bookmarkedIds.filter((b) => b !== id) })
-        } else {
-          set({ bookmarkedIds: [...bookmarkedIds, id] })
-        }
-      },
-
-      isBookmarked: (id) => {
-        return get().bookmarkedIds.includes(id)
-      },
-
-      bookmarkedIds: [] as string[],
-
       setLastRead: (surahId, verseNumber) => {
         const surah = SURAH_LIST.find((s) => s.id === surahId)
         set({
           lastReadSurah: surahId,
-          lastReadVerse: verseNumber,
           lastReadAyah: verseNumber,
           lastReadSurahName: surah?.nameMs || '',
         })
@@ -434,9 +426,69 @@ export const useQuranPulseStore = create<QuranPulseState>()(
       clearRecentSearches: () => set({ recentSearches: [] }),
       audioSleepTimer: 0,
       setAudioSleepTimer: (minutes) => set({ audioSleepTimer: minutes }),
+
+      // Ibadah Tracker
+      ibadahRecords: {},
+      updateIbadahSolat: (date, waktu, completed) => {
+        set((state) => {
+          const record = state.ibadahRecords[date] || {
+            date,
+            solat: { subuh: false, zohor: false, asar: false, maghrib: false, isyak: false },
+            puasa: 'none'
+          }
+          return {
+            ibadahRecords: {
+              ...state.ibadahRecords,
+              [date]: {
+                ...record,
+                solat: { ...record.solat, [waktu]: completed }
+              }
+            }
+          }
+        })
+      },
+      updateIbadahPuasa: (date, type) => {
+        set((state) => {
+          const record = state.ibadahRecords[date] || {
+            date,
+            solat: { subuh: false, zohor: false, asar: false, maghrib: false, isyak: false },
+            puasa: 'none'
+          }
+          return {
+            ibadahRecords: {
+              ...state.ibadahRecords,
+              [date]: { ...record, puasa: type }
+            }
+          }
+        })
+      },
+      getIbadahRecord: (date) => {
+        return get().ibadahRecords[date] || {
+          date,
+          solat: { subuh: false, zohor: false, asar: false, maghrib: false, isyak: false },
+          puasa: 'none'
+        }
+      },
     }),
     {
       name: 'quranpulse-storage',
+      version: 1,
+      migrate: (persistedState: any, version: number) => {
+        if (version === 0 || !version) {
+          if (persistedState.prayerZone) {
+            persistedState.selectedZone = persistedState.prayerZone
+            delete persistedState.prayerZone
+          }
+          if (persistedState.lastReadVerse !== undefined) {
+            persistedState.lastReadAyah = persistedState.lastReadVerse
+            delete persistedState.lastReadVerse
+          }
+          if (persistedState.bookmarkedIds) {
+            delete persistedState.bookmarkedIds
+          }
+        }
+        return persistedState
+      },
       storage: createJSONStorage(() => {
         // Use localStorage if available, otherwise in-memory
         if (typeof window !== 'undefined') {
@@ -456,9 +508,7 @@ export const useQuranPulseStore = create<QuranPulseState>()(
         streak: state.streak,
         bookmarkedVerses: state.bookmarkedVerses,
         bookmarkedSurahs: state.bookmarkedSurahs,
-        bookmarkedIds: state.bookmarkedIds,
         lastReadSurah: state.lastReadSurah,
-        lastReadVerse: state.lastReadVerse,
         lastReadAyah: state.lastReadAyah,
         lastReadSurahName: state.lastReadSurahName,
         fontSize: state.fontSize,
@@ -473,13 +523,13 @@ export const useQuranPulseStore = create<QuranPulseState>()(
         iqraTajwidMastered: state.iqraTajwidMastered,
         iqraHafazanProgress: state.iqraHafazanProgress,
         selectedZone: state.selectedZone,
-        prayerZone: state.prayerZone,
         hafazanProgress: state.hafazanProgress,
         khatamPages: state.khatamPages,
         nightReadingMode: state.nightReadingMode,
         arabicFontSize: state.arabicFontSize,
         recentSearches: state.recentSearches,
         audioSleepTimer: state.audioSleepTimer,
+        ibadahRecords: state.ibadahRecords,
       }),
     }
   )

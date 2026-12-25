@@ -5,7 +5,7 @@ import { motion } from 'framer-motion'
 import {
   Bookmark, ChevronLeft, ChevronRight, Mic, MicOff,
   BookMarked, Loader2, CheckCircle2, AlertCircle,
-  Zap, Target, RefreshCw, Brain,
+  Zap, Target, RefreshCw, Brain, Eye, EyeOff,
 } from 'lucide-react'
 import { SURAH_LIST, getSurahVerses, getSurahName } from '@/lib/quran-data'
 import { useQuranPulseStore } from '@/stores/quranpulse-store'
@@ -47,6 +47,7 @@ export function QuranTab() {
   const [hafazanPhase, setHafazanPhase] = useState<HafazanPhase>('select')
   const [hafazanRevealLevel, setHafazanRevealLevel] = useState(0)
   const [hafazanHidden, setHafazanHidden] = useState<Set<number>>(new Set())
+  const [blindRevealedWords, setBlindRevealedWords] = useState<Set<number>>(new Set())
 
   // Recite state
   const [isRecording, setIsRecording] = useState(false)
@@ -300,7 +301,7 @@ export function QuranTab() {
             <button className="flex items-center gap-1 text-sm" style={{ color: '#4a4aa6' }} onClick={() => setSelectedJuz(null)}>
               <ChevronLeft className="h-5 w-5" /> Semua Juz
             </button>
-            <div className="text-sm font-semibold" style={{ color: '#ffffff' }}>Juz {selectedJuz}</div>
+            <div className="text-sm font-semibold" style={{ color: 'var(--qp-text, #ffffff)' }}>Juz {selectedJuz}</div>
             <div className="w-16" />
           </div>
           <div className="space-y-1.5">
@@ -314,11 +315,11 @@ export function QuranTab() {
                 <div className="flex items-center gap-3">
                   <div className="h-9 w-9 flex items-center justify-center rounded-lg text-xs font-bold" style={{ background: 'rgba(74,74,166,0.15)', color: '#4a4aa6' }}>{surah.id}</div>
                   <div>
-                    <div className="text-sm font-medium" style={{ color: '#ffffff' }}>{surah.nameMs}</div>
-                    <span className="text-xs" style={{ color: 'rgba(204,204,204,0.4)' }}>{surah.versesCount} ayat</span>
+                    <div className="text-sm font-medium" style={{ color: 'var(--qp-text, #ffffff)' }}>{surah.nameMs}</div>
+                    <span className="text-xs" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>{surah.versesCount} ayat</span>
                   </div>
                 </div>
-                <span className="text-lg font-arabic" style={{ color: 'rgba(204,204,204,0.6)' }}>{surah.name}</span>
+                <span className="text-lg font-arabic" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.6))' }}>{surah.name}</span>
               </div>
             ))}
           </div>
@@ -345,11 +346,11 @@ export function QuranTab() {
               <div className="flex items-center gap-2 mb-2">
                 <div className="h-7 w-7 rounded-lg flex items-center justify-center text-xs font-bold" style={{ background: 'rgba(212,175,55,0.15)', color: '#d4af37' }}>{juz}</div>
                 <div>
-                  <div className="text-xs font-semibold" style={{ color: '#ffffff' }}>Juz {juz}</div>
-                  <div className="text-[10px]" style={{ color: 'rgba(204,204,204,0.4)' }}>{totalVerses} ayat</div>
+                  <div className="text-xs font-semibold" style={{ color: 'var(--qp-text, #ffffff)' }}>Juz {juz}</div>
+                  <div className="text-[10px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>{totalVerses} ayat</div>
                 </div>
               </div>
-              <div className="text-[10px] line-clamp-1" style={{ color: 'rgba(204,204,204,0.5)' }}>
+              <div className="text-[10px] line-clamp-1" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>
                 {surahs.slice(0, 3).map(s => s.nameMs).join(' · ')}
               </div>
               <div className="h-1 rounded-full mt-2 overflow-hidden" style={{ background: 'rgba(74,74,166,0.15)' }}>
@@ -375,7 +376,7 @@ export function QuranTab() {
           </h3>
           {bookmarkedSurahs.length === 0 ? (
             <div className="rounded-xl p-4 text-center" style={{ background: 'rgba(42,42,106,0.3)' }}>
-              <p className="text-xs" style={{ color: 'rgba(204,204,204,0.4)' }}>Belum ada surah ditanda</p>
+              <p className="text-xs" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>Belum ada surah ditanda</p>
             </div>
           ) : (
             <div className="space-y-1.5">
@@ -389,8 +390,8 @@ export function QuranTab() {
                   <div className="flex items-center gap-3">
                     <div className="h-8 w-8 rounded-lg flex items-center justify-center text-xs font-bold" style={{ background: 'rgba(212,175,55,0.15)', color: '#d4af37' }}>{surah.id}</div>
                     <div>
-                      <div className="text-sm font-medium" style={{ color: '#ffffff' }}>{surah.nameMs}</div>
-                      <span className="text-[10px]" style={{ color: 'rgba(204,204,204,0.4)' }}>{surah.versesCount} ayat</span>
+                      <div className="text-sm font-medium" style={{ color: 'var(--qp-text, #ffffff)' }}>{surah.nameMs}</div>
+                      <span className="text-[10px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>{surah.versesCount} ayat</span>
                     </div>
                   </div>
                   <button onClick={(e) => { e.stopPropagation(); store.toggleSurahBookmark(surah.id) }}>
@@ -408,7 +409,7 @@ export function QuranTab() {
           </h3>
           {bookmarkedVersesList.length === 0 ? (
             <div className="rounded-xl p-4 text-center" style={{ background: 'rgba(42,42,106,0.3)' }}>
-              <p className="text-xs" style={{ color: 'rgba(204,204,204,0.4)' }}>Belum ada ayat ditanda</p>
+              <p className="text-xs" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>Belum ada ayat ditanda</p>
             </div>
           ) : (
             <div className="space-y-1.5">
@@ -422,8 +423,8 @@ export function QuranTab() {
                     onClick={() => { setSelectedSurah(bv.surahId); setReadingMode('surah'); setView('reader') }}
                   >
                     <div>
-                      <div className="text-sm font-medium" style={{ color: '#ffffff' }}>{surah?.nameMs} : {bv.verseNumber}</div>
-                      <span className="text-[10px]" style={{ color: 'rgba(204,204,204,0.4)' }}>Ayat {bv.verseNumber}</span>
+                      <div className="text-sm font-medium" style={{ color: 'var(--qp-text, #ffffff)' }}>{surah?.nameMs} : {bv.verseNumber}</div>
+                      <span className="text-[10px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>Ayat {bv.verseNumber}</span>
                     </div>
                     <button onClick={(e) => { e.stopPropagation(); store.toggleVerseBookmark(bv.surahId, bv.verseNumber) }}>
                       <Bookmark className="h-4 w-4" style={{ color: '#4a4aa6' }} fill="#4a4aa6" />
@@ -463,16 +464,39 @@ export function QuranTab() {
           </div>
 
           <div className="rounded-xl p-6 text-center mb-3" style={{ background: 'rgba(42,42,106,0.4)', border: '1px solid rgba(74,74,166,0.15)' }}>
-            <div className="text-xs mb-2" style={{ color: 'rgba(204,204,204,0.5)' }}>
+            <div className="text-xs mb-2" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>
               {surahInfo?.nameMs} : {currentVerse?.verseNumber}
             </div>
             {currentVerse && (
               <>
-                <p className="text-2xl font-arabic leading-[2.5]" style={{ color: hafazanHidden.has(hafazanRevealLevel) ? 'rgba(204,204,204,0.15)' : '#ffffff', direction: 'rtl' }}>
-                  {currentVerse.arabic}
-                </p>
+                <div className="text-2xl font-arabic leading-[2.5]" style={{ direction: 'rtl' }}>
+                  {currentVerse.arabic.split(/\s+/).filter(Boolean).map((word, wIdx) => {
+                    const isHidden = hafazanHidden.has(hafazanRevealLevel) && !blindRevealedWords.has(wIdx);
+                    return (
+                      <span
+                        key={wIdx}
+                        className="inline-block mx-1 cursor-pointer transition-all duration-300"
+                        style={{
+                          color: isHidden ? 'transparent' : 'var(--qp-text, #ffffff)',
+                          textShadow: isHidden ? '0 0 15px rgba(255,255,255,0.3)' : 'none',
+                          borderBottom: isHidden ? '1px dashed rgba(204,204,204,0.2)' : 'none',
+                          filter: isHidden ? 'blur(3px)' : 'none'
+                        }}
+                        onClick={() => {
+                          if (isHidden) {
+                            setBlindRevealedWords(prev => new Set(prev).add(wIdx))
+                          }
+                        }}
+                      >
+                        {word}
+                      </span>
+                    )
+                  })}
+                </div>
                 {hafazanHidden.has(hafazanRevealLevel) && (
-                  <p className="text-xs mt-2" style={{ color: 'rgba(204,204,204,0.3)' }}>Ketik untuk mendedahkan</p>
+                  <p className="text-[10px] mt-4 flex items-center justify-center gap-1.5" style={{ color: '#d4af37' }}>
+                    <EyeOff className="h-3 w-3" /> Ketik perkataan yang kabur untuk mendedahkannya
+                  </p>
                 )}
               </>
             )}
@@ -480,18 +504,22 @@ export function QuranTab() {
 
           <div className="flex gap-2">
             <button
-              className="flex-1 py-3 rounded-xl text-xs font-medium"
-              style={{ background: 'rgba(212,175,55,0.15)', color: '#d4af37', border: '1px solid rgba(212,175,55,0.3)' }}
+              className="flex-1 py-3 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5 transition-all"
+              style={{ background: hafazanHidden.has(hafazanRevealLevel) ? 'rgba(212,175,55,0.15)' : 'rgba(74,74,166,0.15)', color: hafazanHidden.has(hafazanRevealLevel) ? '#d4af37' : '#4a4aa6', border: `1px solid ${hafazanHidden.has(hafazanRevealLevel) ? 'rgba(212,175,55,0.3)' : 'rgba(74,74,166,0.3)'}` }}
               onClick={() => {
                 setHafazanHidden(prev => {
                   const next = new Set(prev)
-                  if (next.has(hafazanRevealLevel)) next.delete(hafazanRevealLevel)
-                  else next.add(hafazanRevealLevel)
+                  if (next.has(hafazanRevealLevel)) {
+                    next.delete(hafazanRevealLevel)
+                  } else {
+                    next.add(hafazanRevealLevel)
+                    setBlindRevealedWords(new Set())
+                  }
                   return next
                 })
               }}
             >
-              {hafazanHidden.has(hafazanRevealLevel) ? 'Dedahkan' : 'Sembunyikan'}
+              {hafazanHidden.has(hafazanRevealLevel) ? <><Eye className="h-4 w-4" /> Dedahkan</> : <><EyeOff className="h-4 w-4" /> Blind Mode</>}
             </button>
             <button
               className="flex-1 py-3 rounded-xl text-xs font-medium"
@@ -499,6 +527,7 @@ export function QuranTab() {
               onClick={() => {
                 if (hafazanRevealLevel < verses.length - 1) {
                   setHafazanRevealLevel(hafazanRevealLevel + 1)
+                  setBlindRevealedWords(new Set())
                 } else {
                   setHafazanPhase('complete')
                   store.addXp(50)
@@ -510,7 +539,7 @@ export function QuranTab() {
           </div>
 
           <div className="mt-4">
-            <div className="text-xs font-medium mb-2" style={{ color: 'rgba(204,204,204,0.5)' }}>Kemajuan Ayat</div>
+            <div className="text-xs font-medium mb-2" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>Kemajuan Ayat</div>
             <div className="flex flex-wrap gap-1">
               {verses.map((v, i) => {
                 const hProgress = store.getHafazanVerse(selectedSurah, v.verseNumber)
@@ -546,7 +575,7 @@ export function QuranTab() {
         >
           <div className="text-5xl mb-4">🏆</div>
           <h3 className="text-lg font-bold" style={{ color: '#d4af37' }}>Masya Allah!</h3>
-          <p className="text-sm mt-2" style={{ color: 'rgba(204,204,204,0.6)' }}>
+          <p className="text-sm mt-2" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.6))' }}>
             Anda telah menghafaz {surahInfo?.nameMs}
           </p>
           <p className="text-xs mt-1" style={{ color: '#4a4aa6' }}>+50 XP</p>
@@ -641,6 +670,7 @@ export function QuranTab() {
                   setSelectedSurah(surah.id)
                   setHafazanPhase('practice')
                   setHafazanRevealLevel(0)
+                  setBlindRevealedWords(new Set())
                   setView('reader')
                 }}
               >
@@ -649,15 +679,15 @@ export function QuranTab() {
                     {surah.id}
                   </div>
                   <div>
-                    <div className="text-sm font-medium" style={{ color: '#ffffff' }}>{surah.nameMs}</div>
-                    <div className="text-[10px]" style={{ color: 'rgba(204,204,204,0.4)' }}>{surah.versesCount} ayat · {mastered}/{surah.versesCount} kuasai</div>
+                    <div className="text-sm font-medium" style={{ color: 'var(--qp-text, #ffffff)' }}>{surah.nameMs}</div>
+                    <div className="text-[10px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>{surah.versesCount} ayat · {mastered}/{surah.versesCount} kuasai</div>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-12 h-1.5 rounded-full overflow-hidden" style={{ background: 'rgba(74,74,166,0.15)' }}>
                     <div className="h-full rounded-full" style={{ width: `${progressPct}%`, background: progressPct >= 100 ? '#4aff7a' : 'linear-gradient(90deg, #4a4aa6, #d4af37)' }} />
                   </div>
-                  <span className="text-lg font-arabic" style={{ color: 'rgba(204,204,204,0.6)' }}>{surah.name}</span>
+                  <span className="text-lg font-arabic" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.6))' }}>{surah.name}</span>
                 </div>
               </div>
             )
@@ -676,7 +706,7 @@ export function QuranTab() {
             <button className="flex items-center gap-1 text-sm" style={{ color: '#4a4aa6' }} onClick={goBack}>
               <ChevronLeft className="h-5 w-5" /> Mod Baca
             </button>
-            <div className="text-sm font-semibold" style={{ color: '#ffffff' }}>{surahInfo?.nameMs}</div>
+            <div className="text-sm font-semibold" style={{ color: 'var(--qp-text, #ffffff)' }}>{surahInfo?.nameMs}</div>
             <div className="w-12" />
           </div>
 
@@ -688,7 +718,7 @@ export function QuranTab() {
                 style={{
                   background: i === reciteVerseIdx ? 'rgba(74,74,166,0.2)' : 'rgba(42,42,106,0.3)',
                   border: `1px solid ${i === reciteVerseIdx ? 'rgba(74,74,166,0.4)' : 'rgba(74,74,166,0.08)'}`,
-                  color: i === reciteVerseIdx ? '#4a4aa6' : 'rgba(204,204,204,0.5)',
+                  color: i === reciteVerseIdx ? '#4a4aa6' : 'var(--qp-text-secondary, rgba(204,204,204,0.5))',
                 }}
                 onClick={() => { setReciteVerseIdx(i); setReciteResult(null) }}
               >
@@ -699,11 +729,11 @@ export function QuranTab() {
 
           {verses[reciteVerseIdx] && (
             <div className="rounded-xl p-5 mb-4 text-center" style={{ background: 'rgba(42,42,106,0.4)', border: '1px solid rgba(74,74,166,0.15)' }}>
-              <div className="text-[10px] mb-2" style={{ color: 'rgba(204,204,204,0.4)' }}>Ayat {verses[reciteVerseIdx].verseNumber}</div>
-              <p className="text-2xl font-arabic leading-[2.5]" style={{ color: '#ffffff', direction: 'rtl' }}>
+              <div className="text-[10px] mb-2" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>Ayat {verses[reciteVerseIdx].verseNumber}</div>
+              <p className="text-2xl font-arabic leading-[2.5]" style={{ color: 'var(--qp-text, #ffffff)', direction: 'rtl' }}>
                 {verses[reciteVerseIdx].arabic}
               </p>
-              <p className="text-xs mt-3 leading-relaxed" style={{ color: 'rgba(204,204,204,0.5)' }}>
+              <p className="text-xs mt-3 leading-relaxed" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>
                 {verses[reciteVerseIdx].translation}
               </p>
             </div>
@@ -730,15 +760,15 @@ export function QuranTab() {
                 )}
               </div>
             </motion.button>
-            <span className="text-xs mt-2" style={{ color: isRecording ? '#ff4a4a' : 'rgba(204,204,204,0.5)' }}>
+            <span className="text-xs mt-2" style={{ color: isRecording ? '#ff4a4a' : 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>
               {isRecording ? 'Mendengar...' : 'Ketik untuk mula baca'}
             </span>
           </div>
 
           {reciteTranscription && (
             <div className="rounded-xl p-3 mb-3" style={{ background: 'rgba(42,42,106,0.3)', border: '1px solid rgba(74,74,166,0.1)' }}>
-              <div className="text-[10px] mb-1" style={{ color: 'rgba(204,204,204,0.4)' }}>Transkripsi:</div>
-              <div className="text-sm" style={{ color: '#ffffff' }}>{reciteTranscription}</div>
+              <div className="text-[10px] mb-1" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>Transkripsi:</div>
+              <div className="text-sm" style={{ color: 'var(--qp-text, #ffffff)' }}>{reciteTranscription}</div>
             </div>
           )}
 
@@ -787,7 +817,7 @@ export function QuranTab() {
                       borderBottom: reciteResult.matchedWords[i]
                         ? '2px solid #4aff7a'
                         : '2px solid #ff4a4a',
-                      color: reciteResult.matchedWords[i] ? '#ffffff' : 'rgba(204,204,204,0.5)',
+                      color: reciteResult.matchedWords[i] ? 'var(--qp-text, #ffffff)' : 'var(--qp-text-secondary, rgba(204,204,204,0.5))',
                     }}
                   >
                     {word}
@@ -795,7 +825,7 @@ export function QuranTab() {
                 ))}
               </div>
 
-              <div className="flex items-center gap-4 mt-3 text-[10px]" style={{ color: 'rgba(204,204,204,0.4)' }}>
+              <div className="flex items-center gap-4 mt-3 text-[10px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>
                 <span className="flex items-center gap-1"><span className="inline-block h-2 w-2 rounded" style={{ background: '#4aff7a' }} /> Betul</span>
                 <span className="flex items-center gap-1"><span className="inline-block h-2 w-2 rounded" style={{ background: '#ff4a4a' }} /> Terlepas</span>
                 <span>{reciteResult.matchedWords.filter(Boolean).length}/{reciteResult.expectedWords.length} perkataan</span>
@@ -820,7 +850,7 @@ export function QuranTab() {
               {audio.isFetchingFeedback && (
                 <div className="rounded-xl p-3 flex items-center justify-center gap-2" style={{ background: 'rgba(74,74,166,0.1)', border: '1px solid rgba(74,74,166,0.15)' }}>
                   <Loader2 className="h-4 w-4 animate-spin" style={{ color: '#4a4aa6' }} />
-                  <span className="text-xs" style={{ color: 'rgba(204,204,204,0.5)' }}>Ustaz AI menganalisis tajwid...</span>
+                  <span className="text-xs" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>Ustaz AI menganalisis tajwid...</span>
                 </div>
               )}
               {audio.aiTajweedFeedback && (
@@ -834,7 +864,7 @@ export function QuranTab() {
                     <Brain className="h-4 w-4" style={{ color: '#d4af37' }} />
                     <span className="text-xs font-semibold" style={{ color: '#d4af37' }}>Analisis Tajwid Ustaz AI</span>
                   </div>
-                  <p className="text-xs leading-relaxed" style={{ color: 'rgba(204,204,204,0.7)' }}>{audio.aiTajweedFeedback}</p>
+                  <p className="text-xs leading-relaxed" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.7))' }}>{audio.aiTajweedFeedback}</p>
                 </motion.div>
               )}
             </div>
@@ -843,7 +873,7 @@ export function QuranTab() {
           <div className="flex justify-between mt-4">
             <button
               className="flex items-center gap-1 px-3 py-2 rounded-xl text-xs"
-              style={{ background: 'rgba(42,42,106,0.5)', border: '1px solid rgba(74,74,166,0.15)', color: reciteVerseIdx > 0 ? '#4a4aa6' : 'rgba(204,204,204,0.2)' }}
+              style={{ background: 'rgba(42,42,106,0.5)', border: '1px solid rgba(74,74,166,0.15)', color: reciteVerseIdx > 0 ? '#4a4aa6' : 'var(--qp-text-muted, rgba(204,204,204,0.2))' }}
               disabled={reciteVerseIdx <= 0}
               onClick={() => { setReciteVerseIdx(Math.max(0, reciteVerseIdx - 1)); setReciteResult(null) }}
             >
@@ -866,8 +896,8 @@ export function QuranTab() {
       <div>
         <div className="rounded-xl p-4 mb-3 text-center" style={{ background: 'rgba(74,74,166,0.1)', border: '1px solid rgba(74,74,166,0.2)' }}>
           <Mic className="h-10 w-10 mx-auto mb-2" style={{ color: '#4a4aa6' }} />
-          <h3 className="text-sm font-semibold" style={{ color: '#ffffff' }}>Mod Baca (Recite)</h3>
-          <p className="text-xs mt-1" style={{ color: 'rgba(204,204,204,0.5)' }}>
+          <h3 className="text-sm font-semibold" style={{ color: 'var(--qp-text, #ffffff)' }}>Mod Baca (Recite)</h3>
+          <p className="text-xs mt-1" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>
             Baca ayat dengan suara dan dapatkan semakan ketepatan serta-merta
           </p>
         </div>
@@ -889,11 +919,11 @@ export function QuranTab() {
               <div className="flex items-center gap-3">
                 <div className="h-9 w-9 flex items-center justify-center rounded-lg text-xs font-bold" style={{ background: 'rgba(74,74,166,0.15)', color: '#4a4aa6' }}>{surah.id}</div>
                 <div>
-                  <div className="text-sm font-medium" style={{ color: '#ffffff' }}>{surah.nameMs}</div>
-                  <div className="text-[10px]" style={{ color: 'rgba(204,204,204,0.4)' }}>{surah.versesCount} ayat</div>
+                  <div className="text-sm font-medium" style={{ color: 'var(--qp-text, #ffffff)' }}>{surah.nameMs}</div>
+                  <div className="text-[10px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>{surah.versesCount} ayat</div>
                 </div>
               </div>
-              <span className="text-lg font-arabic" style={{ color: 'rgba(204,204,204,0.6)' }}>{surah.name}</span>
+              <span className="text-lg font-arabic" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.6))' }}>{surah.name}</span>
             </div>
           ))}
         </div>
@@ -1005,7 +1035,7 @@ export function QuranTab() {
                 <ChevronLeft className="h-5 w-5" style={{ color: '#4a4aa6' }} />
               </button>
               <div className="text-center">
-                <div className="text-sm font-semibold" style={{ color: '#ffffff' }}>Muka {mushafPage}</div>
+                <div className="text-sm font-semibold" style={{ color: 'var(--qp-text, #ffffff)' }}>Muka {mushafPage}</div>
               </div>
               <button className="p-2 rounded-lg" style={{ background: 'rgba(42,42,106,0.5)' }} onClick={() => setMushafPage(Math.min(604, mushafPage + 1))}>
                 <ChevronRight className="h-5 w-5" style={{ color: '#4a4aa6' }} />
@@ -1015,10 +1045,10 @@ export function QuranTab() {
               className="w-full rounded-xl p-6 min-h-[400px] flex flex-col items-center justify-center"
               style={{ background: 'linear-gradient(180deg, rgba(42,42,106,0.3), rgba(42,42,106,0.15))', border: '1px solid rgba(74,74,166,0.15)' }}
             >
-              <p className="text-2xl font-arabic leading-[2.5]" style={{ color: '#ffffff', direction: 'rtl' }}>
+              <p className="text-2xl font-arabic leading-[2.5]" style={{ color: 'var(--qp-text, #ffffff)', direction: 'rtl' }}>
                 ۞ Muka {mushafPage} / 604 ۞
               </p>
-              <p className="text-sm mt-4" style={{ color: 'rgba(204,204,204,0.6)' }}>
+              <p className="text-sm mt-4" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.6))' }}>
                 Paparan mushaf penuh memerlukan data tambahan
               </p>
             </div>

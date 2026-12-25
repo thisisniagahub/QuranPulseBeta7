@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo, useSyncExternalStore } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Home, BookOpen, Bot, Moon, GraduationCap, MessageCircle, Sparkles } from 'lucide-react'
+import { Sparkles, Palette } from 'lucide-react'
 import { useQuranPulseStore, type ActiveTab } from '@/stores/quranpulse-store'
 import { HomeTab } from '@/components/quranpulse/tabs/HomeTab'
 import { QuranTab } from '@/components/quranpulse/tabs/QuranTab'
@@ -11,6 +11,8 @@ import { IbadahTab } from '@/components/quranpulse/tabs/IbadahTab'
 import { IqraTab } from '@/components/quranpulse/tabs/IqraTab'
 import { useSupabaseSync } from '@/lib/supabase/useSupabaseSync'
 import { getDailyVerse } from '@/lib/quran-data'
+import { ThemeSwitcherModal, applyTheme, AppThemeId } from '@/components/quranpulse/ThemeSwitcherModal'
+import { AzanNotifier } from '@/components/quranpulse/AzanNotifier'
 
 // ─── Client-only mount detection (no setState-in-effect) ──────
 const emptySubscribe = () => () => {}
@@ -27,11 +29,11 @@ interface TabConfig {
 }
 
 const TABS: TabConfig[] = [
-  { key: 'home', label: 'Home', icon: <Home className="h-5 w-5" />, badge: 1 },
-  { key: 'quran', label: 'Quran', icon: <BookOpen className="h-5 w-5" /> },
-  { key: 'ustaz-ai', label: 'Ustaz AI', icon: <Bot className="h-6 w-6" />, isCenter: true },
-  { key: 'ibadah', label: 'Ibadah', icon: <Moon className="h-5 w-5" />, badge: 2 },
-  { key: 'iqra', label: 'Iqra', icon: <GraduationCap className="h-5 w-5" /> },
+  { key: 'home', label: 'Home', icon: <img src="/icons/icon_home_3d_1785022975281.jpg" alt="Home" className="h-6 w-6 rounded-lg object-cover" />, badge: 1 },
+  { key: 'quran', label: 'Quran', icon: <img src="/icons/icon_quran_3d_1785022904144.jpg" alt="Quran" className="h-6 w-6 rounded-lg object-cover" /> },
+  { key: 'ustaz-ai', label: 'Ustaz AI', icon: <img src="/icons/icon_tazkirah_3d_1785022929328.jpg" alt="Tazkirah" className="h-10 w-10 rounded-xl object-cover shadow-lg" />, isCenter: true },
+  { key: 'ibadah', label: 'Ibadah', icon: <img src="/icons/icon_ibadah_3d_1785022912558.jpg" alt="Ibadah" className="h-6 w-6 rounded-lg object-cover" />, badge: 2 },
+  { key: 'iqra', label: 'Iqra', icon: <img src="/icons/icon_iqra_3d_1785022983510.jpg" alt="Iqra" className="h-6 w-6 rounded-lg object-cover" /> },
 ]
 
 // Deterministic pseudo-random — same output on server & client
@@ -142,9 +144,16 @@ export function AppShell() {
   const { activeTab, setActiveTab } = useQuranPulseStore()
   const [showBismillah, setShowBismillah] = useState(true)
   const [showFAB, setShowFAB] = useState(false)
+  const [showThemeModal, setShowThemeModal] = useState(false)
 
   // Sync state to Supabase in the background
   useSupabaseSync()
+
+  // Apply saved theme on mount
+  useEffect(() => {
+    const saved = localStorage.getItem('quranpulse_theme') as AppThemeId
+    if (saved) applyTheme(saved)
+  }, [])
 
   // Bismillah animation on app launch
   useEffect(() => {
@@ -177,9 +186,26 @@ export function AppShell() {
 
   return (
     <div
-      className="relative mx-auto flex min-h-screen max-w-lg sm:max-w-xl md:max-w-2xl flex-col"
-      style={{ background: '#1a1a4a' }}
+      className="relative mx-auto flex min-h-screen max-w-lg sm:max-w-xl md:max-w-2xl flex-col transition-colors duration-500"
+      style={{ background: 'var(--qp-bg-deep, #0b0e1b)' }}
     >
+      <AzanNotifier />
+      {/* ═══ Floating Theme Switcher Button ═══ */}
+      <motion.button
+        whileHover={{ scale: 1.1 }}
+        whileTap={{ scale: 0.9 }}
+        onClick={() => setShowThemeModal(true)}
+        className="fixed top-4 right-4 z-[50] group flex h-12 w-12 items-center justify-center rounded-[18px] bg-gradient-to-br from-amber-500/20 via-amber-700/10 to-zinc-900/80 border border-white/10 backdrop-blur-xl shadow-[0_0_20px_rgba(212,175,55,0.2)] hover:shadow-[0_0_30px_rgba(212,175,55,0.4)] hover:border-amber-400/50 transition-all cursor-pointer overflow-hidden"
+        title="Tukar Tema QuranPulse (5 Pilihan Estetik)"
+      >
+        <div className="absolute inset-0 bg-gradient-to-tl from-amber-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+        <Palette className="h-5 w-5 text-amber-400 drop-shadow-[0_0_8px_rgba(212,175,55,0.8)] relative z-10 group-hover:text-amber-300 transition-colors" />
+      </motion.button>
+
+      <ThemeSwitcherModal
+        isOpen={showThemeModal}
+        onClose={() => setShowThemeModal(false)}
+      />
       {/* ═══ Bismillah Launch Animation with Golden Particles ═══ */}
       <AnimatePresence>
         {showBismillah && (
@@ -276,12 +302,13 @@ export function AppShell() {
       <AnimatePresence>
         {showFAB && activeTab !== 'quran' && (
           <motion.button
-            className="fixed z-30 flex items-center gap-1.5 px-4 py-2.5 rounded-full shadow-lg"
+            className="fixed z-30 flex items-center gap-2 px-5 py-3 rounded-full group overflow-hidden border border-white/10"
             style={{
               bottom: '90px',
               right: 'max(calc((100vw - 512px) / 2 + 16px), 16px)',
-              background: 'linear-gradient(135deg, #4a4aa6, #6a6ab6)',
-              boxShadow: '0 4px 20px rgba(74,74,166,0.4)',
+              background: 'linear-gradient(135deg, rgba(74,74,166,0.9), rgba(106,106,182,0.8))',
+              backdropFilter: 'blur(12px)',
+              boxShadow: '0 8px 32px rgba(74,74,166,0.5), inset 0 0 0 1px rgba(255,255,255,0.1)',
               maxWidth: '200px',
             }}
             initial={{ scale: 0, opacity: 0, y: 20 }}
@@ -294,8 +321,9 @@ export function AppShell() {
               if (navigator.vibrate) navigator.vibrate(5)
             }}
           >
-            <Sparkles className="h-4 w-4" style={{ color: '#d4af37' }} />
-            <span className="text-[10px] font-medium truncate" style={{ color: '#ffffff' }}>
+            <div className="absolute inset-0 bg-gradient-to-r from-amber-500/20 to-purple-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <Sparkles className="h-4 w-4 relative z-10 text-amber-400 drop-shadow-[0_0_10px_rgba(212,175,55,0.8)]" />
+            <span className="text-[11px] font-bold truncate relative z-10 tracking-wide text-white drop-shadow-md">
               {dailyVersePreview ? dailyVersePreview.slice(0, 25) + '...' : 'Ayat Hari Ini'}
             </span>
           </motion.button>
@@ -306,7 +334,7 @@ export function AppShell() {
       <nav
         className="fixed bottom-0 left-0 right-0 z-40"
         style={{
-          background: 'rgba(26, 26, 74, 0.82)',
+          background: 'var(--qp-bg-medium, rgba(26, 26, 74, 0.82))',
           backdropFilter: 'blur(40px) saturate(1.5)',
           WebkitBackdropFilter: 'blur(40px) saturate(1.5)',
           borderTop: '1px solid rgba(74, 74, 166, 0.15)',
@@ -355,10 +383,7 @@ export function AppShell() {
                         : { duration: 0.15 }
                     }
                   >
-                    <Bot
-                      className="h-6 w-6"
-                      style={{ color: isActive ? '#FFFFFF' : '#4a4aa6' }}
-                    />
+                    {tab.icon}
                     {/* Pulse glow ring */}
                     {isActive && (
                       <motion.div
@@ -371,9 +396,9 @@ export function AppShell() {
                   </motion.div>
                   <span
                     className="mt-0.5 text-[11px] font-medium"
-                    style={{ color: isActive ? '#4a4aa6' : 'rgba(204,204,204,0.4)' }}
+                    style={{ color: isActive ? '#4a4aa6' : 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}
                   >
-                    Ustaz AI
+                    Tazkirah
                   </span>
                 </button>
               )
@@ -397,7 +422,7 @@ export function AppShell() {
                   whileTap={{ scale: 0.9 }}
                 >
                   {tab.icon && (
-                    <div style={{ color: isActive ? '#4a4aa6' : 'rgba(204,204,204,0.4)' }}>
+                    <div style={{ color: isActive ? '#4a4aa6' : 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>
                       {tab.icon}
                     </div>
                   )}
@@ -425,7 +450,7 @@ export function AppShell() {
                 </motion.div>
                 <span
                   className="text-[10px] font-medium"
-                  style={{ color: isActive ? '#d4af37' : 'rgba(204,204,204,0.4)' }}
+                  style={{ color: isActive ? '#d4af37' : 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}
                 >
                   {tab.label}
                 </span>

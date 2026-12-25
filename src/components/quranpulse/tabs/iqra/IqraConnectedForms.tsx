@@ -48,8 +48,8 @@ export function IqraConnectedForms({ playingAudio, playAudio }: IqraConnectedFor
             <Link2 className="h-4 w-4" style={{ color: '#d4af37' }} />
           </div>
           <div>
-            <div className="text-xs font-semibold" style={{ color: '#ffffff' }}>Bentuk Huruf Bersambung</div>
-            <div className="text-[10px]" style={{ color: 'rgba(204,204,204,0.5)' }}>Bagaimana huruf berubah apabila disambung</div>
+            <div className="text-xs font-semibold" style={{ color: 'var(--qp-text, #ffffff)' }}>Bentuk Huruf Bersambung</div>
+            <div className="text-[10px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>Bagaimana huruf berubah apabila disambung</div>
           </div>
         </div>
         <div className="flex gap-1.5">
@@ -76,13 +76,13 @@ export function IqraConnectedForms({ playingAudio, playAudio }: IqraConnectedFor
             className="flex-1 flex flex-col items-center py-2 rounded-lg text-[10px] font-medium transition-all"
             style={{
               background: activeGroup === g.key ? 'rgba(74,74,166,0.25)' : 'transparent',
-              color: activeGroup === g.key ? '#ffffff' : 'rgba(204,204,204,0.5)',
+              color: activeGroup === g.key ? 'var(--qp-text, #ffffff)' : 'var(--qp-text-secondary, rgba(204,204,204,0.5))',
               border: activeGroup === g.key ? '1px solid rgba(74,74,166,0.3)' : '1px solid transparent',
             }}
             onClick={() => setActiveGroup(g.key)}
           >
             <span>{g.label}</span>
-            <span className="text-[8px] mt-0.5" style={{ color: activeGroup === g.key ? '#d4af37' : 'rgba(204,204,204,0.3)' }}>{g.count} huruf</span>
+            <span className="text-[8px] mt-0.5" style={{ color: activeGroup === g.key ? '#d4af37' : 'var(--qp-text-muted, rgba(204,204,204,0.3))' }}>{g.count} huruf</span>
           </button>
         ))}
       </div>
@@ -98,7 +98,7 @@ export function IqraConnectedForms({ playingAudio, playAudio }: IqraConnectedFor
           <Unlink className="h-4 w-4 shrink-0 mt-0.5" style={{ color: '#ef4444' }} />
           <div>
             <div className="text-[10px] font-semibold" style={{ color: '#ef4444' }}>Tidak sambung ke kiri</div>
-            <div className="text-[9px]" style={{ color: 'rgba(204,204,204,0.6)' }}>
+            <div className="text-[9px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.6))' }}>
               Huruf ا د ذ ر ز و hanya menyambung ke huruf sebelah kanan (sebelumnya). 
               Bentuk awal dan tengahnya sama dengan bentuk tunggal kerana ia tidak menyambung ke kiri.
             </div>
@@ -143,14 +143,14 @@ export function IqraConnectedForms({ playingAudio, playAudio }: IqraConnectedFor
                   </div>
                   <div className="text-left">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-xs font-semibold" style={{ color: '#ffffff' }}>{letter.name}</span>
+                      <span className="text-xs font-semibold" style={{ color: 'var(--qp-text, #ffffff)' }}>{letter.name}</span>
                       {isRightOnly && (
                         <span className="px-1.5 py-0.5 rounded-full text-[8px] font-medium" style={{ background: 'rgba(239,68,68,0.12)', color: '#ef4444', border: '1px solid rgba(239,68,68,0.15)' }}>
                           Tidak sambung ke kiri
                         </span>
                       )}
                     </div>
-                    <div className="text-[9px]" style={{ color: 'rgba(204,204,204,0.5)' }}>
+                    <div className="text-[9px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>
                       {isRightOnly ? 'Sambung kanan sahaja' : 'Sambung kedua-dua belah'}
                     </div>
                   </div>
@@ -159,7 +159,7 @@ export function IqraConnectedForms({ playingAudio, playAudio }: IqraConnectedFor
                   animate={{ rotate: isExpanded ? 180 : 0 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <ChevronDown className="h-4 w-4" style={{ color: 'rgba(204,204,204,0.5)' }} />
+                  <ChevronDown className="h-4 w-4" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }} />
                 </motion.div>
               </button>
 
@@ -204,7 +204,7 @@ export function IqraConnectedForms({ playingAudio, playAudio }: IqraConnectedFor
                               >
                                 {formText}
                               </span>
-                              <span className="text-[8px] font-medium" style={{ color: 'rgba(204,204,204,0.6)' }}>
+                              <span className="text-[8px] font-medium" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.6))' }}>
                                 {form.label}
                               </span>
                               {isPlaying && (
@@ -217,7 +217,7 @@ export function IqraConnectedForms({ playingAudio, playAudio }: IqraConnectedFor
 
                       {/* Connection Line Visualization */}
                       <div className="rounded-lg p-2.5" style={{ background: 'rgba(26,26,74,0.5)', border: '1px solid rgba(74,74,166,0.08)' }}>
-                        <div className="text-[9px] font-medium mb-1.5" style={{ color: 'rgba(204,204,204,0.5)' }}>
+                        <div className="text-[9px] font-medium mb-1.5" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>
                           Contoh sambungan:
                         </div>
                         {isRightOnly ? (
@@ -230,7 +230,7 @@ export function IqraConnectedForms({ playingAudio, playAudio }: IqraConnectedFor
                               </span>
                               <span className="text-[8px] px-1.5 py-0.5 rounded" style={{ background: 'rgba(212,175,55,0.1)', color: 'rgba(212,175,55,0.7)' }}>Akhir</span>
                             </div>
-                            <div className="text-[8px]" style={{ color: 'rgba(204,204,204,0.4)' }}>
+                            <div className="text-[8px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>
                               Huruf ini TIDAK menyambung ke huruf selepasnya (ke kiri)
                             </div>
                           </div>
@@ -296,7 +296,7 @@ export function IqraConnectedForms({ playingAudio, playAudio }: IqraConnectedFor
                 <span key={l.id} className="text-sm font-arabic" style={{ color: 'rgba(255,255,255,0.7)', direction: 'rtl' as const }}>{l.letter}</span>
               ))}
             </div>
-            <div className="text-[8px] mt-1" style={{ color: 'rgba(204,204,204,0.4)' }}>4 bentuk berbeza</div>
+            <div className="text-[8px] mt-1" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>4 bentuk berbeza</div>
           </div>
           <div className="rounded-lg p-2.5" style={{ background: 'rgba(239,68,68,0.06)', border: '1px solid rgba(239,68,68,0.1)' }}>
             <div className="text-[10px] font-semibold mb-1" style={{ color: '#ef4444' }}>Sambung Kanan ({rightOnlyConnectors.length})</div>
@@ -305,7 +305,7 @@ export function IqraConnectedForms({ playingAudio, playAudio }: IqraConnectedFor
                 <span key={l.id} className="text-sm font-arabic" style={{ color: 'rgba(255,255,255,0.7)', direction: 'rtl' as const }}>{l.letter}</span>
               ))}
             </div>
-            <div className="text-[8px] mt-1" style={{ color: 'rgba(204,204,204,0.4)' }}>Bentuk awal = tunggal</div>
+            <div className="text-[8px] mt-1" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>Bentuk awal = tunggal</div>
           </div>
         </div>
       </div>

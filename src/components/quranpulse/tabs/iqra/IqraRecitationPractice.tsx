@@ -1,4 +1,5 @@
 'use client'
+import { logger } from '@/lib/logger'
 import { useState, useCallback, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
@@ -128,7 +129,7 @@ export function IqraRecitationPractice({
   const [letterResults, setLetterResults] = useState<LetterResult[]>([])
   const [speechSupported, setSpeechSupported] = useState(false)
   const [showFeedback, setShowFeedback] = useState(false)
-  const recognitionRef = useRef<ReturnType<typeof createRecognition> | null>(null)
+  const recognitionRef = useRef<any>(null)
   const simulationTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const currentItem = practiceItems[currentIndex] || practiceItems[0]
@@ -146,7 +147,7 @@ export function IqraRecitationPractice({
   useEffect(() => {
     return () => {
       if (recognitionRef.current) {
-        try { recognitionRef.current.abort() } catch { /* ignore */ }
+        try { recognitionRef.current.abort() } catch (error) { /* ignore */ logger.error(error instanceof Error ? error.message : String(error)) }
       }
       if (simulationTimerRef.current) {
         clearTimeout(simulationTimerRef.current)
@@ -166,7 +167,7 @@ export function IqraRecitationPractice({
     if (isListening || isSimulating) {
       // Stop listening
       if (recognitionRef.current) {
-        try { recognitionRef.current.abort() } catch { /* ignore */ }
+        try { recognitionRef.current.abort() } catch (error) { /* ignore */ logger.error(error instanceof Error ? error.message : String(error)) }
         recognitionRef.current = null
       }
       if (simulationTimerRef.current) {
@@ -188,7 +189,7 @@ export function IqraRecitationPractice({
         const Recognition = (window as unknown as Record<string, unknown>).SpeechRecognition ||
           (window as unknown as Record<string, unknown>).webkitSpeechRecognition
         if (typeof Recognition === 'function') {
-          const recognition = new (Recognition as new () => SpeechRecognition)()
+          const recognition = new (Recognition as new () => any)()
           recognition.lang = 'ar-SA'
           recognition.interimResults = false
           recognition.maxAlternatives = 3
@@ -198,7 +199,7 @@ export function IqraRecitationPractice({
             setIsListening(true)
           }
 
-          recognition.onresult = (event: SpeechRecognitionEvent) => {
+          recognition.onresult = (event: any) => {
             const result = event.results[0]
             const transcript = result[0].transcript
             const confidence = result[0].confidence
@@ -219,21 +220,22 @@ export function IqraRecitationPractice({
             setIsListening(false)
           }
 
-          recognitionRef.current = recognition as ReturnType<typeof createRecognition>
+          recognitionRef.current = recognition
           recognition.start()
 
           // Set a timeout to fall back to simulation if recognition hangs
           simulationTimerRef.current = setTimeout(() => {
-            try { recognition.abort() } catch { /* ignore */ }
+            try { recognition.abort() } catch (error) { /* ignore */ logger.error(error instanceof Error ? error.message : String(error)) }
             setIsListening(false)
             startSimulation()
           }, 5000)
 
           return
         }
-      } catch {
+      } catch (error) {
         // Fall through to simulation
-      }
+        logger.error(error instanceof Error ? error.message : String(error))
+}
     }
 
     // Fallback: simulation mode
@@ -244,7 +246,7 @@ export function IqraRecitationPractice({
   const processScore = useCallback((accuracy: number, letters: string[]) => {
     setScore(accuracy)
     // Generate per-letter results
-    const results: LetterResult[] = letters.map((letter, i) => {
+    const results: any[] = letters.map((letter, i) => {
       // Simulate per-letter accuracy with some randomness
       const letterBase = accuracy + (Math.random() * 20 - 10)
       const letterScore = Math.round(Math.min(100, Math.max(0, letterBase)))
@@ -254,10 +256,13 @@ export function IqraRecitationPractice({
         score: letterScore,
         // Stagger display: letters appear one by one
         _index: i,
-      } as LetterResult & { _index: number }
+      }
     })
     // Remove temp field
-    setLetterResults(results.map(({ _index, ...rest }) => rest))
+    setLetterResults(results.map((item: any) => {
+      const { _index, ...rest } = item
+      return rest as LetterResult
+    }))
     setShowFeedback(true)
 
     // XP reward
@@ -322,13 +327,13 @@ export function IqraRecitationPractice({
             <div className="text-xs font-semibold" style={{ color: currentBook.color }}>
               {currentBook.title}
             </div>
-            <div className="text-[9px]" style={{ color: 'rgba(204,204,204,0.5)' }}>
+            <div className="text-[9px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>
               {currentBook.focus}
             </div>
           </div>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="text-[10px]" style={{ color: 'rgba(204,204,204,0.4)' }}>
+          <span className="text-[10px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>
             {currentIndex + 1}/{practiceItems.length}
           </span>
           <div className="h-1.5 w-16 rounded-full overflow-hidden" style={{ background: 'rgba(74,74,166,0.15)' }}>
@@ -353,12 +358,12 @@ export function IqraRecitationPractice({
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.2 }}
       >
-        <div className="text-[10px] mb-2" style={{ color: 'rgba(204,204,204,0.5)' }}>
+        <div className="text-[10px] mb-2" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>
           Baca ayat ini:
         </div>
         <div
           className={`${learningMode === 'kids' ? 'text-5xl' : 'text-4xl'} font-arabic leading-loose`}
-          style={{ color: '#ffffff', direction: 'rtl' }}
+          style={{ color: 'var(--qp-text, #ffffff)', direction: 'rtl' }}
         >
           {currentItem?.text}
         </div>
@@ -445,7 +450,7 @@ export function IqraRecitationPractice({
         >
           {score !== null
             ? <ChevronRight className="h-4 w-4" style={{ color: '#d4af37' }} />
-            : <RotateCcw className="h-4 w-4" style={{ color: 'rgba(204,204,204,0.4)' }} />
+            : <RotateCcw className="h-4 w-4" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }} />
           }
         </button>
       </div>
@@ -524,7 +529,7 @@ export function IqraRecitationPractice({
                     <span className="text-2xl font-bold" style={{ color: getScoreColor(score) }}>
                       {score}%
                     </span>
-                    <span className="text-[8px]" style={{ color: 'rgba(204,204,204,0.5)' }}>
+                    <span className="text-[8px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>
       ketepatan
                     </span>
                   </div>
@@ -541,7 +546,7 @@ export function IqraRecitationPractice({
                   >
                     {getScoreLabel(score)}
                   </motion.div>
-                  <div className="text-[10px]" style={{ color: 'rgba(204,204,204,0.5)' }}>
+                  <div className="text-[10px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>
                     {score >= 80 ? 'Sebutan anda sangat baik!' : score >= 60 ? 'Teruskan berlatih untuk lebih baik.' : 'Jangan berputus asa, cuba lagi!'}
                   </div>
                   {score >= 80 && (
@@ -572,7 +577,7 @@ export function IqraRecitationPractice({
               {/* Per-letter breakdown */}
               {letterResults.length > 0 && letterResults.length <= 10 && (
                 <div className="mt-4 pt-3" style={{ borderTop: '1px solid rgba(74,74,166,0.1)' }}>
-                  <div className="text-[10px] mb-2" style={{ color: 'rgba(204,204,204,0.5)' }}>
+                  <div className="text-[10px] mb-2" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>
                     Kecermasan per-huruf:
                   </div>
                   <div className="flex flex-wrap gap-2 justify-center">
@@ -588,7 +593,7 @@ export function IqraRecitationPractice({
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ delay: 0.3 + i * 0.08 }}
                       >
-                        <span className="text-lg font-arabic" style={{ color: '#ffffff' }}>
+                        <span className="text-lg font-arabic" style={{ color: 'var(--qp-text, #ffffff)' }}>
                           {result.letter}
                         </span>
                         <span className="text-sm">
@@ -625,7 +630,7 @@ export function IqraRecitationPractice({
                     </div>
                     <div>
                       <div className="text-[11px] font-semibold" style={{ color: '#22c55e' }}>Bagus! 🌟</div>
-                      <div className="text-[10px]" style={{ color: 'rgba(204,204,204,0.5)' }}>Sebutan anda tepat. Teruskan!</div>
+                      <div className="text-[10px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>Sebutan anda tepat. Teruskan!</div>
                     </div>
                   </div>
                 ) : score < 60 ? (
@@ -641,7 +646,7 @@ export function IqraRecitationPractice({
                     </div>
                     <div>
                       <div className="text-[11px] font-semibold" style={{ color: '#ef4444' }}>Cuba lagi! 💪</div>
-                      <div className="text-[10px]" style={{ color: 'rgba(204,204,204,0.5)' }}>Dengar sebutan yang betul dan cuba sekali lagi.</div>
+                      <div className="text-[10px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>Dengar sebutan yang betul dan cuba sekali lagi.</div>
                     </div>
                   </div>
                 ) : (
@@ -657,7 +662,7 @@ export function IqraRecitationPractice({
                     </div>
                     <div>
                       <div className="text-[11px] font-semibold" style={{ color: '#d4af37' }}>Hampir! ✨</div>
-                      <div className="text-[10px]" style={{ color: 'rgba(204,204,204,0.5)' }}>Sedikit lagi untuk mencapai tahap yang baik.</div>
+                      <div className="text-[10px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>Sedikit lagi untuk mencapai tahap yang baik.</div>
                     </div>
                   </div>
                 )}
@@ -671,8 +676,8 @@ export function IqraRecitationPractice({
                     {letterResults.filter(r => !r.correct).map((result, i) => {
                       const tip = getMakhrajTip(result.letter)
                       return tip ? (
-                        <div key={`tip-${i}`} className="text-[10px] mb-1" style={{ color: 'rgba(204,204,204,0.6)' }}>
-                          <span className="font-arabic text-sm" style={{ color: '#ffffff' }}>{result.letter}</span> — {tip}
+                        <div key={`tip-${i}`} className="text-[10px] mb-1" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.6))' }}>
+                          <span className="font-arabic text-sm" style={{ color: 'var(--qp-text, #ffffff)' }}>{result.letter}</span> — {tip}
                         </div>
                       ) : null
                     })}
@@ -700,8 +705,8 @@ export function IqraRecitationPractice({
 
         {/* Speed indicator */}
         <div className="flex items-center gap-1">
-          <Play className="h-3 w-3" style={{ color: 'rgba(204,204,204,0.3)' }} />
-          <span className="text-[10px]" style={{ color: 'rgba(204,204,204,0.4)' }}>
+          <Play className="h-3 w-3" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.3))' }} />
+          <span className="text-[10px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>
             {audioSpeed === 0.6 ? 'Perlahan' : audioSpeed === 1.0 ? 'Biasa' : 'Pantas'} ({audioSpeed}x)
           </span>
         </div>
@@ -722,7 +727,7 @@ export function IqraRecitationPractice({
       {/* Speech Recognition availability notice */}
       {!speechSupported && !isListening && !isSimulating && score === null && (
         <div className="rounded-lg p-2 text-center" style={{ background: 'rgba(212,175,55,0.06)', border: '1px solid rgba(212,175,55,0.12)' }}>
-          <span className="text-[9px]" style={{ color: 'rgba(204,204,204,0.5)' }}>
+          <span className="text-[9px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>
             ⓘ Mod simulasi aktif — Penilaian adalah anggaran untuk demo
           </span>
         </div>

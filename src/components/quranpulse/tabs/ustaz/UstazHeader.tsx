@@ -55,7 +55,7 @@ export function UstazHeader({
           </motion.div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-sm font-bold" style={{ color: '#ffffff' }}>
+              <h3 className="text-sm font-bold" style={{ color: 'var(--qp-text, #ffffff)' }}>
                 Ustaz AI
               </h3>
               {/* OpenClaw Status Indicator */}
@@ -73,7 +73,7 @@ export function UstazHeader({
                 </span>
               </div>
             </div>
-            <p className="text-[10px]" style={{ color: 'rgba(204,204,204,0.4)' }}>
+            <p className="text-[10px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>
               {activePersonaData.emoji} {activePersonaData.label} · {activePersonaData.desc}
             </p>
           </div>
@@ -99,7 +99,7 @@ export function UstazHeader({
             {toolsPanelOpen ? (
               <ChevronUp className="h-4 w-4" style={{ color: '#4a4aa6' }} />
             ) : (
-              <ChevronDown className="h-4 w-4" style={{ color: 'rgba(204,204,204,0.4)' }} />
+              <ChevronDown className="h-4 w-4" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }} />
             )}
           </motion.button>
         </div>
@@ -111,7 +111,7 @@ export function UstazHeader({
           className="flex-1 py-1.5 text-[11px] font-semibold transition-all flex items-center justify-center gap-1.5"
           style={{
             background: chatMode === 'classic' ? 'rgba(74,74,166,0.25)' : 'transparent',
-            color: chatMode === 'classic' ? '#4a4aa6' : 'rgba(204,204,204,0.4)',
+            color: chatMode === 'classic' ? '#4a4aa6' : 'var(--qp-text-muted, rgba(204,204,204,0.4))',
             borderBottom: chatMode === 'classic' ? '2px solid #4a4aa6' : '2px solid transparent',
           }}
           onClick={() => onSetChatMode('classic')}
@@ -123,7 +123,7 @@ export function UstazHeader({
           className="flex-1 py-1.5 text-[11px] font-semibold transition-all flex items-center justify-center gap-1.5"
           style={{
             background: chatMode === 'openclaw' ? 'rgba(212,175,55,0.15)' : 'transparent',
-            color: chatMode === 'openclaw' ? '#d4af37' : 'rgba(204,204,204,0.4)',
+            color: chatMode === 'openclaw' ? '#d4af37' : 'var(--qp-text-muted, rgba(204,204,204,0.4))',
             borderBottom: chatMode === 'openclaw' ? '2px solid #d4af37' : '2px solid transparent',
           }}
           onClick={() => onSetChatMode('openclaw')}
@@ -150,12 +150,12 @@ export function UstazHeader({
           >
             <div className="text-lg mb-0.5">{p.emoji}</div>
             <div className="text-[9px] font-bold" style={{
-              color: activePersona === p.id ? '#ffffff' : 'rgba(204,204,204,0.5)'
+              color: activePersona === p.id ? 'var(--qp-text, #ffffff)' : 'var(--qp-text-secondary, rgba(204,204,204,0.5))'
             }}>
               {p.label}
             </div>
             <div className="text-[10px]" style={{
-              color: activePersona === p.id ? '#4a4aa6' : 'rgba(204,204,204,0.3)'
+              color: activePersona === p.id ? '#4a4aa6' : 'var(--qp-text-muted, rgba(204,204,204,0.3))'
             }}>
               {p.desc}
             </div>

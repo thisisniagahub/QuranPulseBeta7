@@ -243,13 +243,22 @@ export function useOpenClaw() {
 
   // ─── Auto-poll status ────────────────────────────────────────────────────
   useEffect(() => {
-    checkStatus()
-    fetchSkills()
-    fetchCronJobs()
-    fetchModels()
+    let mounted = true;
+    const init = async () => {
+      await Promise.all([
+        checkStatus(),
+        fetchSkills(),
+        fetchCronJobs(),
+        fetchModels()
+      ])
+    }
+    init()
 
     const interval = setInterval(checkStatus, 30000)
-    return () => clearInterval(interval)
+    return () => {
+      mounted = false
+      clearInterval(interval)
+    }
   }, [checkStatus, fetchSkills, fetchCronJobs, fetchModels])
 
   return {

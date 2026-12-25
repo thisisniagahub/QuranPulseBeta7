@@ -142,7 +142,7 @@ export default function IqraMakhrajDiagram({ letter, onClose, playAudio, playing
               </span>
             </motion.div>
             <div>
-              <h2 className="text-lg font-bold text-white">{makhrajEntry.name}</h2>
+              <h2 className="text-lg font-bold text-[var(--qp-text,#ffffff)]">{makhrajEntry.name}</h2>
               <span
                 className="text-xs px-2 py-0.5 rounded-full font-medium"
                 style={{ background: `${groupColor}22`, color: groupColor, border: `1px solid ${groupColor}44` }}
@@ -587,7 +587,7 @@ export default function IqraMakhrajDiagram({ letter, onClose, playAudio, playing
             {/* Makhraj Name */}
             <div
               className="p-3 rounded-xl"
-              style={{ background: 'rgba(42,42,106,0.3)', border: '1px solid rgba(74,74,166,0.2)' }}
+              style={{ background: 'var(--qp-bg-medium, rgba(42,42,106,0.3))', border: '1px solid rgba(74,74,166,0.2)' }}
             >
               <div className="flex items-center gap-1.5 mb-1">
                 <MapPin className="w-3 h-3" style={{ color: groupColor }} />
@@ -595,7 +595,7 @@ export default function IqraMakhrajDiagram({ letter, onClose, playAudio, playing
                   Makhraj
                 </span>
               </div>
-              <p className="text-sm text-white font-medium leading-tight">{makhrajEntry.makhraj}</p>
+              <p className="text-sm text-[var(--qp-text,#ffffff)] font-medium leading-tight">{makhrajEntry.makhraj}</p>
               <p className="text-xs mt-0.5" style={{ color: '#d4af37', fontFamily: "'Amiri', serif" }}>
                 {makhrajEntry.makhrajAr}
               </p>
@@ -604,7 +604,7 @@ export default function IqraMakhrajDiagram({ letter, onClose, playAudio, playing
             {/* Group */}
             <div
               className="p-3 rounded-xl"
-              style={{ background: 'rgba(42,42,106,0.3)', border: '1px solid rgba(74,74,166,0.2)' }}
+              style={{ background: 'var(--qp-bg-medium, rgba(42,42,106,0.3))', border: '1px solid rgba(74,74,166,0.2)' }}
             >
               <div className="flex items-center gap-1.5 mb-1">
                 <Tag className="w-3 h-3" style={{ color: groupColor }} />
@@ -612,7 +612,7 @@ export default function IqraMakhrajDiagram({ letter, onClose, playAudio, playing
                   Kumpulan
                 </span>
               </div>
-              <p className="text-sm text-white font-medium">{makhrajEntry.group}</p>
+              <p className="text-sm text-[var(--qp-text,#ffffff)] font-medium">{makhrajEntry.group}</p>
               <span
                 className="text-[10px] px-1.5 py-0.5 rounded-full mt-0.5 inline-block"
                 style={{ background: `${groupColor}22`, color: groupColor }}
@@ -628,7 +628,7 @@ export default function IqraMakhrajDiagram({ letter, onClose, playAudio, playing
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35 }}
             className="p-3 rounded-xl"
-            style={{ background: 'rgba(42,42,106,0.3)', border: '1px solid rgba(74,74,166,0.2)' }}
+            style={{ background: 'var(--qp-bg-medium, rgba(42,42,106,0.3))', border: '1px solid rgba(74,74,166,0.2)' }}
           >
             <p className="text-[10px] uppercase tracking-wider mb-1" style={{ color: '#8a8ac6' }}>
               Titik Sebutan
@@ -638,7 +638,7 @@ export default function IqraMakhrajDiagram({ letter, onClose, playAudio, playing
                 className="w-2.5 h-2.5 rounded-full"
                 style={{ background: '#ef4444', boxShadow: '0 0 8px rgba(239,68,68,0.6)' }}
               />
-              <p className="text-sm text-white">{articulationPoint.description}</p>
+              <p className="text-sm text-[var(--qp-text,#ffffff)]">{articulationPoint.description}</p>
             </div>
           </motion.div>
 
@@ -697,7 +697,7 @@ export default function IqraMakhrajDiagram({ letter, onClose, playAudio, playing
           <motion.button
             whileTap={{ scale: 0.95 }}
             onClick={onClose}
-            className="px-6 py-3 rounded-xl font-medium text-sm text-white transition-all"
+            className="px-6 py-3 rounded-xl font-medium text-sm text-[var(--qp-text,#ffffff)] transition-all"
             style={{
               background: 'rgba(74,74,166,0.2)',
               border: '1px solid rgba(74,74,166,0.3)',

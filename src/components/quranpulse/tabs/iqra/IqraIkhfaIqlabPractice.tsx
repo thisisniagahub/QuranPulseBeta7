@@ -99,8 +99,8 @@ export function IqraIkhfaIqlabPractice({ addXp, playAudio, playingAudio }: IqraI
           <span className="text-lg">🫧</span>
         </div>
         <div>
-          <h3 className="text-sm font-bold" style={{ color: '#ffffff' }}>Ikhfa&apos; &amp; Iqlab</h3>
-          <p className="text-[10px]" style={{ color: 'rgba(204,204,204,0.5)' }}>Hukum Nun Mati / Tanwin</p>
+          <h3 className="text-sm font-bold" style={{ color: 'var(--qp-text, #ffffff)' }}>Ikhfa&apos; &amp; Iqlab</h3>
+          <p className="text-[10px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>Hukum Nun Mati / Tanwin</p>
         </div>
       </div>
 
@@ -112,7 +112,7 @@ export function IqraIkhfaIqlabPractice({ addXp, playAudio, playingAudio }: IqraI
             className="flex-1 py-2 rounded-lg text-[11px] font-medium transition-all"
             style={{
               background: activeTab === key ? `${color}18` : 'transparent',
-              color: activeTab === key ? color : 'rgba(204,204,204,0.5)',
+              color: activeTab === key ? color : 'var(--qp-text-secondary, rgba(204,204,204,0.5))',
               border: activeTab === key ? `1px solid ${color}35` : '1px solid transparent',
             }}
             onClick={() => { setActiveTab(key); setQuizMode(false) }}
@@ -130,9 +130,9 @@ export function IqraIkhfaIqlabPractice({ addXp, playAudio, playingAudio }: IqraI
             <div className="flex items-center gap-1.5 mb-1">
               <div className="h-2.5 w-2.5 rounded-full" style={{ background: IKHFA_COLOR }} />
               <span className="text-[11px] font-semibold" style={{ color: IKHFA_COLOR }}>{IKHFA_LETTERS.name}</span>
-              <span className="text-[10px]" style={{ color: 'rgba(204,204,204,0.4)', direction: 'rtl' as const }}>{IKHFA_LETTERS.nameAr}</span>
+              <span className="text-[10px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))', direction: 'rtl' as const }}>{IKHFA_LETTERS.nameAr}</span>
             </div>
-            <p className="text-[9px]" style={{ color: 'rgba(204,204,204,0.5)' }}>{IKHFA_LETTERS.desc}</p>
+            <p className="text-[9px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>{IKHFA_LETTERS.desc}</p>
           </div>
 
           {/* 15 Ikhfa Letters Grid */}
@@ -150,7 +150,7 @@ export function IqraIkhfaIqlabPractice({ addXp, playAudio, playingAudio }: IqraI
                 transition={{ delay: i * 0.02 }}
                 onClick={() => handleLetterTap(letter)}
               >
-                <span className="text-lg font-arabic" style={{ color: selectedLetter === letter ? IKHFA_COLOR : '#ffffff' }}>{letter}</span>
+                <span className="text-lg font-arabic" style={{ color: selectedLetter === letter ? IKHFA_COLOR : 'var(--qp-text, #ffffff)' }}>{letter}</span>
               </motion.button>
             ))}
           </div>
@@ -161,7 +161,7 @@ export function IqraIkhfaIqlabPractice({ addXp, playAudio, playingAudio }: IqraI
               <div key={i} className="rounded-lg p-3 flex items-center justify-between" style={{ background: 'rgba(42,42,106,0.3)', border: '1px solid rgba(74,74,166,0.1)' }}>
                 <div>
                   <div className="text-lg font-arabic" style={{ color: '#d4af37', direction: 'rtl' as const }}>{ex.from}</div>
-                  <div className="text-[9px]" style={{ color: 'rgba(204,204,204,0.4)' }}>{ex.desc}</div>
+                  <div className="text-[9px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>{ex.desc}</div>
                 </div>
                 <button
                   className="p-1.5 rounded-lg"
@@ -198,9 +198,9 @@ export function IqraIkhfaIqlabPractice({ addXp, playAudio, playingAudio }: IqraI
             <div className="flex items-center gap-1.5 mb-1">
               <div className="h-2.5 w-2.5 rounded-full" style={{ background: IQLAB_COLOR }} />
               <span className="text-[11px] font-semibold" style={{ color: IQLAB_COLOR }}>{IQLAB_DATA.name}</span>
-              <span className="text-[10px]" style={{ color: 'rgba(204,204,204,0.4)', direction: 'rtl' as const }}>{IQLAB_DATA.nameAr}</span>
+              <span className="text-[10px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))', direction: 'rtl' as const }}>{IQLAB_DATA.nameAr}</span>
             </div>
-            <p className="text-[9px]" style={{ color: 'rgba(204,204,204,0.5)' }}>{IQLAB_DATA.desc}</p>
+            <p className="text-[9px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>{IQLAB_DATA.desc}</p>
           </div>
 
           {/* Single Iqlab Letter */}
@@ -215,7 +215,7 @@ export function IqraIkhfaIqlabPractice({ addXp, playAudio, playingAudio }: IqraI
               onClick={() => playAudio(IQLAB_DATA.letter, 'iqlab-letter')}
             >
               <span className="text-5xl font-arabic" style={{ color: IQLAB_COLOR }}>{IQLAB_DATA.letter}</span>
-              <span className="text-[9px] mt-1" style={{ color: 'rgba(204,204,204,0.5)' }}>Huruf Iqlab sahaja</span>
+              <span className="text-[9px] mt-1" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>Huruf Iqlab sahaja</span>
             </motion.button>
           </div>
 
@@ -225,7 +225,7 @@ export function IqraIkhfaIqlabPractice({ addXp, playAudio, playingAudio }: IqraI
               <div key={i} className="rounded-lg p-3 flex items-center justify-between" style={{ background: 'rgba(42,42,106,0.3)', border: '1px solid rgba(74,74,166,0.1)' }}>
                 <div>
                   <div className="text-lg font-arabic" style={{ color: '#d4af37', direction: 'rtl' as const }}>{ex.from}</div>
-                  <div className="text-[9px]" style={{ color: 'rgba(204,204,204,0.4)' }}>{ex.desc}</div>
+                  <div className="text-[9px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>{ex.desc}</div>
                   <div className="text-[9px]" style={{ color: IQLAB_COLOR }}>→ {ex.result}</div>
                 </div>
                 <button
@@ -258,7 +258,7 @@ export function IqraIkhfaIqlabPractice({ addXp, playAudio, playingAudio }: IqraI
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Zap className="h-4 w-4" style={{ color: '#4a4aa6' }} />
-              <span className="text-xs font-semibold" style={{ color: '#ffffff' }}>
+              <span className="text-xs font-semibold" style={{ color: 'var(--qp-text, #ffffff)' }}>
                 Kuiz {activeTab === 'ikhfa' ? 'Ikhfa\'' : 'Iqlab'}
               </span>
             </div>
@@ -271,7 +271,7 @@ export function IqraIkhfaIqlabPractice({ addXp, playAudio, playingAudio }: IqraI
                 style={{ background: 'rgba(42,42,106,0.5)' }}
                 onClick={() => { setQuizMode(false); setQuizQuestion(null) }}
               >
-                <XIcon className="h-3 w-3" style={{ color: 'rgba(204,204,204,0.5)' }} />
+                <XIcon className="h-3 w-3" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }} />
               </button>
             </div>
           </div>
@@ -284,13 +284,13 @@ export function IqraIkhfaIqlabPractice({ addXp, playAudio, playingAudio }: IqraI
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
           >
-            <div className="text-[10px] mb-2" style={{ color: 'rgba(204,204,204,0.5)' }}>
+            <div className="text-[10px] mb-2" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>
               Apakah hukum bagi perkataan ini?
             </div>
             <div className="text-2xl font-arabic mb-2" style={{ color: '#d4af37', direction: 'rtl' as const }}>
               {quizQuestion.word}
             </div>
-            <div className="text-[9px]" style={{ color: 'rgba(204,204,204,0.3)' }}>
+            <div className="text-[9px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.3))' }}>
               Perhatikan: {quizQuestion.highlight}
             </div>
             <button
@@ -333,7 +333,7 @@ export function IqraIkhfaIqlabPractice({ addXp, playAudio, playingAudio }: IqraI
                   whileTap={!quizAnswered ? { scale: 0.95 } : undefined}
                   disabled={quizAnswered !== null}
                 >
-                  <div className="text-[10px] font-semibold" style={{ color: quizAnswered && isCorrectAnswer ? opt.color : quizAnswered && isSelected && !isCorrectAnswer ? '#ef4444' : '#ffffff' }}>
+                  <div className="text-[10px] font-semibold" style={{ color: quizAnswered && isCorrectAnswer ? opt.color : quizAnswered && isSelected && !isCorrectAnswer ? '#ef4444' : 'var(--qp-text, #ffffff)' }}>
                     {opt.label}
                   </div>
                   {quizAnswered && isCorrectAnswer && <CheckCircle className="h-3.5 w-3.5 mx-auto mt-1" style={{ color: opt.color }} />}

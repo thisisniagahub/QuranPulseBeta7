@@ -137,7 +137,7 @@ export function UstazToolsPanel({
                     }}
                   >
                     <tool.icon className="h-3.5 w-3.5" style={{ color: '#4a4aa6' }} />
-                    <span className="text-[10px] text-center font-medium" style={{ color: 'rgba(204,204,204,0.6)' }}>
+                    <span className="text-[10px] text-center font-medium" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.6))' }}>
                       {tool.name}
                     </span>
                   </div>
@@ -159,7 +159,7 @@ export function UstazToolsPanel({
                     <div key={job.id} className="flex items-center gap-2 px-2 py-1.5 rounded-lg"
                       style={{ background: 'rgba(212,175,55,0.05)', border: '1px solid rgba(212,175,55,0.1)' }}>
                       <Clock className="h-3 w-3" style={{ color: '#d4af37' }} />
-                      <span className="text-[9px]" style={{ color: 'rgba(204,204,204,0.6)' }}>
+                      <span className="text-[9px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.6))' }}>
                         {job.schedule}
                       </span>
                       <span className="text-[9px] flex-1" style={{ color: '#d4af37' }}>
@@ -174,8 +174,8 @@ export function UstazToolsPanel({
             {/* Web Search Toggle */}
             <div className="flex items-center justify-between px-1">
               <div className="flex items-center gap-2">
-                <Globe className="h-3.5 w-3.5" style={{ color: webSearchEnabled ? '#22c55e' : 'rgba(204,204,204,0.3)' }} />
-                <span className="text-[10px] font-medium" style={{ color: webSearchEnabled ? '#22c55e' : 'rgba(204,204,204,0.4)' }}>
+                <Globe className="h-3.5 w-3.5" style={{ color: webSearchEnabled ? '#22c55e' : 'var(--qp-text-muted, rgba(204,204,204,0.3))' }} />
+                <span className="text-[10px] font-medium" style={{ color: webSearchEnabled ? '#22c55e' : 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>
                   Web Search
                 </span>
               </div>
@@ -186,7 +186,7 @@ export function UstazToolsPanel({
               >
                 <motion.div
                   className="absolute top-0.5 h-4 w-4 rounded-full"
-                  style={{ background: webSearchEnabled ? '#22c55e' : 'rgba(204,204,204,0.3)' }}
+                  style={{ background: webSearchEnabled ? '#22c55e' : 'var(--qp-text-muted, rgba(204,204,204,0.3))' }}
                   animate={{ left: webSearchEnabled ? '18px' : '2px' }}
                   transition={{ type: 'spring', stiffness: 500, damping: 30 }}
                 />

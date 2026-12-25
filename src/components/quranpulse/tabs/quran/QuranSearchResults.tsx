@@ -36,7 +36,7 @@ export function QuranSearchResults({
           {isSearching ? 'Mencari...' : `${searchResults.length} keputusan`}
         </span>
         <button onClick={() => setShowSearch(false)}>
-          <X className="h-3.5 w-3.5" style={{ color: 'rgba(204,204,204,0.4)' }} />
+          <X className="h-3.5 w-3.5" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }} />
         </button>
       </div>
       <div className="max-h-[70vh] overflow-y-auto qp-scroll">
@@ -46,7 +46,7 @@ export function QuranSearchResults({
           </div>
         ) : searchResults.length === 0 ? (
           <div className="text-center py-6">
-            <p className="text-xs" style={{ color: 'rgba(204,204,204,0.4)' }}>Tiada keputusan ditemui</p>
+            <p className="text-xs" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>Tiada keputusan ditemui</p>
           </div>
         ) : (
           searchResults.map((result, i) => (
@@ -64,8 +64,8 @@ export function QuranSearchResults({
                 {result.type === 'surah' ? result.surahId : result.verseNumber}
               </div>
               <div className="flex-1 min-w-0">
-                <div className="text-xs font-medium" style={{ color: '#ffffff' }}>{result.surahNameMs}</div>
-                <p className="text-[11px] line-clamp-2 mt-0.5" style={{ color: 'rgba(204,204,204,0.5)' }}>{result.text}</p>
+                <div className="text-xs font-medium" style={{ color: 'var(--qp-text, #ffffff)' }}>{result.surahNameMs}</div>
+                <p className="text-[11px] line-clamp-2 mt-0.5" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>{result.text}</p>
               </div>
             </button>
           ))

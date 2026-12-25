@@ -143,7 +143,7 @@ export function IqraWritingPractice({
       <div className="rounded-xl p-4 text-center" style={{ background: 'rgba(42,42,106,0.3)', border: '1px solid rgba(74,74,166,0.1)' }}>
         <div className="flex items-center justify-center gap-2 mb-2">
           <Pen className="h-4 w-4" style={{ color: '#d4af37' }} />
-          <span className="text-xs font-semibold" style={{ color: '#ffffff' }}>Latihan Menulis</span>
+          <span className="text-xs font-semibold" style={{ color: 'var(--qp-text, #ffffff)' }}>Latihan Menulis</span>
         </div>
         <div className="relative">
           <motion.div
@@ -156,8 +156,8 @@ export function IqraWritingPractice({
           >
             {currentLetter.letter}
           </motion.div>
-          <div className="text-sm font-medium" style={{ color: '#ffffff' }}>{currentLetter.name}</div>
-          <div className="text-[10px]" style={{ color: 'rgba(204,204,204,0.4)' }}>{currentLetter.nameEn}</div>
+          <div className="text-sm font-medium" style={{ color: 'var(--qp-text, #ffffff)' }}>{currentLetter.name}</div>
+          <div className="text-[10px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>{currentLetter.nameEn}</div>
         </div>
       </div>
 
@@ -194,7 +194,7 @@ export function IqraWritingPractice({
       <div className="flex items-center justify-between gap-2">
         <button
           className="flex items-center gap-1 px-3 py-2 rounded-xl text-[10px] font-medium transition-all"
-          style={{ background: 'rgba(42,42,106,0.5)', border: '1px solid rgba(74,74,166,0.12)', color: '#ffffff' }}
+          style={{ background: 'rgba(42,42,106,0.5)', border: '1px solid rgba(74,74,166,0.12)', color: 'var(--qp-text, #ffffff)' }}
           onClick={goPrev}
           disabled={writingLetter <= 0}
         >
@@ -209,7 +209,7 @@ export function IqraWritingPractice({
             style={{
               background: showGuide ? 'rgba(212,175,55,0.15)' : 'rgba(42,42,106,0.5)',
               border: `1px solid ${showGuide ? 'rgba(212,175,55,0.25)' : 'rgba(74,74,166,0.08)'}`,
-              color: showGuide ? '#d4af37' : 'rgba(204,204,204,0.5)',
+              color: showGuide ? '#d4af37' : 'var(--qp-text-secondary, rgba(204,204,204,0.5))',
             }}
             onClick={() => setShowGuide(prev => !prev)}
           >
@@ -255,14 +255,14 @@ export function IqraWritingPractice({
           <span className="text-xs">💡</span>
           <span className="text-[10px] font-semibold" style={{ color: '#d4af37' }}>Petua Menulis</span>
         </div>
-        <p className="text-[10px] leading-relaxed" style={{ color: 'rgba(204,204,204,0.7)' }}>
+        <p className="text-[10px] leading-relaxed" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.7))' }}>
           {currentLetter.writingTip}
         </p>
       </div>
 
       {/* Harakat Forms */}
       <div className="rounded-xl p-3" style={{ background: 'rgba(42,42,106,0.3)', border: '1px solid rgba(74,74,166,0.1)' }}>
-        <div className="text-[10px] font-semibold mb-2" style={{ color: '#ffffff' }}>Bentuk Harakat</div>
+        <div className="text-[10px] font-semibold mb-2" style={{ color: 'var(--qp-text, #ffffff)' }}>Bentuk Harakat</div>
         <div className="grid grid-cols-5 gap-1.5">
           {Object.entries(currentLetter.harakat).map(([key, val]) => (
             <div
@@ -271,7 +271,7 @@ export function IqraWritingPractice({
               style={{ background: 'rgba(42,42,106,0.5)', border: '1px solid rgba(74,74,166,0.08)' }}
             >
               <div className="text-lg font-arabic" style={{ color: '#d4af37', direction: 'rtl' as const }}>{val}</div>
-              <div className="text-[8px] capitalize mt-0.5" style={{ color: 'rgba(204,204,204,0.5)' }}>{key}</div>
+              <div className="text-[8px] capitalize mt-0.5" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>{key}</div>
             </div>
           ))}
         </div>
@@ -289,7 +289,7 @@ export function IqraWritingPractice({
             <span className="text-xs">🤲</span>
             <span className="text-[10px] font-semibold" style={{ color: '#4a4aa6' }}>Nasihat Cikgu</span>
           </div>
-          <p className="text-[10px] leading-relaxed" style={{ color: 'rgba(204,204,204,0.8)' }}>
+          <p className="text-[10px] leading-relaxed" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.8))' }}>
             {writingFeedback}
           </p>
         </motion.div>
@@ -297,16 +297,16 @@ export function IqraWritingPractice({
 
       {/* Stroke counter */}
       <div className="flex items-center justify-center gap-2">
-        <span className="text-[9px]" style={{ color: 'rgba(204,204,204,0.4)' }}>Strok: {strokeCount}</span>
-        <span className="text-[9px]" style={{ color: 'rgba(204,204,204,0.4)' }}>|</span>
-        <span className="text-[9px]" style={{ color: 'rgba(204,204,204,0.4)' }}>
+        <span className="text-[9px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>Strok: {strokeCount}</span>
+        <span className="text-[9px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>|</span>
+        <span className="text-[9px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>
           Huruf {writingLetter + 1}/{lettersToShow.length}
         </span>
       </div>
 
       {/* Letter Selector */}
       <div className="rounded-xl p-2" style={{ background: 'rgba(42,42,106,0.3)', border: '1px solid rgba(74,74,166,0.1)' }}>
-        <div className="text-[9px] font-semibold mb-1.5 text-center" style={{ color: 'rgba(204,204,204,0.4)' }}>Pilih Huruf</div>
+        <div className="text-[9px] font-semibold mb-1.5 text-center" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>Pilih Huruf</div>
         <div className="flex gap-1 overflow-x-auto pb-1" style={{ scrollbarWidth: 'none' }}>
           {lettersToShow.map((letter, idx) => (
             <button
@@ -315,13 +315,13 @@ export function IqraWritingPractice({
               style={{
                 background: idx === writingLetter ? 'rgba(212,175,55,0.2)' : 'rgba(42,42,106,0.5)',
                 border: `1px solid ${idx === writingLetter ? 'rgba(212,175,55,0.3)' : 'rgba(74,74,166,0.08)'}`,
-                color: idx === writingLetter ? '#d4af37' : '#ffffff',
+                color: idx === writingLetter ? '#d4af37' : 'var(--qp-text, #ffffff)',
                 boxShadow: idx === writingLetter ? '0 0 8px rgba(212,175,55,0.2)' : 'none',
               }}
               onClick={() => { setWritingLetter(idx); resetSession() }}
             >
               <span className="text-base font-arabic" style={{ direction: 'rtl' as const }}>{letter.letter}</span>
-              <div className="text-[7px] mt-0.5" style={{ color: idx === writingLetter ? '#d4af37' : 'rgba(204,204,204,0.4)' }}>{letter.name}</div>
+              <div className="text-[7px] mt-0.5" style={{ color: idx === writingLetter ? '#d4af37' : 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>{letter.name}</div>
             </button>
           ))}
         </div>

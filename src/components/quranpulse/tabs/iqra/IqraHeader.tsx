@@ -35,7 +35,7 @@ export function IqraHeader({
       <div className="flex items-center justify-between mb-2">
         <div>
           <div className="flex items-center gap-1.5">
-            <h2 className="text-lg font-bold" style={{ color: '#ffffff' }}>Iqra Digital</h2>
+            <h2 className="text-lg font-bold" style={{ color: 'var(--qp-text, #ffffff)' }}>Iqra Digital</h2>
             {playingAudio && (
               <motion.span
                 className="text-sm"
@@ -46,14 +46,14 @@ export function IqraHeader({
             )}
             <span className="px-1.5 py-0.5 rounded text-[9px] font-bold" style={{ background: 'rgba(212,175,55,0.15)', color: '#d4af37', border: '1px solid rgba(212,175,55,0.25)' }}>JAKIM</span>
           </div>
-          <p className="text-[10px]" style={{ color: 'rgba(204,204,204,0.5)' }}>Belajar membaca Al-Quran</p>
+          <p className="text-[10px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>Belajar membaca Al-Quran</p>
           {/* Learning Mode Toggle */}
           <div className="flex gap-1 mt-1">
             <button
               className="px-2.5 py-1.5 rounded-full text-[9px] font-medium transition-all"
               style={{
                 background: learningMode === 'kids' ? 'rgba(212,175,55,0.15)' : 'transparent',
-                color: learningMode === 'kids' ? '#d4af37' : 'rgba(204,204,204,0.4)',
+                color: learningMode === 'kids' ? '#d4af37' : 'var(--qp-text-muted, rgba(204,204,204,0.4))',
                 border: learningMode === 'kids' ? '1px solid rgba(212,175,55,0.3)' : '1px solid transparent',
               }}
               onClick={() => setLearningMode('kids')}
@@ -62,7 +62,7 @@ export function IqraHeader({
               className="px-2.5 py-1.5 rounded-full text-[9px] font-medium transition-all"
               style={{
                 background: learningMode === 'adult' ? 'rgba(212,175,55,0.15)' : 'transparent',
-                color: learningMode === 'adult' ? '#d4af37' : 'rgba(204,204,204,0.4)',
+                color: learningMode === 'adult' ? '#d4af37' : 'var(--qp-text-muted, rgba(204,204,204,0.4))',
                 border: learningMode === 'adult' ? '1px solid rgba(212,175,55,0.3)' : '1px solid transparent',
               }}
               onClick={() => setLearningMode('adult')}
@@ -81,7 +81,7 @@ export function IqraHeader({
         </div>
         {/* Audio Speed Control */}
         <div className="flex items-center gap-1 mt-1.5">
-          <span className="text-[10px]" style={{ color: 'rgba(204,204,204,0.4)' }}>Kelajuan:</span>
+          <span className="text-[10px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>Kelajuan:</span>
           {[
             { label: '\uD83D\uDC22', speed: 0.6, tip: 'Perlahan (kanak-kanak)' },
             { label: '\uD83D\uDD04', speed: 1.0, tip: 'Biasa' },
@@ -93,7 +93,7 @@ export function IqraHeader({
               style={{
                 background: Math.abs(audioSpeed - s.speed) < 0.01 ? 'rgba(212,175,55,0.15)' : 'transparent',
                 border: Math.abs(audioSpeed - s.speed) < 0.01 ? '1px solid rgba(212,175,55,0.3)' : '1px solid transparent',
-                color: Math.abs(audioSpeed - s.speed) < 0.01 ? '#d4af37' : 'rgba(204,204,204,0.4)',
+                color: Math.abs(audioSpeed - s.speed) < 0.01 ? '#d4af37' : 'var(--qp-text-muted, rgba(204,204,204,0.4))',
               }}
               onClick={() => setAudioSpeed(s.speed)}
               title={s.tip}
@@ -110,7 +110,7 @@ export function IqraHeader({
             className="flex-1 flex items-center justify-center gap-1 py-2 rounded-lg text-[11px] font-medium transition-all"
             style={{
               background: subTab === tab.key ? 'rgba(74,74,166,0.25)' : 'transparent',
-              color: subTab === tab.key ? '#ffffff' : 'rgba(204,204,204,0.5)',
+              color: subTab === tab.key ? 'var(--qp-text, #ffffff)' : 'var(--qp-text-secondary, rgba(204,204,204,0.5))',
               border: subTab === tab.key ? '1px solid rgba(74,74,166,0.3)' : '1px solid transparent',
             }}
             onClick={() => setSubTab(tab.key)}

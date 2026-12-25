@@ -132,8 +132,8 @@ export function IqraSpeedReading({ iqraBook, playAudio, addXp }: IqraSpeedReadin
           <Timer className="h-4 w-4" style={{ color: '#4a4aa6' }} />
         </div>
         <div>
-          <h3 className="text-sm font-bold" style={{ color: '#ffffff' }}>Bacaan Pantas</h3>
-          <p className="text-[10px]" style={{ color: 'rgba(204,204,204,0.5)' }}>Latihan kelancaran membaca Arab</p>
+          <h3 className="text-sm font-bold" style={{ color: 'var(--qp-text, #ffffff)' }}>Bacaan Pantas</h3>
+          <p className="text-[10px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>Latihan kelancaran membaca Arab</p>
         </div>
       </div>
 
@@ -151,8 +151,8 @@ export function IqraSpeedReading({ iqraBook, playAudio, addXp }: IqraSpeedReadin
               onClick={() => setDifficulty(key)}
             >
               <div className="text-lg">{config.icon}</div>
-              <div className="text-[10px] font-semibold" style={{ color: difficulty === key ? '#ffffff' : 'rgba(204,204,204,0.5)' }}>{config.labelMs}</div>
-              <div className="text-[8px]" style={{ color: 'rgba(204,204,204,0.4)' }}>{config.desc}</div>
+              <div className="text-[10px] font-semibold" style={{ color: difficulty === key ? 'var(--qp-text, #ffffff)' : 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>{config.labelMs}</div>
+              <div className="text-[8px]" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>{config.desc}</div>
               <div className="text-[9px] mt-1" style={{ color: '#d4af37' }}>{config.time}s</div>
             </button>
           ))}
@@ -166,7 +166,7 @@ export function IqraSpeedReading({ iqraBook, playAudio, addXp }: IqraSpeedReadin
           <div className="flex items-center justify-between mb-1">
             <div className="flex items-center gap-1.5">
               <Timer className="h-3.5 w-3.5" style={{ color: timeLeft <= 10 ? '#ef4444' : '#d4af37' }} />
-              <span className="text-sm font-bold tabular-nums" style={{ color: timeLeft <= 10 ? '#ef4444' : '#ffffff' }}>
+              <span className="text-sm font-bold tabular-nums" style={{ color: timeLeft <= 10 ? '#ef4444' : 'var(--qp-text, #ffffff)' }}>
                 {Math.floor(timeLeft / 60)}:{(timeLeft % 60).toString().padStart(2, '0')}
               </span>
             </div>
@@ -197,7 +197,7 @@ export function IqraSpeedReading({ iqraBook, playAudio, addXp }: IqraSpeedReadin
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.2 }}
           >
-            <div className="text-[9px] uppercase tracking-wide mb-2" style={{ color: 'rgba(204,204,204,0.4)' }}>
+            <div className="text-[9px] uppercase tracking-wide mb-2" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>
               {difficulty === 'perlahan' ? 'Huruf' : difficulty === 'biasa' ? 'Perkataan' : 'Ayat'}
             </div>
             <div
@@ -206,7 +206,7 @@ export function IqraSpeedReading({ iqraBook, playAudio, addXp }: IqraSpeedReadin
             >
               {currentWord}
             </div>
-            <div className="text-[9px] mt-2" style={{ color: 'rgba(204,204,204,0.3)' }}>
+            <div className="text-[9px] mt-2" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.3))' }}>
               #{currentIndex + 1} daripada {items.length}
             </div>
           </motion.div>
@@ -237,8 +237,8 @@ export function IqraSpeedReading({ iqraBook, playAudio, addXp }: IqraSpeedReadin
       {!isRunning && !showResults && startTime !== null && timeLeft > 0 && (
         <div className="space-y-3">
           <div className="rounded-xl p-4 text-center" style={{ background: 'rgba(42,42,106,0.3)', border: '1px solid rgba(74,74,166,0.1)' }}>
-            <div className="text-sm" style={{ color: 'rgba(204,204,204,0.6)' }}>Dijeda</div>
-            <div className="text-lg font-bold" style={{ color: '#ffffff' }}>{wordsRead} perkataan dibaca</div>
+            <div className="text-sm" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.6))' }}>Dijeda</div>
+            <div className="text-lg font-bold" style={{ color: 'var(--qp-text, #ffffff)' }}>{wordsRead} perkataan dibaca</div>
           </div>
           <div className="flex gap-2">
             <button
@@ -275,22 +275,22 @@ export function IqraSpeedReading({ iqraBook, playAudio, addXp }: IqraSpeedReadin
 
             <div className="grid grid-cols-3 gap-3 mt-3">
               <div className="rounded-lg p-2" style={{ background: 'rgba(26,26,74,0.5)' }}>
-                <div className="text-[8px] uppercase tracking-wide" style={{ color: 'rgba(204,204,204,0.4)' }}>WPM</div>
+                <div className="text-[8px] uppercase tracking-wide" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>WPM</div>
                 <div className="text-lg font-bold" style={{ color: '#d4af37' }}>{wpm}</div>
               </div>
               <div className="rounded-lg p-2" style={{ background: 'rgba(26,26,74,0.5)' }}>
-                <div className="text-[8px] uppercase tracking-wide" style={{ color: 'rgba(204,204,204,0.4)' }}>Dibaca</div>
-                <div className="text-lg font-bold" style={{ color: '#ffffff' }}>{wordsRead}</div>
+                <div className="text-[8px] uppercase tracking-wide" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>Dibaca</div>
+                <div className="text-lg font-bold" style={{ color: 'var(--qp-text, #ffffff)' }}>{wordsRead}</div>
               </div>
               <div className="rounded-lg p-2" style={{ background: 'rgba(26,26,74,0.5)' }}>
-                <div className="text-[8px] uppercase tracking-wide" style={{ color: 'rgba(204,204,204,0.4)' }}>Masa</div>
+                <div className="text-[8px] uppercase tracking-wide" style={{ color: 'var(--qp-text-muted, rgba(204,204,204,0.4))' }}>Masa</div>
                 <div className="text-lg font-bold" style={{ color: '#4a4aa6' }}>{totalTime - timeLeft}s</div>
               </div>
             </div>
 
             {/* Accuracy Estimate */}
             <div className="mt-3 rounded-lg p-2" style={{ background: 'rgba(34,197,94,0.08)', border: '1px solid rgba(34,197,94,0.15)' }}>
-              <div className="text-[9px]" style={{ color: 'rgba(204,204,204,0.5)' }}>Anggaran Ketepatan</div>
+              <div className="text-[9px]" style={{ color: 'var(--qp-text-secondary, rgba(204,204,204,0.5))' }}>Anggaran Ketepatan</div>
               <div className="text-sm font-bold" style={{ color: '#22c55e' }}>
                 {wpm >= 30 ? 'Cemerlang 🌟' : wpm >= 15 ? 'Baik ✅' : 'Perlu Latihan 💪'}
               </div>

@@ -1,4 +1,4 @@
-# QuranPulse v6.0 — Product Requirements Document
+# QuranPulse v7.0 — Product Requirements Document
 
 > بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ
 
@@ -105,6 +105,7 @@
 - [x] 14 tajwid rules across 5 categories with Quran examples
 - [x] 3 practice modes (Flashcard, Quiz, Matching)
 - [x] "Tanya Cikgu" AI tutor via `/api/ustaz-ai` (iqra-teacher persona)
+- [x] **12 AI/Hafazan Features** integrated for comprehensive memory tracking
 - [x] Hafazan tracker for 20 short surahs (Juz 30)
 - [x] Progress dashboard with per-book and overall stats
 - [x] XP rewards on completion milestones
@@ -247,7 +248,9 @@
 | Bahasa Melayu UI | All labels, descriptions, and content in BM | ✅ |
 | JAKIM AI disclaimer | "Jawapan AI bukan fatwa rasmi JAKIM" always visible | ✅ |
 
-## 5. 2026 Feature Roadmap
+## 5. 2026 Feature Roadmap & Refactoring Plan
+
+**Refactoring Plan 2026 Update**: The core architecture has been modernized to provide a **stable PWA environment**, better state management, and optimized offline capabilities.
 
 ### Q1 2026 — Voice Following & AI Tajweed
 

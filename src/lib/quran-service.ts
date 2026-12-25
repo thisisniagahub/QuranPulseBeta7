@@ -1,3 +1,4 @@
+import { logger } from '@/lib/logger'
 // ─── QuranPulse Quran Data Service ───────────────────────
 // Comprehensive Quran data service with API fetching and local fallback
 // Uses alquran.cloud API with in-memory caching and graceful degradation
@@ -93,122 +94,17 @@ export interface Reciter {
 // Local Fallback Data - Complete 114 Surahs
 // ═══════════════════════════════════════════════════════════
 
-const SURAH_DATA: Surah[] = [
-  { number: 1, name: 'الفاتحة', englishName: 'Al-Fatihah', malayName: 'Al-Fatihah', numberOfAyahs: 7, revelationType: 'Meccan', juz: [1] },
-  { number: 2, name: 'البقرة', englishName: 'Al-Baqarah', malayName: 'Al-Baqarah', numberOfAyahs: 286, revelationType: 'Medinan', juz: [1, 2, 3] },
-  { number: 3, name: 'آل عمران', englishName: 'Ali Imran', malayName: 'Ali Imran', numberOfAyahs: 200, revelationType: 'Medinan', juz: [3, 4] },
-  { number: 4, name: 'النساء', englishName: 'An-Nisa', malayName: 'An-Nisa', numberOfAyahs: 176, revelationType: 'Medinan', juz: [4, 5, 6] },
-  { number: 5, name: 'المائدة', englishName: 'Al-Maidah', malayName: 'Al-Maidah', numberOfAyahs: 120, revelationType: 'Medinan', juz: [6, 7] },
-  { number: 6, name: 'الأنعام', englishName: 'Al-Anam', malayName: 'Al-Anam', numberOfAyahs: 165, revelationType: 'Meccan', juz: [7, 8] },
-  { number: 7, name: 'الأعراف', englishName: 'Al-Araf', malayName: 'Al-Araf', numberOfAyahs: 206, revelationType: 'Meccan', juz: [8, 9] },
-  { number: 8, name: 'الأنفال', englishName: 'Al-Anfal', malayName: 'Al-Anfal', numberOfAyahs: 75, revelationType: 'Medinan', juz: [9, 10] },
-  { number: 9, name: 'التوبة', englishName: 'At-Tawbah', malayName: 'At-Tawbah', numberOfAyahs: 129, revelationType: 'Medinan', juz: [10, 11] },
-  { number: 10, name: 'يونس', englishName: 'Yunus', malayName: 'Yunus', numberOfAyahs: 109, revelationType: 'Meccan', juz: [11] },
-  { number: 11, name: 'هود', englishName: 'Hud', malayName: 'Hud', numberOfAyahs: 123, revelationType: 'Meccan', juz: [11, 12] },
-  { number: 12, name: 'يوسف', englishName: 'Yusuf', malayName: 'Yusuf', numberOfAyahs: 111, revelationType: 'Meccan', juz: [12, 13] },
-  { number: 13, name: 'الرعد', englishName: 'Ar-Rad', malayName: 'Ar-Rad', numberOfAyahs: 43, revelationType: 'Medinan', juz: [13] },
-  { number: 14, name: 'ابراهيم', englishName: 'Ibrahim', malayName: 'Ibrahim', numberOfAyahs: 52, revelationType: 'Meccan', juz: [13] },
-  { number: 15, name: 'الحجر', englishName: 'Al-Hijr', malayName: 'Al-Hijr', numberOfAyahs: 99, revelationType: 'Meccan', juz: [14] },
-  { number: 16, name: 'النحل', englishName: 'An-Nahl', malayName: 'An-Nahl', numberOfAyahs: 128, revelationType: 'Meccan', juz: [14] },
-  { number: 17, name: 'الإسراء', englishName: 'Al-Isra', malayName: 'Al-Isra', numberOfAyahs: 111, revelationType: 'Meccan', juz: [15] },
-  { number: 18, name: 'الكهف', englishName: 'Al-Kahf', malayName: 'Al-Kahf', numberOfAyahs: 110, revelationType: 'Meccan', juz: [15, 16] },
-  { number: 19, name: 'مريم', englishName: 'Maryam', malayName: 'Maryam', numberOfAyahs: 98, revelationType: 'Meccan', juz: [16] },
-  { number: 20, name: 'طه', englishName: 'Taha', malayName: 'Taha', numberOfAyahs: 135, revelationType: 'Meccan', juz: [16] },
-  { number: 21, name: 'الأنبياء', englishName: 'Al-Anbiya', malayName: 'Al-Anbiya', numberOfAyahs: 112, revelationType: 'Meccan', juz: [17] },
-  { number: 22, name: 'الحج', englishName: 'Al-Hajj', malayName: 'Al-Hajj', numberOfAyahs: 78, revelationType: 'Medinan', juz: [17] },
-  { number: 23, name: 'المؤمنون', englishName: 'Al-Muminun', malayName: 'Al-Muminun', numberOfAyahs: 118, revelationType: 'Meccan', juz: [18] },
-  { number: 24, name: 'النور', englishName: 'An-Nur', malayName: 'An-Nur', numberOfAyahs: 64, revelationType: 'Medinan', juz: [18] },
-  { number: 25, name: 'الفرقان', englishName: 'Al-Furqan', malayName: 'Al-Furqan', numberOfAyahs: 77, revelationType: 'Meccan', juz: [18, 19] },
-  { number: 26, name: 'الشعراء', englishName: 'Ash-Shuara', malayName: 'Ash-Shuara', numberOfAyahs: 227, revelationType: 'Meccan', juz: [19] },
-  { number: 27, name: 'النمل', englishName: 'An-Naml', malayName: 'An-Naml', numberOfAyahs: 93, revelationType: 'Meccan', juz: [19, 20] },
-  { number: 28, name: 'القصص', englishName: 'Al-Qasas', malayName: 'Al-Qasas', numberOfAyahs: 88, revelationType: 'Meccan', juz: [20] },
-  { number: 29, name: 'العنكبوت', englishName: 'Al-Ankabut', malayName: 'Al-Ankabut', numberOfAyahs: 69, revelationType: 'Meccan', juz: [20, 21] },
-  { number: 30, name: 'الروم', englishName: 'Ar-Rum', malayName: 'Ar-Rum', numberOfAyahs: 60, revelationType: 'Meccan', juz: [21] },
-  { number: 31, name: 'لقمان', englishName: 'Luqman', malayName: 'Luqman', numberOfAyahs: 34, revelationType: 'Meccan', juz: [21] },
-  { number: 32, name: 'السجدة', englishName: 'As-Sajdah', malayName: 'As-Sajdah', numberOfAyahs: 30, revelationType: 'Meccan', juz: [21] },
-  { number: 33, name: 'الأحزاب', englishName: 'Al-Ahzab', malayName: 'Al-Ahzab', numberOfAyahs: 73, revelationType: 'Medinan', juz: [21, 22] },
-  { number: 34, name: 'سبأ', englishName: 'Saba', malayName: 'Saba', numberOfAyahs: 54, revelationType: 'Meccan', juz: [22] },
-  { number: 35, name: 'فاطر', englishName: 'Fatir', malayName: 'Fatir', numberOfAyahs: 45, revelationType: 'Meccan', juz: [22] },
-  { number: 36, name: 'يس', englishName: 'Ya-Sin', malayName: 'Ya-Sin', numberOfAyahs: 83, revelationType: 'Meccan', juz: [22, 23] },
-  { number: 37, name: 'الصافات', englishName: 'As-Saffat', malayName: 'As-Saffat', numberOfAyahs: 182, revelationType: 'Meccan', juz: [23] },
-  { number: 38, name: 'ص', englishName: 'Sad', malayName: 'Sad', numberOfAyahs: 88, revelationType: 'Meccan', juz: [23] },
-  { number: 39, name: 'الزمر', englishName: 'Az-Zumar', malayName: 'Az-Zumar', numberOfAyahs: 75, revelationType: 'Meccan', juz: [23, 24] },
-  { number: 40, name: 'غافر', englishName: 'Ghafir', malayName: 'Ghafir', numberOfAyahs: 85, revelationType: 'Meccan', juz: [24] },
-  { number: 41, name: 'فصلت', englishName: 'Fussilat', malayName: 'Fussilat', numberOfAyahs: 54, revelationType: 'Meccan', juz: [24, 25] },
-  { number: 42, name: 'الشورى', englishName: 'Ash-Shura', malayName: 'Ash-Shura', numberOfAyahs: 53, revelationType: 'Meccan', juz: [25] },
-  { number: 43, name: 'الزخرف', englishName: 'Az-Zukhruf', malayName: 'Az-Zukhruf', numberOfAyahs: 89, revelationType: 'Meccan', juz: [25] },
-  { number: 44, name: 'الدخان', englishName: 'Ad-Dukhan', malayName: 'Ad-Dukhan', numberOfAyahs: 59, revelationType: 'Meccan', juz: [25] },
-  { number: 45, name: 'الجاثية', englishName: 'Al-Jathiyah', malayName: 'Al-Jathiyah', numberOfAyahs: 37, revelationType: 'Meccan', juz: [25] },
-  { number: 46, name: 'الأحقاف', englishName: 'Al-Ahqaf', malayName: 'Al-Ahqaf', numberOfAyahs: 35, revelationType: 'Meccan', juz: [26] },
-  { number: 47, name: 'محمد', englishName: 'Muhammad', malayName: 'Muhammad', numberOfAyahs: 38, revelationType: 'Medinan', juz: [26] },
-  { number: 48, name: 'الفتح', englishName: 'Al-Fath', malayName: 'Al-Fath', numberOfAyahs: 29, revelationType: 'Medinan', juz: [26] },
-  { number: 49, name: 'الحجرات', englishName: 'Al-Hujurat', malayName: 'Al-Hujurat', numberOfAyahs: 18, revelationType: 'Medinan', juz: [26] },
-  { number: 50, name: 'ق', englishName: 'Qaf', malayName: 'Qaf', numberOfAyahs: 45, revelationType: 'Meccan', juz: [26] },
-  { number: 51, name: 'الذاريات', englishName: 'Adh-Dhariyat', malayName: 'Adh-Dhariyat', numberOfAyahs: 60, revelationType: 'Meccan', juz: [26, 27] },
-  { number: 52, name: 'الطور', englishName: 'At-Tur', malayName: 'At-Tur', numberOfAyahs: 49, revelationType: 'Meccan', juz: [27] },
-  { number: 53, name: 'النجم', englishName: 'An-Najm', malayName: 'An-Najm', numberOfAyahs: 62, revelationType: 'Meccan', juz: [27] },
-  { number: 54, name: 'القمر', englishName: 'Al-Qamar', malayName: 'Al-Qamar', numberOfAyahs: 55, revelationType: 'Meccan', juz: [27] },
-  { number: 55, name: 'الرحمن', englishName: 'Ar-Rahman', malayName: 'Ar-Rahman', numberOfAyahs: 78, revelationType: 'Medinan', juz: [27] },
-  { number: 56, name: 'الواقعة', englishName: 'Al-Waqiah', malayName: 'Al-Waqiah', numberOfAyahs: 96, revelationType: 'Meccan', juz: [27] },
-  { number: 57, name: 'الحديد', englishName: 'Al-Hadid', malayName: 'Al-Hadid', numberOfAyahs: 29, revelationType: 'Medinan', juz: [27] },
-  { number: 58, name: 'المجادلة', englishName: 'Al-Mujadilah', malayName: 'Al-Mujadilah', numberOfAyahs: 22, revelationType: 'Medinan', juz: [28] },
-  { number: 59, name: 'الحشر', englishName: 'Al-Hashr', malayName: 'Al-Hashr', numberOfAyahs: 24, revelationType: 'Medinan', juz: [28] },
-  { number: 60, name: 'الممتحنة', englishName: 'Al-Mumtahanah', malayName: 'Al-Mumtahanah', numberOfAyahs: 13, revelationType: 'Medinan', juz: [28] },
-  { number: 61, name: 'الصف', englishName: 'As-Saff', malayName: 'As-Saff', numberOfAyahs: 14, revelationType: 'Medinan', juz: [28] },
-  { number: 62, name: 'الجمعة', englishName: 'Al-Jumuah', malayName: 'Al-Jumuah', numberOfAyahs: 11, revelationType: 'Medinan', juz: [28] },
-  { number: 63, name: 'المنافقون', englishName: 'Al-Munafiqun', malayName: 'Al-Munafiqun', numberOfAyahs: 11, revelationType: 'Medinan', juz: [28] },
-  { number: 64, name: 'التغابن', englishName: 'At-Taghabun', malayName: 'At-Taghabun', numberOfAyahs: 18, revelationType: 'Medinan', juz: [28] },
-  { number: 65, name: 'الطلاق', englishName: 'At-Talaq', malayName: 'At-Talaq', numberOfAyahs: 12, revelationType: 'Medinan', juz: [28] },
-  { number: 66, name: 'التحريم', englishName: 'At-Tahrim', malayName: 'At-Tahrim', numberOfAyahs: 12, revelationType: 'Medinan', juz: [28] },
-  { number: 67, name: 'الملك', englishName: 'Al-Mulk', malayName: 'Al-Mulk', numberOfAyahs: 30, revelationType: 'Meccan', juz: [29] },
-  { number: 68, name: 'القلم', englishName: 'Al-Qalam', malayName: 'Al-Qalam', numberOfAyahs: 52, revelationType: 'Meccan', juz: [29] },
-  { number: 69, name: 'الحاقة', englishName: 'Al-Haqqah', malayName: 'Al-Haqqah', numberOfAyahs: 52, revelationType: 'Meccan', juz: [29] },
-  { number: 70, name: 'المعارج', englishName: 'Al-Maarij', malayName: 'Al-Maarij', numberOfAyahs: 44, revelationType: 'Meccan', juz: [29] },
-  { number: 71, name: 'نوح', englishName: 'Nuh', malayName: 'Nuh', numberOfAyahs: 28, revelationType: 'Meccan', juz: [29] },
-  { number: 72, name: 'الجن', englishName: 'Al-Jinn', malayName: 'Al-Jinn', numberOfAyahs: 28, revelationType: 'Meccan', juz: [29] },
-  { number: 73, name: 'المزمل', englishName: 'Al-Muzzammil', malayName: 'Al-Muzzammil', numberOfAyahs: 20, revelationType: 'Meccan', juz: [29] },
-  { number: 74, name: 'المدثر', englishName: 'Al-Muddaththir', malayName: 'Al-Muddaththir', numberOfAyahs: 56, revelationType: 'Meccan', juz: [29] },
-  { number: 75, name: 'القيامة', englishName: 'Al-Qiyamah', malayName: 'Al-Qiyamah', numberOfAyahs: 40, revelationType: 'Meccan', juz: [29] },
-  { number: 76, name: 'الإنسان', englishName: 'Al-Insan', malayName: 'Al-Insan', numberOfAyahs: 31, revelationType: 'Medinan', juz: [29] },
-  { number: 77, name: 'المرسلات', englishName: 'Al-Mursalat', malayName: 'Al-Mursalat', numberOfAyahs: 50, revelationType: 'Meccan', juz: [29] },
-  { number: 78, name: 'النبأ', englishName: 'An-Naba', malayName: 'An-Naba', numberOfAyahs: 40, revelationType: 'Meccan', juz: [30] },
-  { number: 79, name: 'النازعات', englishName: 'An-Naziat', malayName: 'An-Naziat', numberOfAyahs: 46, revelationType: 'Meccan', juz: [30] },
-  { number: 80, name: 'عبس', englishName: 'Abasa', malayName: 'Abasa', numberOfAyahs: 42, revelationType: 'Meccan', juz: [30] },
-  { number: 81, name: 'التكوير', englishName: 'At-Takwir', malayName: 'At-Takwir', numberOfAyahs: 29, revelationType: 'Meccan', juz: [30] },
-  { number: 82, name: 'الانفطار', englishName: 'Al-Infitar', malayName: 'Al-Infitar', numberOfAyahs: 19, revelationType: 'Meccan', juz: [30] },
-  { number: 83, name: 'المطففين', englishName: 'Al-Mutaffifin', malayName: 'Al-Mutaffifin', numberOfAyahs: 36, revelationType: 'Meccan', juz: [30] },
-  { number: 84, name: 'الانشقاق', englishName: 'Al-Inshiqaq', malayName: 'Al-Inshiqaq', numberOfAyahs: 25, revelationType: 'Meccan', juz: [30] },
-  { number: 85, name: 'البروج', englishName: 'Al-Buruj', malayName: 'Al-Buruj', numberOfAyahs: 22, revelationType: 'Meccan', juz: [30] },
-  { number: 86, name: 'الطارق', englishName: 'At-Tariq', malayName: 'At-Tariq', numberOfAyahs: 17, revelationType: 'Meccan', juz: [30] },
-  { number: 87, name: 'الأعلى', englishName: 'Al-Ala', malayName: 'Al-Ala', numberOfAyahs: 19, revelationType: 'Meccan', juz: [30] },
-  { number: 88, name: 'الغاشية', englishName: 'Al-Ghashiyah', malayName: 'Al-Ghashiyah', numberOfAyahs: 26, revelationType: 'Meccan', juz: [30] },
-  { number: 89, name: 'الفجر', englishName: 'Al-Fajr', malayName: 'Al-Fajr', numberOfAyahs: 30, revelationType: 'Meccan', juz: [30] },
-  { number: 90, name: 'البلد', englishName: 'Al-Balad', malayName: 'Al-Balad', numberOfAyahs: 20, revelationType: 'Meccan', juz: [30] },
-  { number: 91, name: 'الشمس', englishName: 'Ash-Shams', malayName: 'Ash-Shams', numberOfAyahs: 15, revelationType: 'Meccan', juz: [30] },
-  { number: 92, name: 'الليل', englishName: 'Al-Layl', malayName: 'Al-Layl', numberOfAyahs: 21, revelationType: 'Meccan', juz: [30] },
-  { number: 93, name: 'الضحى', englishName: 'Ad-Duha', malayName: 'Ad-Duha', numberOfAyahs: 11, revelationType: 'Meccan', juz: [30] },
-  { number: 94, name: 'الشرح', englishName: 'Ash-Sharh', malayName: 'Ash-Sharh', numberOfAyahs: 8, revelationType: 'Meccan', juz: [30] },
-  { number: 95, name: 'التين', englishName: 'At-Tin', malayName: 'At-Tin', numberOfAyahs: 8, revelationType: 'Meccan', juz: [30] },
-  { number: 96, name: 'العلق', englishName: 'Al-Alaq', malayName: 'Al-Alaq', numberOfAyahs: 19, revelationType: 'Meccan', juz: [30] },
-  { number: 97, name: 'القدر', englishName: 'Al-Qadr', malayName: 'Al-Qadr', numberOfAyahs: 5, revelationType: 'Meccan', juz: [30] },
-  { number: 98, name: 'البينة', englishName: 'Al-Bayyinah', malayName: 'Al-Bayyinah', numberOfAyahs: 8, revelationType: 'Medinan', juz: [30] },
-  { number: 99, name: 'الزلزلة', englishName: 'Az-Zalzalah', malayName: 'Az-Zalzalah', numberOfAyahs: 8, revelationType: 'Medinan', juz: [30] },
-  { number: 100, name: 'العاديات', englishName: 'Al-Adiyat', malayName: 'Al-Adiyat', numberOfAyahs: 11, revelationType: 'Meccan', juz: [30] },
-  { number: 101, name: 'القارعة', englishName: 'Al-Qariah', malayName: 'Al-Qariah', numberOfAyahs: 11, revelationType: 'Meccan', juz: [30] },
-  { number: 102, name: 'التكاثر', englishName: 'At-Takathur', malayName: 'At-Takathur', numberOfAyahs: 8, revelationType: 'Meccan', juz: [30] },
-  { number: 103, name: 'العصر', englishName: 'Al-Asr', malayName: 'Al-Asr', numberOfAyahs: 3, revelationType: 'Meccan', juz: [30] },
-  { number: 104, name: 'الهمزة', englishName: 'Al-Humazah', malayName: 'Al-Humazah', numberOfAyahs: 9, revelationType: 'Meccan', juz: [30] },
-  { number: 105, name: 'الفيل', englishName: 'Al-Fil', malayName: 'Al-Fil', numberOfAyahs: 5, revelationType: 'Meccan', juz: [30] },
-  { number: 106, name: 'قريش', englishName: 'Quraysh', malayName: 'Quraysh', numberOfAyahs: 4, revelationType: 'Meccan', juz: [30] },
-  { number: 107, name: 'الماعون', englishName: 'Al-Maun', malayName: 'Al-Maun', numberOfAyahs: 7, revelationType: 'Meccan', juz: [30] },
-  { number: 108, name: 'الكوثر', englishName: 'Al-Kawthar', malayName: 'Al-Kawthar', numberOfAyahs: 3, revelationType: 'Meccan', juz: [30] },
-  { number: 109, name: 'الكافرون', englishName: 'Al-Kafirun', malayName: 'Al-Kafirun', numberOfAyahs: 6, revelationType: 'Meccan', juz: [30] },
-  { number: 110, name: 'النصر', englishName: 'An-Nasr', malayName: 'An-Nasr', numberOfAyahs: 3, revelationType: 'Medinan', juz: [30] },
-  { number: 111, name: 'المسد', englishName: 'Al-Masad', malayName: 'Al-Masad', numberOfAyahs: 5, revelationType: 'Meccan', juz: [30] },
-  { number: 112, name: 'الإخلاص', englishName: 'Al-Ikhlas', malayName: 'Al-Ikhlas', numberOfAyahs: 4, revelationType: 'Meccan', juz: [30] },
-  { number: 113, name: 'الفلق', englishName: 'Al-Falaq', malayName: 'Al-Falaq', numberOfAyahs: 5, revelationType: 'Meccan', juz: [30] },
-  { number: 114, name: 'الناس', englishName: 'An-Nas', malayName: 'An-Nas', numberOfAyahs: 6, revelationType: 'Meccan', juz: [30] },
-]
+import { SURAH_LIST } from './quran/data'
+
+const SURAH_DATA: Surah[] = SURAH_LIST.map(s => ({
+  number: s.id,
+  name: s.name,
+  englishName: s.nameEn,
+  malayName: s.nameMs,
+  numberOfAyahs: s.versesCount,
+  revelationType: s.revelationType,
+  juz: s.juz
+}))
 
 // ═══════════════════════════════════════════════════════════
 // 30 Juz Mapping
@@ -355,17 +251,14 @@ const SAJDA_DATA: SajdaAyah[] = [
 
 const RECITER_DATA: Reciter[] = [
   { id: 'ar.alafasy', name: 'Mishary Alafasy', nameAr: 'مشاري العفاسي' },
-  { id: 'ar.abdulbasitmurattal', name: 'Abdul Basit (Murattal)', nameAr: 'عبد الباسط عبد الصمد' },
-  { id: 'ar.abdurrahmaansudais', name: 'Abdul Rahman Al-Sudais', nameAr: 'عبد الرحمن السديس' },
-  { id: 'ar.saaborimuneer', name: 'Saad Al-Ghamdi', nameAr: 'سعد الغامدي' },
   { id: 'ar.hudhaify', name: 'Ali Al-Hudhaify', nameAr: 'علي الحذيفي' },
   { id: 'ar.minshawi', name: 'Mohamed Siddiq Al-Minshawi', nameAr: 'محمد صديق المنشاوي' },
   { id: 'ar.husary', name: 'Mahmoud Khalil Al-Husary', nameAr: 'محمود خليل الحصري' },
-  { id: 'ar.maaboralward', name: 'Maher Al Muaiqly', nameAr: 'ماهر المعيقلي' },
   { id: 'ar.ahmedajamy', name: 'Ahmed Al-Ajamy', nameAr: 'أحمد العجمي' },
-  { id: 'ar.abdullahbasfar', name: 'Abdullah Basfar', nameAr: 'عبد الله بصفر' },
-  { id: 'ar.aymanswoaid', name: 'Ayman Suwayd', nameAr: 'أيمن سويد' },
-  { id: 'ar.faresabbad', name: 'Fares Abbad', nameAr: 'فارس عباد' },
+  { id: 'ar.mahermuaiqly', name: 'Maher Al Muaiqly', nameAr: 'ماهر المعيقلي' },
+  { id: 'ar.muhammadayyoub', name: 'Muhammad Ayyoub', nameAr: 'محمد أيوب' },
+  { id: 'ar.muhammadjibreel', name: 'Muhammad Jibreel', nameAr: 'محمد جبريل' },
+  { id: 'ar.shaatree', name: 'Abu Bakr Ash-Shaatree', nameAr: 'أبو بكر الشاطري' },
 ]
 
 // ═══════════════════════════════════════════════════════════
@@ -571,9 +464,10 @@ class QuranService {
         setCache(cacheKey, surahs, this.CACHE_TTL)
         return surahs
       }
-    } catch {
+    } catch (error) {
       // Fallback to local data
-    }
+      logger.error(error instanceof Error ? error.message : String(error))
+}
 
     setCache(cacheKey, SURAH_DATA, this.CACHE_TTL)
     return SURAH_DATA
@@ -609,9 +503,10 @@ class QuranService {
             msAyahs = msData.data.ayahs
           }
         }
-      } catch {
+      } catch (error) {
         // Malay translation not available, continue without it
-      }
+        logger.error(error instanceof Error ? error.message : String(error))
+}
 
       // Fetch English translation
       let enAyahs: { number: number; numberInSurah: number; text: string }[] = []
@@ -623,9 +518,10 @@ class QuranService {
             enAyahs = enData.data.ayahs
           }
         }
-      } catch {
+      } catch (error) {
         // English translation not available, continue without it
-      }
+        logger.error(error instanceof Error ? error.message : String(error))
+}
 
       if (arData.code === 200 && arData.data?.ayahs) {
         const surah: Surah = {
@@ -658,9 +554,10 @@ class QuranService {
         setCache(cacheKey, result, this.CACHE_TTL)
         return result
       }
-    } catch {
+    } catch (error) {
       // Fallback: return surah info with empty ayahs
-    }
+      logger.error(error instanceof Error ? error.message : String(error))
+}
 
     const result = { surah: localSurah, ayahs: [] as Ayah[] }
     setCache(cacheKey, result, this.CACHE_TTL)
@@ -778,9 +675,10 @@ class QuranService {
         setCache(cacheKey, ayahs, this.CACHE_TTL / 2) // Cache search results for 30 min
         return ayahs
       }
-    } catch {
+    } catch (error) {
       // Search failed
-    }
+      logger.error(error instanceof Error ? error.message : String(error))
+}
 
     return []
   }
@@ -832,9 +730,10 @@ class QuranService {
         setCache(cacheKey, result, this.CACHE_TTL)
         return result
       }
-    } catch {
+    } catch (error) {
       // Fallback: return surah list from juz mapping
-    }
+      logger.error(error instanceof Error ? error.message : String(error))
+}
 
     // Fallback from local data
     const surahsInRange: Surah[] = []
@@ -878,9 +777,10 @@ class QuranService {
         setCache(cacheKey, pages, this.CACHE_TTL * 24) // Cache for 24 hours
         return pages
       }
-    } catch {
+    } catch (error) {
       // Fallback
-    }
+      logger.error(error instanceof Error ? error.message : String(error))
+}
 
     // Generate approximate page mapping (604 pages)
     const pages: PageInfo[] = []
@@ -936,9 +836,10 @@ class QuranService {
         setCache(cacheKey, result, this.CACHE_TTL)
         return result
       }
-    } catch {
+    } catch (error) {
       // Fallback
-    }
+      logger.error(error instanceof Error ? error.message : String(error))
+}
 
     return { ayahs: [] }
   }
@@ -992,9 +893,10 @@ class QuranService {
         setCache(cacheKey, entry, this.CACHE_TTL * 24)
         return entry
       }
-    } catch {
+    } catch (error) {
       // Fallback
-    }
+      logger.error(error instanceof Error ? error.message : String(error))
+}
 
     // Return basic info as fallback
     const surah = SURAH_DATA.find(s => s.number === surahNumber)

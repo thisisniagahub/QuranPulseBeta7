@@ -4,8 +4,10 @@
 > *Malaysia's First AI-Powered Quran Learning App*
 
 **Version:** 7.0  
-**Last Updated:** March 2026  
+**Last Updated:** July 2026  
 **Repository:** [thisisniagahub/QuranPulseBeta7](https://github.com/thisisniagahub/QuranPulseBeta7)
+
+**Status Terkini (Refactoring Plan 2026)**: Aplikasi kini beroperasi dalam persekitaran PWA yang stabil, dengan struktur yang telah dikemas kini dan integrasi 12 fitur AI/Hafazan yang baharu.
 
 ---
 

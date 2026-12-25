@@ -2,7 +2,7 @@
 
 # بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ
 
-# QuranPulse v6.0
+# QuranPulse v7.0
 
 ### App Mengaji AI Pertama Malaysia
 
@@ -21,7 +21,7 @@
 
 ## Overview
 
-QuranPulse is a full-featured Al-Quran & Iqra digital application built specifically for Malaysian Muslims. It combines authentic JAKIM-compliant Islamic content with modern AI capabilities to deliver a comprehensive learning and ibadah experience. The app features Deep Blue + Gold theming inspired by Islamic geometric art, with a mobile-first PWA design optimized for the Malaysian Muslim community.
+QuranPulse is a full-featured Al-Quran & Iqra digital application built specifically for Malaysian Muslims. It combines authentic JAKIM-compliant Islamic content with modern AI capabilities to deliver a comprehensive learning and ibadah experience. The app features Deep Blue + Gold theming inspired by Islamic geometric art, with a **stable PWA environment** and a modernized architecture following the **Refactoring Plan 2026**.
 
 ## Features
 
@@ -50,6 +50,7 @@ QuranPulse is a full-featured Al-Quran & Iqra digital application built specific
   - Iqra 6: Bacaan Al-Quran
 - **Interactive practice**: Flashcards, Quiz, Matching game
 - **Tajwid rules reference**: 14 rules across 5 categories with Quran examples
+- **12 AI/Hafazan Features** integrated, including advanced spaced repetition and real-time AI tutor
 - **Hafazan tracker**: 20 short surahs with spaced repetition (SM-2 algorithm)
 - **AI tutor** ("Tanya Cikgu") for real-time questions
 - **XP rewards** on page completion (+25), quiz correct (+10), matching (+15), hafazan (+100)
@@ -136,8 +137,8 @@ QuranPulse is a full-featured Al-Quran & Iqra digital application built specific
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-org/QuranPulse-v6.0.git
-cd QuranPulse-v6.0
+git clone https://github.com/thisisniagahub/QuranPulseBeta7.git
+cd QuranPulseBeta7
 
 # Install dependencies
 npm install
@@ -198,7 +199,7 @@ caddy run
 ## Project Structure
 
 ```
-QuranPulse-v6.0/
+QuranPulseBeta7/
 ├── src/
 │   ├── app/                          # Next.js App Router
 │   │   ├── api/                      # API routes

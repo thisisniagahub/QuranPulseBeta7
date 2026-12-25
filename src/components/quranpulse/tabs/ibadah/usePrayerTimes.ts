@@ -1,5 +1,6 @@
 'use client'
 
+import { logger } from '@/lib/logger'
 import { useState, useEffect } from 'react'
 import { useQuranPulseStore } from '@/stores/quranpulse-store'
 import { PRAYER_TIMES_KL, getCurrentPrayerIndex } from '@/lib/quran-data'
@@ -7,7 +8,7 @@ import type { PrayerTimes, JakimZone } from './types'
 import { jakimService } from '@/lib/jakim-service'
 
 export function usePrayerTimes() {
-  const { prayerZone, setPrayerZone } = useQuranPulseStore()
+  const { selectedZone: prayerZone, setSelectedZone: setPrayerZone } = useQuranPulseStore()
   const [livePrayers, setLivePrayers] = useState<PrayerTimes | null>(null)
   const [loading, setLoading] = useState(true)
   const [zones, setZones] = useState<JakimZone[]>([])
@@ -36,9 +37,10 @@ export function usePrayerTimes() {
             setLivePrayers(data.data)
           }
         }
-      } catch {
+      } catch (error) {
         // Fallback to static data
-      } finally {
+        logger.error(error instanceof Error ? error.message : String(error))
+} finally {
         setLoading(false)
       }
     }

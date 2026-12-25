@@ -1,3 +1,4 @@
+import { logger } from '@/lib/logger'
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
@@ -41,9 +42,10 @@ export async function updateSession(request: NextRequest) {
   // Refresh session if user exists
   try {
     await supabase.auth.getUser()
-  } catch {
+  } catch (error) {
     // Session refresh failed — continue without auth
-  }
+    logger.error(error instanceof Error ? error.message : String(error))
+}
 
   return supabaseResponse
 }

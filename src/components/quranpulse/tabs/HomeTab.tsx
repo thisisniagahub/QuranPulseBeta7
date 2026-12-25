@@ -252,7 +252,7 @@ export function HomeTab() {
 
   const quickActions = [
     { icon: <BookOpen className="h-5 w-5" />, label: 'Baca Quran', tab: 'quran' as ActiveTab, color: '#4a4aa6' },
-    { icon: <Bot className="h-5 w-5" />, label: 'Ustaz AI', tab: 'ustaz-ai' as ActiveTab, color: '#d4af37' },
+    { icon: <Bot className="h-5 w-5" />, label: 'Tazkirah', tab: 'ustaz-ai' as ActiveTab, color: '#d4af37' },
     { icon: <Clock className="h-5 w-5" />, label: 'Waktu Solat', tab: 'ibadah' as ActiveTab, color: '#6a6ab6' },
     { icon: <GraduationCap className="h-5 w-5" />, label: 'Iqra Digital', tab: 'iqra' as ActiveTab, color: '#d4af37' },
     { icon: <CircleDot className="h-5 w-5" />, label: 'Tasbih', tab: 'ibadah' as ActiveTab, color: '#4a4aa6' },
@@ -360,6 +360,9 @@ export function HomeTab() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
+        <div className="absolute inset-0 opacity-15 mix-blend-overlay pointer-events-none">
+          <img src="/splash-bg.png" alt="Bismillah BG" className="w-full h-full object-cover" />
+        </div>
         <motion.div
           className="text-center font-arabic text-2xl"
           style={{ color: '#d4af37', direction: 'rtl' }}
@@ -389,7 +392,7 @@ export function HomeTab() {
           transition={{ delay: 0.15, duration: 0.3 }}
         >
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full" style={{ background: 'rgba(212,175,55,0.1)', border: '1px solid rgba(212,175,55,0.2)' }}>
-            <Calendar className="h-3 w-3" style={{ color: '#d4af37' }} />
+            <Calendar className="h-3.5 w-3.5 text-amber-500" strokeWidth={2.5} />
             <span className="text-[10px] font-semibold" style={{ color: '#d4af37' }}>{hijriDate}</span>
           </div>
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full" style={{ background: 'rgba(74,74,166,0.1)', border: '1px solid rgba(74,74,166,0.2)' }}>
@@ -415,7 +418,7 @@ export function HomeTab() {
           </div>
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-1 px-2.5 py-1 rounded-full" style={{ background: 'rgba(74,74,166,0.15)', border: '1px solid rgba(74,74,166,0.3)' }}>
-              <Star className="h-3.5 w-3.5" style={{ color: '#d4af37' }} />
+              <Star className="h-3.5 w-3.5 text-amber-500" strokeWidth={2.5} />
               <span className="text-xs font-semibold" style={{ color: '#d4af37' }}>Lv.{level}</span>
             </div>
           </div>
@@ -435,14 +438,17 @@ export function HomeTab() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.1, duration: 0.3 }}
         >
-          <div className="absolute top-2 right-2 opacity-20">
-            <Flame className="h-12 w-12" style={{ color: '#4a4aa6' }} />
+          <div className="absolute inset-0 opacity-30 pointer-events-none mix-blend-luminosity">
+            <img src="/bento/streak_bento.jpg" alt="Streak BG" className="w-full h-full object-cover" />
           </div>
-          <div className="text-3xl font-bold" style={{ color: '#ffffff' }}>
+          <div className="absolute -right-4 -top-4 opacity-20 transform rotate-12">
+            <Flame className="h-24 w-24 text-orange-500 drop-shadow-2xl" strokeWidth={1.5} />
+          </div>
+          <div className="text-3xl font-bold relative z-10" style={{ color: '#ffffff' }}>
             <AnimatedNumber value={streak} />
           </div>
-          <div className="text-xs text-white/80 mt-1">Hari Berturut-turut</div>
-          <div className="mt-2 h-1 rounded-full bg-white/20 overflow-hidden">
+          <div className="text-xs text-white/80 mt-1 relative z-10">Hari Berturut-turut</div>
+          <div className="mt-2 h-1 rounded-full bg-white/20 overflow-hidden relative z-10">
             <motion.div
               className="h-full rounded-full"
               style={{ background: 'rgba(74,74,166,0.6)' }}
@@ -463,14 +469,17 @@ export function HomeTab() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.2, duration: 0.3 }}
         >
-          <div className="absolute top-2 right-2 opacity-20">
-            <Star className="h-12 w-12" style={{ color: '#d4af37' }} />
+          <div className="absolute inset-0 opacity-30 pointer-events-none mix-blend-luminosity">
+            <img src="/bento/xp_bento.jpg" alt="XP BG" className="w-full h-full object-cover" />
           </div>
-          <div className="text-3xl font-bold" style={{ color: '#ffffff' }}>
+          <div className="absolute -right-4 -top-4 opacity-20 transform rotate-12">
+            <Star className="h-24 w-24 text-amber-400 drop-shadow-2xl" strokeWidth={1.5} />
+          </div>
+          <div className="text-3xl font-bold relative z-10" style={{ color: '#ffffff' }}>
             <AnimatedNumber value={xp} />
           </div>
-          <div className="text-xs text-white/80 mt-1">XP · Level {level}</div>
-          <div className="mt-2 h-1 rounded-full bg-white/20 overflow-hidden">
+          <div className="text-xs text-white/80 mt-1 relative z-10">XP · Level {level}</div>
+          <div className="mt-2 h-1 rounded-full bg-white/20 overflow-hidden relative z-10">
             <motion.div
               className="h-full rounded-full"
               style={{ background: 'rgba(212,175,55,0.6)' }}
@@ -568,7 +577,7 @@ export function HomeTab() {
       {/* Smart Prayer Countdown */}
       {mounted ? (
         <motion.div
-          className="mt-4 rounded-xl p-4"
+          className="mt-4 rounded-xl p-4 relative overflow-hidden"
           style={{
             background: 'linear-gradient(135deg, rgba(74,74,166,0.15), rgba(74,74,166,0.05))',
             border: '1px solid rgba(74,74,166,0.2)',
@@ -577,6 +586,9 @@ export function HomeTab() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.35, duration: 0.4 }}
         >
+          <div className="absolute inset-0 opacity-30 pointer-events-none mix-blend-luminosity">
+            <img src="/bento/prayer_bento.jpg" alt="Prayer BG" className="w-full h-full object-cover" />
+          </div>
           <div className="flex items-center justify-between">
             <div className="flex-1">
               <div className="flex items-center gap-1.5">
@@ -650,6 +662,10 @@ export function HomeTab() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.4 }}
         >
+          {/* Background image */}
+          <div className="absolute inset-0 opacity-30 pointer-events-none mix-blend-luminosity">
+             <img src="/bento/quran_bento.jpg" alt="Quran BG" className="w-full h-full object-cover" />
+          </div>
           {/* Decorative sparkle */}
           <div className="absolute top-3 right-3 opacity-15">
             <Sparkles className="h-8 w-8" style={{ color: '#d4af37' }} />
@@ -856,11 +872,14 @@ export function HomeTab() {
               whileTap={{ scale: 0.92 }}
             >
               <motion.div
-                className="h-9 w-9 rounded-lg flex items-center justify-center"
-                style={{ background: `${action.color}20` }}
+                className="h-10 w-10 rounded-xl flex items-center justify-center backdrop-blur-md border border-white/10"
+                style={{
+                  background: `linear-gradient(135deg, ${action.color}30, ${action.color}10)`,
+                  boxShadow: `0 8px 16px -4px ${action.color}40`,
+                }}
                 whileTap={{ scale: 0.85, rotate: 5 }}
               >
-                <div style={{ color: action.color }}>{action.icon}</div>
+                <div style={{ color: action.color, filter: `drop-shadow(0 0 6px ${action.color})` }}>{action.icon}</div>
               </motion.div>
               <span className="text-[11px] font-medium" style={{ color: 'rgba(204,204,204,0.7)' }}>
                 {action.label}
@@ -888,9 +907,11 @@ export function HomeTab() {
               addXp(5)
             }}
           >
-            <div className="flex items-center gap-1.5 mb-1">
-              <BookOpen className="h-3 w-3" style={{ color: '#4a4aa6' }} />
-              <div className="text-[10px]" style={{ color: 'rgba(204,204,204,0.5)' }}>Sambung Baca</div>
+            <div className="flex items-center gap-2 mb-2">
+              <div className="p-1.5 rounded-md backdrop-blur-md border border-white/10 shadow-lg" style={{ background: 'linear-gradient(135deg, rgba(74,74,166,0.3), rgba(74,74,166,0.1))', boxShadow: '0 4px 12px rgba(74,74,166,0.3)' }}>
+                <BookOpen className="h-3.5 w-3.5" style={{ color: '#8a8af6', filter: 'drop-shadow(0 0 4px #8a8af6)' }} />
+              </div>
+              <div className="text-[10px] font-medium" style={{ color: 'rgba(204,204,204,0.6)' }}>Sambung Baca</div>
             </div>
             <div className="text-xs font-semibold" style={{ color: '#ffffff' }}>
               {lastReadSurahName}
@@ -913,9 +934,11 @@ export function HomeTab() {
           transition={{ delay: 0.65, duration: 0.4 }}
           onClick={() => addXp(5)}
         >
-          <div className="flex items-center gap-1.5 mb-1">
-            <Zap className="h-3 w-3" style={{ color: '#d4af37' }} />
-            <div className="text-[10px]" style={{ color: 'rgba(204,204,204,0.5)' }}>Cabaran Hari Ini</div>
+          <div className="flex items-center gap-2 mb-2">
+            <div className="p-1.5 rounded-md backdrop-blur-md border border-white/10 shadow-lg" style={{ background: 'linear-gradient(135deg, rgba(212,175,55,0.3), rgba(212,175,55,0.1))', boxShadow: '0 4px 12px rgba(212,175,55,0.3)' }}>
+              <Zap className="h-3.5 w-3.5" style={{ color: '#f9d857', filter: 'drop-shadow(0 0 4px #f9d857)' }} />
+            </div>
+            <div className="text-[10px] font-medium" style={{ color: 'rgba(204,204,204,0.6)' }}>Cabaran Hari Ini</div>
           </div>
           <div className="text-xs font-semibold" style={{ color: '#ffffff' }}>
             {challenge.icon} {challenge.title}

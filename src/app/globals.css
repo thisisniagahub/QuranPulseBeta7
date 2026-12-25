@@ -77,18 +77,96 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
 
-  /* QuranPulse Deep Blue Theme */
-  --qp-bg-deep: #1a1a4a;
-  --qp-bg-medium: #2a2a6a;
-  --qp-bg-light: #3a3a8a;
-  --qp-accent: #4a4aa6;
-  --qp-accent-light: #6a6ab6;
+  /* QuranPulse Default Deep Blue Theme */
+  --qp-bg-deep: #0b0e1b;
+  --qp-bg-medium: #14192d;
+  --qp-bg-light: #1e2540;
+  --qp-accent: #3b82f6;
+  --qp-accent-light: #60a5fa;
   --qp-gold: #d4af37;
   --qp-gold-light: #e0c060;
   --qp-silver: #c0c0c0;
   --qp-text: #ffffff;
   --qp-text-secondary: #cccccc;
   --qp-text-muted: #8888aa;
+}
+
+/* ════════════════════════════════════════════════════════════
+   THEME SWITCHER DEFINITIONS (5 DISTINCT HIGH-AESTHETIC THEMES)
+   ════════════════════════════════════════════════════════════ */
+/* 1. Midnight Navy (Default) */
+[data-theme="navy"], body.theme-navy, div.theme-navy {
+  --qp-bg-deep: #060913 !important;
+  --qp-bg-medium: #111628 !important;
+  --qp-bg-light: #1b223c !important;
+  --qp-card-bg: rgba(17, 22, 40, 0.95) !important;
+  --qp-border: rgba(74, 100, 220, 0.25) !important;
+  --qp-accent: #3b82f6 !important;
+  --qp-accent-light: #60a5fa !important;
+  --qp-gold: #fbbf24 !important;
+  --qp-text: #ffffff !important;
+  --qp-text-secondary: #e2e8f0 !important;
+  --qp-text-muted: #94a3b8 !important;
+}
+
+/* 2. Raudhah Emerald Green */
+[data-theme="raudhah"], body.theme-raudhah, div.theme-raudhah {
+  --qp-bg-deep: #021812 !important;
+  --qp-bg-medium: #052e23 !important;
+  --qp-bg-light: #0a4334 !important;
+  --qp-card-bg: rgba(5, 46, 35, 0.95) !important;
+  --qp-border: rgba(52, 211, 153, 0.25) !important;
+  --qp-accent: #10b981 !important;
+  --qp-accent-light: #34d399 !important;
+  --qp-gold: #fbbf24 !important;
+  --qp-text: #ffffff !important;
+  --qp-text-secondary: #ecfdf5 !important;
+  --qp-text-muted: #a7f3d0 !important;
+}
+
+/* 3. Pure OLED Obsidian Black */
+[data-theme="oled"], body.theme-oled, div.theme-oled {
+  --qp-bg-deep: #000000 !important;
+  --qp-bg-medium: #121214 !important;
+  --qp-bg-light: #1e1e24 !important;
+  --qp-card-bg: rgba(18, 18, 20, 0.98) !important;
+  --qp-border: rgba(255, 255, 255, 0.2) !important;
+  --qp-accent: #3b82f6 !important;
+  --qp-accent-light: #60a5fa !important;
+  --qp-gold: #f59e0b !important;
+  --qp-text: #ffffff !important;
+  --qp-text-secondary: #f4f4f5 !important;
+  --qp-text-muted: #a1a1aa !important;
+}
+
+/* 4. Makkah Parchment (Warm High-Contrast Light Mode) */
+[data-theme="parchment"], body.theme-parchment, div.theme-parchment {
+  --qp-bg-deep: #fbf7ee !important;
+  --qp-bg-medium: #f2e9d8 !important;
+  --qp-bg-light: #e5d6be !important;
+  --qp-card-bg: rgba(242, 233, 216, 0.98) !important;
+  --qp-border: rgba(180, 83, 9, 0.3) !important;
+  --qp-accent: #b45309 !important;
+  --qp-accent-light: #d97706 !important;
+  --qp-gold: #92400e !important;
+  --qp-text: #0f172a !important;
+  --qp-text-secondary: #1e293b !important;
+  --qp-text-muted: #475569 !important;
+}
+
+/* 5. Royal Sapphire Blue */
+[data-theme="sapphire"], body.theme-sapphire, div.theme-sapphire {
+  --qp-bg-deep: #050b1e !important;
+  --qp-bg-medium: #0c1738 !important;
+  --qp-bg-light: #152554 !important;
+  --qp-card-bg: rgba(12, 23, 56, 0.95) !important;
+  --qp-border: rgba(99, 102, 241, 0.3) !important;
+  --qp-accent: #6366f1 !important;
+  --qp-accent-light: #818cf8 !important;
+  --qp-gold: #fbbf24 !important;
+  --qp-text: #ffffff !important;
+  --qp-text-secondary: #e0e7ff !important;
+  --qp-text-muted: #a5b4fc !important;
 }
 
 .dark {
